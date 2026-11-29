@@ -6,6 +6,9 @@
 - **Email:** Resend API vía Edge Function `alerta-produccion`
 - **Deploy:** GitHub Pages desde rama `main` → `avivet.cl/registro-productivo-avicola/`
 
+## Esquema de la base
+Tablas, columnas y errores ya ocurridos: @docs/ESQUEMA.md. Antes de escribir SQL o una consulta con columnas nuevas, revisarlo; si una migración cambia una tabla, actualizarlo en el mismo commit.
+
 ## Estructura
 ```
 src/shared.js          ← común a producción y módulo (Supabase, sesión, resolverOwner, hoy/fmtFecha/toast)
@@ -17,7 +20,7 @@ dashboard.html         ← Monitor de Producción del asesor (Supabase): todos l
 ```
 
 ## Reglas IMPORTANTES
-- NUNCA agregar frameworks, librerías npm ni bundlers. La app es vanilla JS por decisión de diseño.
+- NUNCA agregar frameworks, librerías npm ni bundlers. La app es vanilla JS por decisión de diseño. (Chart.js y sus plugins por CDN sí se usan: el dashboard carga `chartjs-plugin-annotation` para la banda y las notas de la curva de postura.)
 - Los KPIs se calculan siempre client-side en `index.html`. No hay API intermediaria.
 - Las Edge Functions (TypeScript Deno) viven en `supabase/functions/<nombre>/index.ts` (fuente de verdad). Se despliegan pegando ese archivo en el Dashboard → Edge Functions, o con `scripts/deploy-functions.sh` (Supabase CLI, opcional).
 - Cambios de base de datos: SIEMPRE como migración numerada en `migrations/NNN_nombre.sql` (idempotente, con guarda de orden y auto-registro en `schema_migrations`; ver `migrations/README.md`). Nunca SQL suelto en otras carpetas.
@@ -30,7 +33,7 @@ dashboard.html         ← Monitor de Producción del asesor (Supabase): todos l
 - Fechas SIEMPRE en hora local: `d.toLocaleDateString('en-CA')` (YYYY-MM-DD). NUNCA `toISOString().slice(0,10)` para fechas de negocio — es UTC y en Chile desde ~21:00 devuelve el día siguiente (marcaba lotes al día como atrasados). `toISOString()` solo para timestamps (`updated_at`).
 - El dashboard usa las políticas RLS `vet_admin_lotes` / `vet_admin_registros` (SELECT para el correo del asesor). Las políticas `*_read_public` (`USING (true)`) se eliminaron: rompían el aislamiento entre productores.
 - `verificarAlertas()` es fire-and-forget: se llama sin `await` en `guardarRegistro`. Si falla, queda en `console.warn` sin interrumpir el flujo.
-- RLS en Supabase garantiza aislamiento: cada usuario ve y modifica solo sus propios `lotes_produccion` y `registros`.
+- RLS en Supabase garantiza aislamiento: cada usuario ve y modifica solo sus propios `lotes` y `registros`.
 - El remitente de email (`ALERTA_FROM`) debe ser un dominio verificado en Resend. `onboarding@resend.dev` solo funciona en modo test de Resend.
 - GitHub Pages sirve la raíz del repo públicamente — no incluir archivos con credenciales reales.
 

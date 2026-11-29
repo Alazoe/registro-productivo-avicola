@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Registro Productivo Avícola</title>
@@ -217,6 +218,264 @@ label:first-child{margin-top:0}
 .alerta-ok{background:#e4ede5;color:var(--verde)}
 .alerta-warn{background:#f6efd9;color:#7b5e00}
 .alerta-err{background:#ffebee;color:var(--rojo)}
+/* ══ REDISEÑO 2026-10 — estilo minimalista (encabezado, barra inferior, Registro) ══
+   Sobrescribe reglas anteriores; mantiene la paleta y tipografías de avivet.cl. */
+:root{ --card:#fffdf8; --line:#e8e2d4; --ink:#1c2118; --green-l:#e4ede5; --gold-l:#f6eed8; --red-l:#f8e4e0; }
+body{background:var(--gris-f);padding-bottom:84px}
+
+/* Encabezado */
+.hdr{display:flex;align-items:center;gap:12px;padding:20px 18px 6px;position:relative}
+.hdr-txt{flex:1;min-width:0}
+.hdr-txt small{font-size:.74rem;color:var(--muted);font-weight:500}
+.hdr-txt h1{font-family:var(--serif);font-weight:600;font-size:1.45rem;letter-spacing:-.02em;line-height:1.14;color:var(--ink)}
+.hdr-txt h1 em{font-style:normal;color:var(--verde)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--verde-o);color:#fff;border:0;font:700 .85rem 'DM Sans',sans-serif;cursor:pointer;flex-shrink:0}
+.menu{display:none;position:absolute;right:16px;top:66px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(28,33,24,.16);min-width:220px;z-index:150;overflow:hidden}
+.menu.visible{display:block}
+.menu a,.menu-user{display:block;padding:12px 16px;font-size:.88rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.menu-user{font-size:.74rem;color:var(--muted);word-break:break-all}
+.menu a:last-child{border-bottom:0}
+.menu .menu-salir{color:var(--rojo)}
+
+/* Barra inferior */
+.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:120;background:var(--card);border-top:1px solid var(--line);border-bottom:0;height:68px;padding-bottom:env(safe-area-inset-bottom);display:flex}
+.tab{flex:1;border:0;padding:9px 2px 0;font-size:.66rem;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab.active{color:var(--verde-o);border:0}
+.tab svg{display:block}
+
+/* Página y tarjetas genéricas, más livianas */
+.page{padding:6px 16px 16px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:none}
+.card-header{background:none;border-bottom:0;padding:14px 16px 0;font-size:.7rem;letter-spacing:.1em;color:var(--muted)}
+.lbl{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:22px 4px 10px;display:flex;align-items:center;gap:8px}
+.lbl.sub{margin-top:16px}
+.lbl span{text-transform:none;letter-spacing:0;font-weight:500}
+
+/* Selector de lote como chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;flex-wrap:nowrap}
+.chips::-webkit-scrollbar{display:none}
+.lote-btn{flex:0 0 auto;min-width:0;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.82rem;font-weight:600;color:#5a6450;white-space:nowrap}
+.lote-btn.activo{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+.lote-info{display:inline;margin:0 0 0 5px;font-size:.78rem;opacity:.6;font-weight:500}
+#g-lotes-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Tarjeta principal: postura */
+.hero{background:var(--verde-o);color:#fff;border-radius:24px;padding:18px;display:flex;gap:16px;align-items:center;margin-top:14px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.05)}
+.ring{width:88px;height:88px;flex-shrink:0;position:relative}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.ring circle#ring-arc{transition:stroke-dashoffset .8s ease}
+.hero-t{min-width:0}
+.hero-t small{font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.hero-t p{font-size:.88rem;margin-top:3px;line-height:1.35}
+.hero-t .pill{display:inline-block;margin-top:9px;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:600}
+.hero-mini{display:flex;justify-content:space-between;gap:8px;padding:10px 6px 0;font-size:.74rem;color:var(--muted)}
+.hero-mini b{color:var(--ink);font-weight:700}
+.hero-mini b.rojo{color:var(--rojo)} .hero-mini b.naranja{color:var(--naranja)}
+
+/* Modo edición */
+.banner-edicion{background:var(--gold-l);color:#6b4f08;box-shadow:none;border-radius:16px;margin:14px 0 0;padding:11px 14px}
+.btn-cancelar-ed{border:1px solid #d9c48f;color:#6b4f08;background:var(--card);border-radius:999px;padding:6px 12px}
+
+/* Semana + fecha */
+.semana-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px}
+.semana{display:flex;justify-content:space-between;gap:2px}
+.dia{flex:1;max-width:48px;text-align:center;padding:7px 0 8px;border-radius:14px;font-size:.64rem;color:var(--muted);font-weight:600;cursor:pointer;border:0;background:none;font-family:inherit}
+.dia b{display:block;font-size:1rem;color:var(--ink);margin:2px 0 5px;font-weight:600}
+.dia i{display:block;width:6px;height:6px;border-radius:50%;margin:0 auto;background:transparent}
+.dia.ok i{background:var(--verde)}
+.dia.falta{background:var(--red-l)} .dia.falta b{color:var(--rojo)} .dia.falta i{background:var(--rojo)}
+.dia.sel{background:var(--ink);color:#c9c4b6} .dia.sel b{color:#fff} .dia.sel i{background:var(--gold)}
+.dia.sel.falta i{background:#e98d80}
+.fecha-row{margin-top:8px;gap:6px}
+.fecha-input{border:1px solid var(--line);border-radius:12px;font-size:.88rem;padding:9px 10px;color:#5a6450;background:var(--gris-f)}
+.fecha-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:1.2rem}
+.aviso-huecos{background:var(--red-l);border:0;border-radius:12px;font-size:.76rem;font-weight:600;margin-top:8px;align-items:center;gap:8px}
+.aviso-huecos.visible{display:flex}
+.aviso-huecos button{margin-left:auto;border:0;background:var(--card);color:var(--rojo);font:700 .72rem 'DM Sans',sans-serif;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+
+/* Huevos (campo grande) */
+.big{background:var(--card);border:1.5px solid var(--verde);border-radius:24px;padding:14px 18px;margin-bottom:8px;box-shadow:0 0 0 4px rgba(61,122,66,.08)}
+.big-l{font-size:.76rem;color:var(--muted);font-weight:600;margin:0}
+.big .big-in{width:100%;border:0;background:none;text-align:left;padding:2px 0;font:600 2.4rem var(--serif);color:var(--ink);margin:0}
+.big .big-in:focus{background:none}
+.vivo{display:flex;gap:6px;flex-wrap:wrap;min-height:4px}
+.tag{font-size:.74rem;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--green-l);color:var(--verde-o)}
+.tag.g{background:var(--gold-l);color:#8a6508}
+.tag.r{background:var(--red-l);color:var(--rojo)}
+
+/* Campos con − / + */
+.campo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 6px 6px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.campo-ico{width:36px;height:36px;border-radius:12px;background:var(--gris-f);display:grid;place-items:center;font-size:1.05rem;flex-shrink:0}
+.campo-t{flex:1;min-width:0}.campo-t div{font-weight:600;font-size:.92rem}.campo-t small{font-size:.72rem;color:var(--muted);display:block;line-height:1.3}
+.step{display:flex;align-items:center;background:var(--gris-f);border-radius:14px;flex-shrink:0}
+.step button{width:36px;height:44px;border:0;background:none;font-size:1.25rem;color:#5a6450;cursor:pointer}
+.step .campo-input{margin:0;width:70px;min-width:0;border:0;background:none;padding:6px 0;font-size:1.1rem}
+.step .campo-input:focus{background:var(--card);border-radius:10px}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+
+/* Clasificación */
+.btn-toggle{margin-left:auto;background:none;color:var(--verde);font-size:.76rem;text-transform:none;letter-spacing:0;padding:0}
+.btn-toggle.on{background:none;color:var(--verde)}
+.sizes{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 10px}
+.tamano-grid{grid-template-columns:repeat(6,1fr);gap:4px;align-items:end}
+.tamano-item{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center}
+.tamano-item svg{margin-bottom:6px}
+.tamano-grid .tamano-input{margin:0;border:0;background:var(--gris-f);border-radius:9px;padding:6px 0;font-size:.95rem}
+.tamano-grid .tamano-input:focus{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--verde-c)}
+.tamano-label{font-size:.6rem;margin:5px 0 0;color:var(--muted)}
+.tamano-rango{font-size:.56rem;margin:0}
+.clas-bar{height:8px;border-radius:99px;background:var(--gris-f);margin:14px 4px 0;overflow:hidden;display:flex}
+.clas-bar i{display:block;height:100%}
+.total-row{background:none;border:0;padding:8px 4px 0;margin:0;font-size:.74rem}
+.total-label{font-size:.74rem;color:var(--muted);font-weight:500}
+.total-val{font-size:.8rem;color:var(--ink)}
+.total-row.nv{padding-top:8px}
+.calidad-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+.calidad-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px}
+.calidad-label{font-size:.62rem;color:var(--muted);margin-bottom:4px;text-transform:none;font-weight:600}
+.calidad-grid .calidad-input{margin:0;border:0;background:var(--gris-f);border-radius:9px;padding:6px 0;font-size:1rem}
+
+/* Nota */
+.nota-btn{width:100%;margin-top:14px;background:var(--card);border:1px dashed #d3cbb8;border-radius:16px;padding:13px 16px;font:500 .84rem 'DM Sans',sans-serif;color:var(--muted);text-align:left;cursor:pointer}
+.nota{width:100%;border:1px solid var(--line);border-radius:16px;padding:12px;font:.9rem 'DM Sans',sans-serif;resize:vertical;outline:none;background:var(--card)}
+.nota:focus{border-color:var(--verde-c)}
+
+/* Botón guardar fijo sobre la barra */
+.cta-wrap{position:sticky;bottom:80px;margin-top:18px;z-index:50}
+.cta-wrap .btn{background:var(--ink);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(28,33,24,.3);margin:0}
+.cta-wrap .btn.edicion{background:#6b4f08}
+.cta-flecha{color:var(--gold)}
+
+/* Hoja "día guardado" */
+.hoja-fondo{position:fixed;inset:0;background:rgba(17,21,16,.5);z-index:400;opacity:0;pointer-events:none;transition:.25s}
+.hoja{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:12px 24px calc(24px + env(safe-area-inset-bottom));text-align:center;z-index:401;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.3,1.1)}
+.hoja-fondo.visible{opacity:1;pointer-events:all}
+.hoja.visible{transform:none}
+.hoja-grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 16px}
+.hoja-check{stroke-dasharray:50;stroke-dashoffset:50}
+.hoja.visible .hoja-check{animation:trazo .5s .25s ease forwards}
+@keyframes trazo{to{stroke-dashoffset:0}}
+.hoja h3{font-family:var(--serif);font-size:1.6rem;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.hoja-sub{color:var(--muted);font-size:.86rem;margin-top:3px}
+.hoja-dato{display:flex;gap:12px;align-items:center;text-align:left;background:var(--gold-l);border-radius:18px;padding:13px;margin-top:16px}
+.hoja-dato .m{width:42px;height:42px;border-radius:14px;background:var(--card);display:grid;place-items:center;font-size:1.25rem;flex-shrink:0}
+.hoja-dato small{display:block;font-size:.66rem;color:#8a6508;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.hoja-dato b{font-size:.92rem}
+.hoja-res{display:flex;justify-content:space-around;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.hoja-res div{font-size:.7rem;color:var(--muted);font-weight:600}
+.hoja-res b{display:block;font-size:1.1rem;color:var(--ink);font-family:var(--serif);font-weight:600}
+#toast{bottom:150px}
+
+/* Tendencia */
+.t-periodo{margin-top:12px}
+.chip-p{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:600 .8rem 'DM Sans',sans-serif;color:#5a6450;cursor:pointer}
+.chip-p.activo{background:var(--verde-o);border-color:var(--verde-o);color:#fff}
+.t-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.t-kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.t-kpi small{font-size:.7rem;color:var(--muted);font-weight:600}
+.t-kpi b{display:block;font-family:var(--serif);font-size:1.55rem;font-weight:600;margin:4px 0 2px;letter-spacing:-.02em;color:var(--ink)}
+.t-kpi em{font-style:normal;font-size:.72rem;font-weight:600;color:var(--muted)}
+.t-kpi em.up{color:var(--verde)} .t-kpi em.dn{color:#a8481f}
+.t-chart{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px 14px;margin-top:12px}
+.t-chart h3{font-size:.95rem;font-weight:600}
+.t-chart p{font-size:.74rem;color:var(--muted);margin-top:2px}
+.seg{display:flex;background:var(--gris-f);border-radius:12px;padding:3px;margin:12px 0 10px;overflow-x:auto;scrollbar-width:none;gap:2px}
+.seg::-webkit-scrollbar{display:none}
+.seg .gtab{flex:1 0 auto;min-width:0;border:0;background:none;font:600 .74rem 'DM Sans',sans-serif;padding:8px 10px;border-radius:10px;color:var(--muted);white-space:nowrap}
+.seg .gtab.activo{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg.mini{display:inline-flex;margin:0 0 8px}
+.chart-wrap{height:280px}
+.tabla-semanal th{background:var(--ink)}
+#t-hitos .hito{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 14px;margin-bottom:8px}
+.hito .m{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:var(--gold-l);flex-shrink:0}
+.hito b{font-size:.9rem}.hito small{display:block;font-size:.74rem;color:var(--muted)}
+.hito.lock{opacity:.6}.hito.lock .m{background:var(--gris-f);filter:grayscale(1)}
+.hito .prog{height:5px;border-radius:9px;background:var(--gris-f);margin-top:6px;width:170px;overflow:hidden}
+.hito .prog i{display:block;height:100%;background:var(--gold)}
+.t-detalle{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 14px}
+.t-detalle summary{cursor:pointer;padding:12px 0;font-size:.84rem;font-weight:600;color:var(--verde-o)}
+.t-detalle[open]{padding-bottom:14px}
+
+/* Historial */
+.h-acciones{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:.78rem;color:var(--muted)}
+.h-sem{display:flex;align-items:baseline;gap:8px;margin:20px 4px 8px}
+.h-sem b{font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--ink)}
+.h-sem small{font-size:.74rem;color:var(--muted)}
+.h-sem em{margin-left:auto;font-style:normal;font-size:.76rem;font-weight:700;color:var(--verde)}
+.h-sem em.dn{color:#a8481f}
+.h-lista{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.h-dia{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;font-family:inherit;text-align:left;color:inherit}
+.h-dia:last-child{border-bottom:0}
+.h-dia:active{background:var(--gris-f)}
+.h-d{width:36px;text-align:center;font-size:.62rem;color:var(--muted);font-weight:700;text-transform:uppercase;flex-shrink:0}
+.h-d b{display:block;font-size:1.05rem;color:var(--ink)}
+.h-mid{flex:1;min-width:0}
+.h-mid div{font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-mid small{font-size:.72rem;color:var(--muted)}
+.h-bar{height:6px;border-radius:9px;background:var(--gris-f);margin-top:6px;position:relative}
+.h-bar i{display:block;height:100%;border-radius:9px;background:var(--verde)}
+.h-bar u{position:absolute;top:-3px;width:2px;height:12px;background:var(--gold);border-radius:1px}
+.h-pct{font-family:var(--serif);font-weight:600;font-size:1.05rem;width:50px;text-align:right;flex-shrink:0}
+.h-dia.falta{background:var(--red-l)}
+.h-dia.falta .h-mid div,.h-dia.falta .h-d b{color:var(--rojo)}
+.h-dia.hoy .h-mid div{color:var(--muted)}
+.h-btn{font-size:.72rem;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--rojo);color:#fff;flex-shrink:0}
+.h-btn.hoy{background:var(--ink)}
+.h-mas{text-align:center;margin-top:16px}
+
+/* Pesaje */
+.tab{font-size:.62rem}
+.p-fecha{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.p-fila label{display:block;font-size:.7rem;font-weight:600;color:var(--muted);margin:0 0 5px}
+.p-fila select,.p-fila .fecha-input{width:100%;margin:0;padding:9px 10px;font-size:.88rem;border:1px solid var(--line);border-radius:12px;background:var(--gris-f)}
+.p-edad{grid-column:1/-1;font-size:.76rem;color:var(--verde);font-weight:600}
+.p-manual{margin-top:4px}
+.p-in{display:flex;align-items:center;gap:8px}
+.p-in .big-in{flex:1;min-width:0;font-size:2rem}
+.p-add,.p-mic{width:48px;height:48px;border-radius:14px;border:0;font-size:1.3rem;cursor:pointer;flex-shrink:0}
+.p-add{background:var(--ink);color:#fff}
+.p-mic{background:var(--gris-f)}
+.p-mic.activo{background:var(--rojo);color:#fff;animation:latido 1s infinite}
+@keyframes latido{50%{opacity:.6}}
+.p-ayuda{display:block;font-size:.74rem;color:var(--muted);margin-top:6px}
+.p-chips{display:flex;flex-wrap:wrap;gap:6px}
+.p-chip{font:600 .8rem 'DM Sans',sans-serif;padding:6px 10px;border-radius:999px;border:1px solid #cfe0d0;background:var(--green-l);color:var(--verde-o);cursor:pointer}
+.p-chip.fuera{background:var(--gold-l);border-color:#e7d7a8;color:#7b5e00}
+.p-chip.muy{background:var(--red-l);border-color:#efc3bb;color:var(--rojo)}
+.p-aviso{margin-top:10px;background:var(--red-l);color:var(--rojo);border-radius:12px;padding:9px 12px;font-size:.78rem;font-weight:600}
+.p-curva{margin-top:10px;border-radius:14px;padding:11px 14px;font-size:.84rem;font-weight:600}
+.p-curva.ok{background:var(--green-l);color:var(--verde-o)} .p-curva.bajo{background:var(--gold-l);color:#7b5e00} .p-curva.sobre{background:#e3edf2;color:#1e5a7a}
+.p-ult{background:var(--verde-o);color:#fff;border-radius:24px;padding:18px 20px;margin-top:14px}
+.p-ult small{font-size:.68rem;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.p-ult b{display:block;font-family:var(--serif);font-size:2rem;font-weight:600;margin:4px 0 2px}
+.p-ult .pill{display:inline-block;margin:8px 6px 0 0;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:600}
+#p-lista .h-dia .h-pct{width:auto;font-size:.95rem}
+.hoja#hoja-pes{max-height:88vh;overflow-y:auto}
+#hp-hist svg{width:100%;height:auto}
+
+/* Plantel */
+.pl-grp{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pl-it{display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-bottom:1px solid var(--line);width:100%;background:none;font-family:inherit;text-align:left;color:var(--ink);cursor:pointer;text-decoration:none}
+.pl-it:last-child{border-bottom:0}
+.pl-it:active{background:var(--gris-f)}
+.pl-ico{width:34px;height:34px;border-radius:11px;background:var(--gris-f);display:grid;place-items:center;font-size:1rem;flex-shrink:0}
+.pl-sem{width:42px;height:42px;border-radius:14px;background:var(--green-l);color:var(--verde-o);display:grid;place-items:center;font-family:var(--serif);font-weight:600;flex-shrink:0;line-height:1}
+.pl-sem small{display:block;font-family:'DM Sans',sans-serif;font-size:.52rem;font-weight:600;opacity:.7}
+.pl-t{flex:1;min-width:0}
+.pl-t div{font-size:.9rem;font-weight:600}
+.pl-t small{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-v{font-size:.78rem;color:var(--muted);font-weight:600;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-chev{color:#c3bba8;font-size:1.2rem;margin-left:2px}
+.pl-add{justify-content:center;color:var(--verde);font-weight:700;font-size:.86rem}
+.pl-salir .pl-t div{color:var(--rojo)}
+.pl-volver{background:none;border:0;color:var(--verde);font:600 .9rem 'DM Sans',sans-serif;padding:12px 0 2px;cursor:pointer}
+.pl-tit{font-family:var(--serif);font-weight:600;font-size:1.35rem;letter-spacing:-.02em;margin:4px 2px 14px}
+.pl-sec .card{margin-bottom:12px}
+.pl-sec .card-body > p:first-child{margin-top:0}
+.lote-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--verde);border-radius:18px;box-shadow:none}
+.lote-card.archivado{border-left-color:#c9c2b2}
 </style>
 </head>
 <body>
@@ -260,247 +519,321 @@ label:first-child{margin-top:0}
 <!-- APP -->
 <div id="app" style="display:none">
 
-<nav class="nav">
-  <h1>🐔 Registro Productivo</h1>
-  <a class="nav-link" href="../ventas/#bodega" title="Bodega y stock">📦 Bodega</a>
-  <a class="nav-link" href="../ventas/#pedidos" title="Pedidos de clientes">📋 Pedidos</a>
-  <a class="nav-link" href="../ventas/#ventas" title="Ventas">💰 Ventas</a>
-  <a class="nav-link" href="../../docs/manual.html" target="_blank" rel="noopener" title="Manual de usuario">📖 Manual</a>
-  <span class="nav-user" id="nav-user" onclick="logout()">— sesión —</span>
-</nav>
+<header class="hdr">
+  <div class="hdr-txt">
+    <small id="hdr-sub">—</small>
+    <h1 id="hdr-titulo">Registro</h1>
+  </div>
+  <button class="avatar" id="avatar" onclick="toggleMenu(event)" aria-label="Menú">·</button>
+  <div class="menu" id="menu">
+    <div class="menu-user" id="nav-user">— sesión —</div>
+    <a href="../ventas/#bodega">📦 Bodega</a>
+    <a href="../ventas/#pedidos">📋 Pedidos</a>
+    <a href="../ventas/#ventas">💰 Ventas</a>
+    <a href="../../docs/manual.html" target="_blank" rel="noopener">📖 Manual de uso</a>
+    <a href="#" onclick="logout();return false" class="menu-salir">↪ Cerrar sesión</a>
+  </div>
+</header>
 
-<div class="tabs">
-  <div class="tab active" onclick="irTab('registro')">📋 Registro</div>
-  <div class="tab" onclick="irTab('graficos')">📊 Gráficos</div>
-  <div class="tab" onclick="irTab('datos')">📂 Datos</div>
-  <div class="tab" onclick="irTab('lotes')">🐔 Lotes</div>
-</div>
+<nav class="tabs">
+  <div class="tab active" onclick="irTab('registro')"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="14" height="17" rx="3"/><path d="M8 9h6M8 13h6"/></svg>Registro</div>
+  <div class="tab" onclick="irTab('pesaje')"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h14M6 19l1.5-10h7L16 19M8 9a3 3 0 0 1 6 0"/></svg>Pesaje</div>
+  <div class="tab" onclick="irTab('graficos')"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18l5-6 4 3 7-9"/></svg>Tendencia</div>
+  <div class="tab" onclick="irTab('datos')"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h14M4 11h14M4 17h9"/></svg>Historial</div>
+  <div class="tab" onclick="irTab('lotes')"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="3"/><path d="M11 2v3M11 17v3M2 11h3M17 11h3"/></svg>Plantel</div>
+</nav>
 
 <div id="banner-cuenta" style="display:none;background:#1e5a7a;color:#fff;padding:9px 14px;font-size:.82rem;font-weight:600;text-align:center"></div>
 
 <!-- ══ TAB REGISTRO ══════════════════════════════════════ -->
 <div class="page active" id="page-registro">
 
+  <div class="lotes-btns chips" id="lotes-btns"><span style="color:#aaa;font-size:.85rem">Cargando…</span></div>
+
+  <div class="hero" id="card-info" style="display:none">
+    <div class="ring">
+      <svg width="88" height="88" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="9"/><circle id="ring-arc" cx="48" cy="48" r="40" fill="none" stroke="#e0b44a" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 48 48)"/><line id="ring-meta" x1="48" y1="3" x2="48" y2="15" stroke="#fff" stroke-width="2"/></svg>
+      <b id="info-postura">—</b>
+    </div>
+    <div class="hero-t">
+      <small id="info-titulo">Último registro</small>
+      <p id="info-detalle">—</p>
+      <span class="pill" id="info-pill">—</span>
+    </div>
+  </div>
+  <div class="hero-mini" id="hero-mini" style="display:none">
+    <span><b id="info-aves">—</b> aves</span><span><b id="info-edad">—</b></span><span>Mort. 7d <b id="info-mort-7d">—</b></span>
+  </div>
+
   <div class="banner-edicion" id="banner-edicion">
-    <span style="font-size:1.3rem">✏️</span>
-    <div style="flex:1"><div style="font-size:.9rem;font-weight:700">Modo edición</div><div style="font-size:.75rem;opacity:.9">Registro existente — se sobreescribirá al guardar</div></div>
-    <button class="btn-cancelar-ed" onclick="cancelarEdicion()">✕ Cancelar</button>
+    <span style="font-size:1.1rem">✏️</span>
+    <div style="flex:1"><div style="font-size:.88rem;font-weight:700">Editando un día ya registrado</div><div style="font-size:.74rem;opacity:.85">Al guardar se reemplazan los datos</div></div>
+    <button class="btn-cancelar-ed" onclick="cancelarEdicion()">Cancelar</button>
   </div>
 
-  <div class="card">
-    <div class="card-header">📋 Lote</div>
-    <div class="card-body">
-      <div class="lotes-btns" id="lotes-btns"><span style="color:#aaa;font-size:.85rem">Cargando…</span></div>
+  <div class="lbl">¿Qué día registras?</div>
+  <div class="semana-card">
+    <div class="semana" id="semana"></div>
+    <div class="fecha-row">
+      <button class="fecha-btn" onclick="cambiarFecha(-1)" aria-label="Día anterior">‹</button>
+      <input type="date" class="fecha-input" id="fecha-input" onchange="onFechaChange()">
+      <button class="fecha-btn" onclick="cambiarFecha(1)" aria-label="Día siguiente">›</button>
+    </div>
+    <div class="aviso-huecos" id="aviso-huecos"></div>
+  </div>
+
+  <div class="lbl">Producción del día</div>
+  <div class="big">
+    <label class="big-l" for="f-huevos">🥚 Huevos recogidos</label>
+    <input type="number" class="campo-input big-in" id="f-huevos" min="0" value="0" inputmode="numeric"
+      oninput="validarHuevos();actualizarTotales();actualizarVivo()" onfocus="this.select()">
+    <div class="vivo" id="vivo"></div>
+    <div class="aviso-huevos" id="aviso-huevos"><span>⛔</span><span id="aviso-huevos-txt"></span></div>
+  </div>
+  <div class="campo">
+    <div class="campo-ico">🐔</div>
+    <div class="campo-t"><div>Aves</div><small id="h-aves">—</small></div>
+    <div class="step"><button onclick="paso('f-aves',-1)" aria-label="menos">−</button><input type="number" class="campo-input" id="f-aves" min="0" inputmode="numeric" oninput="validarHuevos();actualizarVivo()" onfocus="this.select()"><button onclick="paso('f-aves',1)" aria-label="más">+</button></div>
+  </div>
+  <div class="campo">
+    <div class="campo-ico">🕊️</div>
+    <div class="campo-t"><div>Mortalidad</div><small id="h-mort">aves muertas en el día</small></div>
+    <div class="step"><button onclick="paso('f-mort',-1)" aria-label="menos">−</button><input type="number" class="campo-input" id="f-mort" min="0" value="0" inputmode="numeric" oninput="actualizarVivo()" onfocus="this.select()"><button onclick="paso('f-mort',1)" aria-label="más">+</button></div>
+  </div>
+  <div class="campo">
+    <div class="campo-ico">🌾</div>
+    <div class="campo-t"><div>Alimento (kg)</div><small id="h-kg">kg entregados en el día</small></div>
+    <div class="step"><button onclick="paso('f-kg',-1)" aria-label="menos">−</button><input type="number" class="campo-input" id="f-kg" min="0" step="0.1" value="0" inputmode="decimal" oninput="actualizarVivo()" onfocus="this.select()"><button onclick="paso('f-kg',1)" aria-label="más">+</button></div>
+  </div>
+
+  <div class="lbl">Clasificación <button class="btn-toggle" id="btn-toggle-clas" onclick="toggleClas()">Clasificar después ›</button></div>
+  <div id="card-tamano">
+    <div id="cuerpo-tamano" class="sizes">
+      <div class="tamano-grid">
+        <div class="tamano-item"><svg width="18" height="23"><ellipse cx="9" cy="12.5" rx="8" ry="10" fill="#efe4cc"/></svg><input type="number" class="tamano-input" id="f-chico" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"><div class="tamano-label">Chico</div><div class="tamano-rango">&lt;47g</div></div>
+        <div class="tamano-item"><svg width="21" height="27"><ellipse cx="10.5" cy="14.5" rx="9.5" ry="12" fill="#e6d5b1"/></svg><input type="number" class="tamano-input" id="f-mediano" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"><div class="tamano-label">Mediano</div><div class="tamano-rango">47–54g</div></div>
+        <div class="tamano-item"><svg width="24" height="31"><ellipse cx="12" cy="16.5" rx="11" ry="14" fill="#d9bf8c"/></svg><input type="number" class="tamano-input" id="f-grande" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"><div class="tamano-label">Grande</div><div class="tamano-rango">54–61g</div></div>
+        <div class="tamano-item"><svg width="27" height="35"><ellipse cx="13.5" cy="18.5" rx="12.5" ry="16" fill="#c9a66a"/></svg><input type="number" class="tamano-input" id="f-xl" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"><div class="tamano-label">XL</div><div class="tamano-rango">61–68g</div></div>
+        <div class="tamano-item"><svg width="30" height="39"><ellipse cx="15" cy="20.5" rx="14" ry="18" fill="#b8860b"/></svg><input type="number" class="tamano-input" id="f-superxl" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"><div class="tamano-label">Super XL</div><div class="tamano-rango">+68g</div></div>
+        <div class="tamano-item"><svg width="32" height="42"><ellipse cx="16" cy="22" rx="15" ry="19.5" fill="#8a6508"/></svg><input type="number" class="tamano-input" id="f-jumbo" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"><div class="tamano-label">Jumbo</div><div class="tamano-rango">+76g</div></div>
+      </div>
+      <div class="clas-bar" id="clas-bar"></div>
+      <div class="total-row"><span class="total-label">Clasificados (tamaños + no vendibles): <b class="total-val" id="total-tamano">0</b></span><span class="total-diff" id="diff-tamano"></span></div>
     </div>
   </div>
 
-  <div class="card" id="card-info" style="display:none">
-    <div class="card-header">📊 Información del lote</div>
-    <div class="card-body">
-      <div class="info-grid">
-        <div class="info-item"><div class="info-label">N° Aves actuales</div><div class="info-value azul" id="info-aves">—</div></div>
-        <div class="info-item"><div class="info-label">Conversión (kg/huevo 7d)</div><div class="info-value" id="info-conv">—</div></div>
-        <div class="info-item"><div class="info-label">Mortalidad hoy</div><div class="info-value" id="info-mort-hoy">—</div></div>
-        <div class="info-item"><div class="info-label">Mortalidad 7 días</div><div class="info-value" id="info-mort-7d">—</div></div>
-        <div class="info-item"><div class="info-label">Edad actual</div><div class="info-value sm" id="info-edad">—</div></div>
-        <div class="info-item"><div class="info-label">% Postura esperado</div><div class="info-value" id="info-esperado">—</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-header">📅 Fecha</div>
-    <div class="card-body">
-      <div class="fecha-row">
-        <button class="fecha-btn" onclick="cambiarFecha(-1)">◀</button>
-        <input type="date" class="fecha-input" id="fecha-input" onchange="onFechaChange()">
-        <button class="fecha-btn" onclick="cambiarFecha(1)">▶</button>
-      </div>
-      <div class="aviso-huecos" id="aviso-huecos"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-header">🐣 Datos de producción</div>
-    <div class="card-body">
-      <div class="campo-row">
-        <div class="campo-label"><span class="campo-icon">🐓</span>N° de aves</div>
-        <input type="number" class="campo-input" id="f-aves" min="0" inputmode="numeric" oninput="validarHuevos()">
-      </div>
-      <div class="campo-row">
-        <div class="campo-label"><span class="campo-icon">⚠️</span>Mortalidad</div>
-        <input type="number" class="campo-input" id="f-mort" min="0" value="0" inputmode="numeric">
-      </div>
-      <div class="campo-row">
-        <div class="campo-label"><span class="campo-icon">🌾</span>Kg alimento</div>
-        <input type="number" class="campo-input" id="f-kg" min="0" step="0.1" value="0" inputmode="decimal">
-      </div>
-      <div class="campo-row" style="flex-direction:column;align-items:stretch;gap:0">
-        <div style="display:flex;align-items:center">
-          <div class="campo-label"><span class="campo-icon">🥚</span>N° de huevos</div>
-          <input type="number" class="campo-input" id="f-huevos" min="0" value="0" inputmode="numeric"
-            oninput="validarHuevos();actualizarTotales()">
-        </div>
-        <div class="aviso-huevos" id="aviso-huevos"><span>⛔</span><span id="aviso-huevos-txt"></span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" id="card-tamano">
-    <div class="card-header">
-      📏 Clasificación por tamaño
-      <button class="btn-toggle" id="btn-toggle-clas" onclick="toggleClas()">⏭ Después</button>
-    </div>
-    <div id="cuerpo-tamano">
-      <div class="card-body">
-        <div class="tamano-grid">
-          <div class="tamano-item"><div class="tamano-label">Chico</div><div class="tamano-rango">&lt;47g</div><input type="number" class="tamano-input" id="f-chico" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-          <div class="tamano-item"><div class="tamano-label">Mediano</div><div class="tamano-rango">47–54g</div><input type="number" class="tamano-input" id="f-mediano" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-          <div class="tamano-item"><div class="tamano-label">Grande</div><div class="tamano-rango">54–61g</div><input type="number" class="tamano-input" id="f-grande" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-          <div class="tamano-item"><div class="tamano-label">XL</div><div class="tamano-rango">61–68g</div><input type="number" class="tamano-input" id="f-xl" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-          <div class="tamano-item"><div class="tamano-label">Super XL</div><div class="tamano-rango">+68g</div><input type="number" class="tamano-input" id="f-superxl" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-          <div class="tamano-item"><div class="tamano-label">Jumbo</div><div class="tamano-rango">+76g</div><input type="number" class="tamano-input" id="f-jumbo" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-        </div>
-        <div class="total-row">
-          <span class="total-label">Total clasificado (tamaños + no vendibles):</span>
-          <span><span class="total-val" id="total-tamano">0</span><span class="total-diff" id="diff-tamano"></span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" id="card-calidad">
-    <div class="card-header">⚠️ No vendibles <span style="font-weight:400;font-size:.68rem;text-transform:none">(incluidos en el total)</span></div>
+  <div id="card-calidad">
+    <div class="lbl sub">No vendibles <span>(incluidos en el total)</span></div>
     <div id="cuerpo-calidad">
-      <div class="card-body">
-        <div class="calidad-grid">
-          <div class="calidad-item"><div class="calidad-label">Sucios</div><input type="number" class="calidad-input" id="f-sucios" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-          <div class="calidad-item"><div class="calidad-label">Rotos</div><input type="number" class="calidad-input" id="f-rotos" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-          <div class="calidad-item"><div class="calidad-label">Trizados</div><input type="number" class="calidad-input" id="f-trizados" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-          <div class="calidad-item"><div class="calidad-label">Con sangre</div><input type="number" class="calidad-input" id="f-sangre" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()"></div>
-        </div>
-        <div class="total-row" style="background:#fff3e0;border-color:#ffcc80;margin-top:10px">
-          <span class="total-label" style="color:#6d4c41">Total no vendibles:</span>
-          <span><span class="total-val" id="total-calidad" style="color:var(--naranja)">0</span><span class="total-diff" id="diff-calidad"></span></span>
-        </div>
+      <div class="calidad-grid">
+        <div class="calidad-item"><div class="calidad-label">Sucios</div><input type="number" class="calidad-input" id="f-sucios" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"></div>
+        <div class="calidad-item"><div class="calidad-label">Rotos</div><input type="number" class="calidad-input" id="f-rotos" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"></div>
+        <div class="calidad-item"><div class="calidad-label">Trizados</div><input type="number" class="calidad-input" id="f-trizados" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"></div>
+        <div class="calidad-item"><div class="calidad-label">Con sangre</div><input type="number" class="calidad-input" id="f-sangre" min="0" value="0" inputmode="numeric" oninput="actualizarTotales()" onfocus="this.select()"></div>
       </div>
+      <div class="total-row nv"><span class="total-label">Total no vendibles: <b class="total-val" id="total-calidad">0</b></span><span class="total-diff" id="diff-calidad"></span></div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="card-header">📝 Observaciones</div>
-    <div class="card-body">
-      <textarea id="f-obs" rows="3" placeholder="Notas del día (opcional)"
-        style="width:100%;border:1.5px solid #ddd8cc;border-radius:8px;padding:10px;font-size:.9rem;font-family:inherit;resize:vertical;outline:none"
-        onfocus="this.style.borderColor='var(--verde-c)'" onblur="this.style.borderColor='#ddd8cc'"></textarea>
-    </div>
+  <button class="nota-btn" id="nota-btn" onclick="abrirNota()">✎ &nbsp;Agregar notas del día</button>
+  <div id="nota-wrap" style="display:none">
+    <div class="lbl">Nota de este lote <span id="nota-lote-nombre"></span></div>
+    <textarea id="f-obs" rows="2" placeholder="Solo para este lote. Ej: cambio de alimento, aves decaídas…" class="nota"></textarea>
+    <div class="lbl">Nota general del día <span>(todos los lotes)</span></div>
+    <textarea id="f-nota-gral" rows="2" placeholder="Para todo el plantel. Ej: temporal, corte de luz, visita técnica…" class="nota"></textarea>
   </div>
 
-  <button class="btn btn-verde" id="btn-guardar" onclick="guardarRegistro(false)" disabled>✅ Guardar registro</button>
-  <div style="height:8px"></div>
+  <div class="cta-wrap"><button class="btn btn-verde" id="btn-guardar" onclick="guardarRegistro(false)" disabled>Guardar día <span class="cta-flecha">→</span></button></div>
 </div>
 
-<!-- ══ TAB GRÁFICOS ══════════════════════════════════════ -->
+<!-- HOJA "DÍA GUARDADO" -->
+<div class="hoja-fondo" id="hoja-fondo" onclick="cerrarHoja()"></div>
+<div class="hoja" id="hoja">
+  <div class="hoja-grab"></div>
+  <svg width="66" height="80" viewBox="0 0 76 92"><ellipse cx="38" cy="50" rx="34" ry="40" fill="#f6eed8"/><ellipse cx="38" cy="50" rx="34" ry="40" fill="none" stroke="#b8860b" stroke-width="3"/><path class="hoja-check" d="M24 52l10 10 19-22" fill="none" stroke="#2a5430" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h3 id="hoja-titulo">¡Día guardado!</h3>
+  <div class="hoja-sub" id="hoja-sub"></div>
+  <div class="hoja-dato" id="hoja-dato" style="display:none"><div class="m" id="hoja-dato-ico"></div><div><small>Dato del día</small><b id="hoja-dato-txt"></b></div></div>
+  <div class="hoja-res" id="hoja-res"></div>
+  <button class="btn btn-verde" onclick="cerrarHoja()" style="margin-top:18px">Listo</button>
+</div>
+
+<!-- ══ TAB PESAJE ══════════════════════════════════════════ -->
+<div class="page" id="page-pesaje">
+  <div class="chips" id="p-lotes-btns"></div>
+  <div id="p-ultimo"></div>
+
+  <div class="lbl">Nuevo pesaje</div>
+  <div class="semana-card p-fecha">
+    <div class="p-fila"><label for="p-fecha">Fecha</label><input type="date" class="fecha-input" id="p-fecha" onchange="onFechaPesaje()"></div>
+    <div class="p-fila"><label for="p-semana">Semana de vida</label><select id="p-semana" onchange="renderPesos()"></select></div>
+    <div class="p-edad" id="p-edad"></div>
+  </div>
+
+  <div class="seg" id="p-modos">
+    <button class="gtab activo" id="pm-manual" onclick="setModoPesaje('manual')">⌨️ Tipear</button>
+    <button class="gtab" id="pm-foto" onclick="setModoPesaje('foto')">📷 Foto</button>
+    <button class="gtab" id="pm-excel" onclick="setModoPesaje('excel')">📊 Excel</button>
+  </div>
+  <div id="pp-manual" class="big p-manual">
+    <label class="big-l" for="p-peso">Peso de cada ave (kg o gramos)</label>
+    <div class="p-in">
+      <input type="text" inputmode="decimal" id="p-peso" class="big-in" placeholder="1,250" oninput="actualizarBtnPesaje()" onkeydown="if(event.key==='Enter'){event.preventDefault();agregarPeso()}">
+      <button class="p-add" onclick="agregarPeso()" aria-label="Agregar">＋</button>
+      <button class="p-mic" id="btn-mic" onclick="toggleVoz()" aria-label="Dictar por voz">🎤</button>
+    </div>
+    <small class="p-ayuda">Escribe 1250 o 1,25 y presiona Enter. Con 🎤 puedes dictarlos.</small>
+  </div>
+  <div id="pp-foto" class="semana-card" style="display:none">
+    <p class="p-ayuda" style="margin:2px 2px 10px">Fotografía la planilla de pesaje: la app lee los pesos automáticamente.</p>
+    <div style="display:flex;gap:8px">
+      <button class="chip-p" onclick="document.getElementById('p-foto-cam').click()">📷 Tomar foto</button>
+      <button class="chip-p" onclick="document.getElementById('p-foto-arch').click()">📁 Elegir archivo</button>
+    </div>
+    <input type="file" id="p-foto-cam" accept="image/*" capture="environment" onchange="onFotoPesaje(this)" style="display:none">
+    <input type="file" id="p-foto-arch" accept="image/*,application/pdf" onchange="onFotoPesaje(this)" style="display:none">
+    <img id="p-foto-prev" alt="" style="display:none;max-width:100%;border-radius:12px;margin-top:10px">
+    <div id="p-foto-nombre" class="p-ayuda"></div>
+    <button class="btn btn-verde" id="btn-leer-foto" onclick="leerFotoPesaje()" style="display:none;margin-top:10px">Leer pesos de la foto</button>
+  </div>
+  <div id="pp-excel" class="semana-card" style="display:none">
+    <p class="p-ayuda" style="margin:2px 2px 10px">Sube un Excel o CSV con los pesos (en kg o gramos, en cualquier columna).</p>
+    <button class="chip-p" onclick="document.getElementById('p-excel-arch').click()">📊 Elegir archivo</button>
+    <input type="file" id="p-excel-arch" accept=".xlsx,.xls,.csv" onchange="onExcelPesaje(this)" style="display:none">
+    <div id="p-excel-estado" class="p-ayuda" style="margin-top:8px"></div>
+    <button class="btn btn-verde" id="btn-importar-excel" onclick="importarExcelPesaje()" style="display:none;margin-top:10px"></button>
+  </div>
+
+  <div id="p-resultado" style="display:none">
+    <div class="lbl">Pesos ingresados <span id="p-n"></span><button class="btn-toggle" onclick="limpiarPesos()">Borrar todos</button></div>
+    <div class="p-chips" id="p-chips"></div>
+    <div class="p-aviso" id="p-outlier" style="display:none"></div>
+    <div class="t-kpis" id="p-stats"></div>
+    <div class="p-curva" id="p-curva"></div>
+  </div>
+
+  <div class="cta-wrap"><button class="btn btn-verde" id="btn-guardar-pesaje" onclick="guardarPesaje()" disabled>Guardar pesaje <span class="cta-flecha">→</span></button></div>
+
+  <div class="lbl">Pesajes anteriores</div>
+  <div id="p-lista"></div>
+</div>
+
+<!-- HOJA DETALLE DE PESAJE -->
+<div class="hoja-fondo" id="hoja-pes-fondo" onclick="cerrarDetallePesaje()"></div>
+<div class="hoja" id="hoja-pes">
+  <div class="hoja-grab"></div>
+  <h3 id="hp-titulo" style="font-size:1.3rem"></h3>
+  <div class="hoja-sub" id="hp-sub"></div>
+  <div id="hp-hist" style="margin-top:12px"></div>
+  <div style="display:flex;gap:8px;margin-top:14px">
+    <button class="btn btn-gris" onclick="eliminarPesaje()" style="flex:1;margin:0">Eliminar</button>
+    <button class="btn btn-verde" onclick="cerrarDetallePesaje()" style="flex:1;margin:0">Listo</button>
+  </div>
+</div>
+
+<!-- ══ TAB TENDENCIA (id interno: graficos) ══════════════════════ -->
 <div class="page" id="page-graficos">
-  <div class="card">
-    <div class="card-header">📋 Lote</div>
-    <div class="card-body">
-      <div class="lotes-btns" id="g-lotes-btns"><span style="color:#aaa;font-size:.85rem">Cargando…</span></div>
+  <div class="lotes-btns chips" id="g-lotes-btns"><span style="color:#aaa;font-size:.85rem">Cargando…</span></div>
+  <div id="g-sin-lote" class="alerta alerta-info" style="margin-top:14px">Selecciona un lote para ver su tendencia</div>
+  <div id="g-contenido" style="display:none">
+
+    <div class="chips t-periodo" id="t-periodo">
+      <button class="chip-p activo" onclick="setPeriodoT(7)">7 días</button>
+      <button class="chip-p" onclick="setPeriodoT(30)">30 días</button>
+      <button class="chip-p" onclick="setPeriodoT(0)">Todo el lote</button>
     </div>
-  </div>
-  <div class="card">
-    <div class="card-header">📊 Gráficos</div>
-    <div class="card-body">
-      <div id="g-sin-lote" class="alerta alerta-info">Selecciona un lote arriba para ver los gráficos</div>
-      <div id="g-contenido" style="display:none">
-        <div class="resumen-cards">
-          <div class="r-card azul"><div class="r-card-titulo">📦 Acumulado</div><div class="r-card-valor" id="g-acumulado">—</div><div class="r-card-sub">huevos</div></div>
-          <div class="r-card verde"><div class="r-card-titulo">📅 Prom. 7 días</div><div class="r-card-valor" id="g-semana">—</div><div class="r-card-sub">% postura</div></div>
-          <div class="r-card naranja"><div class="r-card-titulo">🥚 Último día</div><div class="r-card-valor" id="g-ultimo">—</div><div class="r-card-sub">% postura</div></div>
-        </div>
-        <div class="graficos-tabs">
-          <button class="gtab activo" onclick="cambiarGtab('kpis')" id="gtab-kpis">🎯 KPIs</button>
-          <button class="gtab" onclick="cambiarGtab('curva')" id="gtab-curva">📈 Postura</button>
-          <button class="gtab" onclick="cambiarGtab('acumulado')" id="gtab-acumulado">📊 Acum</button>
-          <button class="gtab" onclick="cambiarGtab('tamano')" id="gtab-tamano">📏 Tam</button>
-          <button class="gtab" onclick="cambiarGtab('mortalidad')" id="gtab-mortalidad">☠️ Mort</button>
-          <button class="gtab" onclick="cambiarGtab('novend')" id="gtab-novend">⚠️ No vend</button>
-          <button class="gtab" onclick="cambiarGtab('tabla')" id="gtab-tabla">📋 Tabla</button>
-          <button class="gtab" onclick="cambiarGtab('dona')" id="gtab-dona">🍩 Semanal</button>
-        </div>
-        <div id="postura-agrup" style="display:none;gap:6px;margin:8px 0;justify-content:flex-end">
-          <button class="gtab activo" id="pa-dia" onclick="setPosturaAgrup('dia')" style="flex:0 0 auto;min-width:auto;padding:6px 14px">Diario</button>
-          <button class="gtab" id="pa-sem" onclick="setPosturaAgrup('sem')" style="flex:0 0 auto;min-width:auto;padding:6px 14px">Semanal</button>
-        </div>
-        <div id="wrap-kpis"><div id="kpis-contenido"></div></div>
-        <div class="chart-wrap" id="wrap-curva"><canvas id="chart-curva"></canvas></div>
-        <div class="chart-wrap" id="wrap-acumulado"><canvas id="chart-acumulado"></canvas></div>
-        <div class="chart-wrap" id="wrap-tamano"><canvas id="chart-tamano"></canvas></div>
-        <div class="chart-wrap" id="wrap-mortalidad"><canvas id="chart-mortalidad"></canvas></div>
-        <div class="chart-wrap" id="wrap-novend"><canvas id="chart-novend"></canvas></div>
-        <div class="chart-wrap" id="wrap-dona" style="height:360px"><canvas id="chart-dona"></canvas></div>
-        <div id="wrap-tabla" style="display:none">
-          <div class="tabla-wrap">
-            <table class="tabla-semanal">
-              <thead><tr>
-                <th>Sem</th><th>Días</th><th>Aves</th><th>Huevos</th>
-                <th style="background:var(--verde)">% Post</th>
-                <th style="background:var(--azul)">% Esp</th>
-                <th>Dif</th><th>Mort</th><th>Kg Alim</th>
-              </tr></thead>
-              <tbody id="tabla-body"></tbody>
-            </table>
-          </div>
+    <div class="t-kpis" id="t-kpis"></div>
+
+    <div class="t-chart">
+      <div class="t-chart-h"><div><h3 id="t-chart-tit">Postura vs curva genética</h3><p id="t-chart-sub"></p></div></div>
+      <div class="seg" id="t-seg">
+        <button class="gtab activo" id="gtab-curva" onclick="cambiarGtab('curva')">Postura</button>
+        <button class="gtab" id="gtab-mortalidad" onclick="cambiarGtab('mortalidad')">Mortalidad</button>
+        <button class="gtab" id="gtab-tamano" onclick="cambiarGtab('tamano')">Tamaños</button>
+        <button class="gtab" id="gtab-dona" onclick="cambiarGtab('dona')">Distribución</button>
+        <button class="gtab" id="gtab-novend" onclick="cambiarGtab('novend')">No vend.</button>
+        <button class="gtab" id="gtab-acumulado" onclick="cambiarGtab('acumulado')">Acumulado</button>
+        <button class="gtab" id="gtab-peso" onclick="cambiarGtab('peso')">Peso</button>
+        <button class="gtab" id="gtab-tabla" onclick="cambiarGtab('tabla')">Semanas</button>
+      </div>
+      <div id="postura-agrup" class="seg mini" style="display:none">
+        <button class="gtab activo" id="pa-dia" onclick="setPosturaAgrup('dia')">Diario</button>
+        <button class="gtab" id="pa-sem" onclick="setPosturaAgrup('sem')">Semanal</button>
+      </div>
+      <div class="chart-wrap" id="wrap-curva"><canvas id="chart-curva"></canvas></div>
+      <div class="chart-wrap" id="wrap-acumulado"><canvas id="chart-acumulado"></canvas></div>
+      <div class="chart-wrap" id="wrap-peso"><canvas id="chart-peso"></canvas></div>
+      <div class="chart-wrap" id="wrap-tamano"><canvas id="chart-tamano"></canvas></div>
+      <div class="chart-wrap" id="wrap-mortalidad"><canvas id="chart-mortalidad"></canvas></div>
+      <div class="chart-wrap" id="wrap-novend"><canvas id="chart-novend"></canvas></div>
+      <div class="chart-wrap" id="wrap-dona" style="height:340px"><canvas id="chart-dona"></canvas></div>
+      <div id="wrap-tabla" style="display:none">
+        <div class="tabla-wrap">
+          <table class="tabla-semanal">
+            <thead><tr>
+              <th>Sem</th><th>Días</th><th>Aves</th><th>Huevos</th>
+              <th>% Post</th><th>% Esp</th><th>Dif</th><th>Mort</th><th>Kg Alim</th>
+            </tr></thead>
+            <tbody id="tabla-body"></tbody>
+          </table>
         </div>
       </div>
     </div>
+
+    <div class="lbl">Hitos del lote</div>
+    <div id="t-hitos"></div>
+
+    <details class="t-detalle" id="wrap-kpis" ontoggle="if(this.open)renderKPIs()">
+      <summary>Ver todos los indicadores y costo de alimentación</summary>
+      <div id="kpis-contenido"></div>
+    </details>
   </div>
 </div>
 
-<!-- ══ TAB DATOS ══════════════════════════════════════ -->
+<!-- ══ TAB HISTORIAL (id interno: datos) ══════════════════════ -->
 <div class="page" id="page-datos">
-  <div id="datos-selector-wrap" class="card" style="display:none;margin-bottom:12px">
-    <div class="card-body" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <label style="margin:0;font-weight:600;color:var(--muted)">🐔 Lote:</label>
-      <select id="datos-lote-sel" onchange="cambiarLoteDatos(this.value)" style="flex:1;min-width:180px"></select>
-    </div>
-  </div>
-  <div id="datos-sin-lote" class="alerta alerta-info">Selecciona un lote en la pestaña Registro para ver su historial.</div>
+  <div class="chips" id="h-lotes-btns"></div>
+  <div id="datos-sin-lote" class="alerta alerta-info" style="margin-top:14px">Selecciona un lote para ver su historial.</div>
   <div id="datos-tabla-wrap" style="display:none">
-    <div style="background:#fff;border-radius:var(--radio) var(--radio) 0 0;border:1px solid #e0e0e0;border-bottom:none">
-      <div class="card-header" style="border-radius:var(--radio) var(--radio) 0 0">📂 Historial diario — <span id="datos-lote-nombre"></span></div>
+    <div class="h-acciones">
+      <span id="h-resumen"></span>
+      <button class="chip-p" onclick="exportarHistorialCSV()">⬇ CSV</button>
     </div>
-    <div class="tabla-wrap" style="border-radius:0 0 var(--radio) var(--radio)">
-      <table class="tabla-semanal">
-        <thead>
-          <tr>
-            <th>Fecha</th><th>Sem</th><th>Aves</th><th>Mort</th>
-            <th>Huevos</th><th>% Post</th><th>Kg alim</th><th>Defec</th><th></th>
-          </tr>
-        </thead>
-        <tbody id="datos-body"></tbody>
-      </table>
-    </div>
+    <div id="h-semanas"></div>
+    <button class="nota-btn h-mas" id="h-mas" onclick="histSemanas += 8; renderHistorial()">Ver semanas anteriores</button>
   </div>
 </div>
 
-<!-- ══ TAB LOTES ══════════════════════════════════════ -->
+<!-- ══ TAB PLANTEL (id interno: lotes) ══════════════════════ -->
 <div class="page" id="page-lotes">
 
-  <div class="card">
-    <div class="card-header">🏷️ Nombre de tu plantel</div>
-    <div class="card-body">
+  <!-- Menú: lista agrupada como los ajustes del celular -->
+  <div id="pl-menu"></div>
+
+  <!-- Pantallas de cada ajuste (se abren desde el menú) -->
+  <section class="pl-sec" id="pl-lotes" hidden>
+    <button class="pl-volver" onclick="volverPl()">‹ Plantel</button>
+    <h2 class="pl-tit">Lotes</h2>
+    <div id="lista-lotes"><div class="alerta alerta-info" style="margin:0">Cargando lotes…</div></div>
+    <button class="nota-btn" style="text-align:center;color:var(--verde);font-weight:700" onclick="abrirPl('nuevo')">＋ Nuevo lote</button>
+  </section>
+
+  <section class="pl-sec" id="pl-nombre" hidden>
+    <button class="pl-volver" onclick="volverPl()">‹ Plantel</button>
+    <h2 class="pl-tit">Nombre del plantel</h2>
+    <div class="card"><div class="card-body">
       <p style="font-size:.8rem;color:#7a8470;margin-bottom:10px">Escribe el nombre de tu granja o plantel. Así apareces identificado correctamente ante tu asesor (en vez de un código).</p>
       <label>Nombre del productor / plantel
         <input type="text" id="np-nombre" placeholder="Ej: Avícola Los Robles" onkeydown="if(event.key==='Enter')guardarNombreProductor()">
       </label>
       <button class="btn btn-verde btn-sm" onclick="guardarNombreProductor()" id="btn-np" style="margin-top:10px;width:auto;padding:10px 18px">💾 Guardar nombre</button>
-    </div>
-  </div>
+    </div></div>
+  </section>
 
-  <div class="card">
-    <div class="card-header">➕ Nuevo lote</div>
-    <div class="card-body">
+  <section class="pl-sec" id="pl-nuevo" hidden>
+    <button class="pl-volver" onclick="volverPl()">‹ Plantel</button>
+    <h2 class="pl-tit">Nuevo lote</h2>
+    <div class="card"><div class="card-body">
       <label>Nombre del lote
         <input type="text" id="nl-nombre" placeholder="Ej: Lote Primavera 2026">
       </label>
@@ -527,12 +860,13 @@ label:first-child{margin-top:0}
         </select>
       </label>
       <button class="btn btn-verde" onclick="crearLote()" id="btn-crear-lote" style="margin-top:14px">+ Crear lote</button>
-    </div>
-  </div>
+    </div></div>
+  </section>
 
-  <div class="card">
-    <div class="card-header">📍 Ubicaciones físicas</div>
-    <div class="card-body">
+  <section class="pl-sec" id="pl-ubic" hidden>
+    <button class="pl-volver" onclick="volverPl()">‹ Plantel</button>
+    <h2 class="pl-tit">Ubicaciones</h2>
+    <div class="card"><div class="card-body">
       <p style="font-size:.8rem;color:#7a8470;margin-bottom:10px">Define los espacios físicos donde alojas tus lotes: carros, pabellones, galpones, etc.</p>
       <label>Nueva ubicación
         <input type="text" id="ub-nombre" placeholder="Ej: Carro 1, Pabellón 2, Galpón Norte…"
@@ -540,12 +874,13 @@ label:first-child{margin-top:0}
       </label>
       <button class="btn btn-azul btn-sm" onclick="crearUbicacion()" id="btn-crear-ub" style="margin-top:10px;width:auto;padding:10px 18px">+ Agregar</button>
       <div id="lista-ubicaciones" style="margin-top:12px"></div>
-    </div>
-  </div>
+    </div></div>
+  </section>
 
-  <div class="card">
-    <div class="card-header">⚙️ Personalización — No vendibles</div>
-    <div class="card-body">
+  <section class="pl-sec" id="pl-nv" hidden>
+    <button class="pl-volver" onclick="volverPl()">‹ Plantel</button>
+    <h2 class="pl-tit">Categorías no vendibles</h2>
+    <div class="card"><div class="card-body">
       <p style="font-size:.8rem;color:#7a8470;margin-bottom:12px">Renombra las 4 categorías de huevos no vendibles según tu criterio. Ejemplos: "Rotos+Trizados", "Deformes", etc.</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <label>Categoría 1
@@ -562,12 +897,13 @@ label:first-child{margin-top:0}
         </label>
       </div>
       <button class="btn btn-verde" onclick="guardarConfig()" id="btn-guardar-cfg" style="margin-top:12px">💾 Guardar configuración</button>
-    </div>
-  </div>
+    </div></div>
+  </section>
 
-  <div class="card">
-    <div class="card-header">🔔 Alertas por email</div>
-    <div class="card-body">
+  <section class="pl-sec" id="pl-alertas" hidden>
+    <button class="pl-volver" onclick="volverPl()">‹ Plantel</button>
+    <h2 class="pl-tit">Alertas por correo</h2>
+    <div class="card"><div class="card-body">
       <p style="font-size:.8rem;color:#7a8470;margin-bottom:12px">Recibe un correo automático cuando un lote tenga mortalidad o caída de postura sobre el umbral que definas.</p>
 
       <label style="display:flex;align-items:center;gap:9px;cursor:pointer;margin-top:0">
@@ -591,12 +927,13 @@ label:first-child{margin-top:0}
       </div>
 
       <button class="btn btn-verde" onclick="guardarAlertas()" id="btn-guardar-al" style="margin-top:12px">💾 Guardar alertas</button>
-    </div>
-  </div>
+    </div></div>
+  </section>
 
-  <div class="card">
-    <div class="card-header">👥 Equipo — acceso compartido</div>
-    <div class="card-body">
+  <section class="pl-sec" id="pl-equipo" hidden>
+    <button class="pl-volver" onclick="volverPl()">‹ Plantel</button>
+    <h2 class="pl-tit">Equipo</h2>
+    <div class="card"><div class="card-body">
       <p style="font-size:.8rem;color:#7a8470;margin-bottom:12px">Invita a otra persona (por ejemplo un pabellonero) a esta cuenta con su correo. Verá y editará <b>la misma información</b>. Puedes desactivar su acceso cuando quieras, sin borrar nada.</p>
       <div id="equipo-lista" style="margin-bottom:12px"></div>
       <label>Correo del invitado
@@ -604,12 +941,13 @@ label:first-child{margin-top:0}
       </label>
       <button class="btn btn-verde" onclick="agregarInvitado()" id="btn-eq" style="margin-top:12px">➕ Dar acceso</button>
       <p style="font-size:.75rem;color:#7a8470;margin-top:10px">ℹ️ Al dar acceso, se avisa automáticamente al administrador (AviVet) por correo para que cree la cuenta de la persona y le entregue su clave. Cuando la tenga, ya podrá entrar y ver esta cuenta.</p>
-    </div>
-  </div>
+    </div></div>
+  </section>
 
-  <div class="card">
-    <div class="card-header">📁 Importar historial CSV</div>
-    <div class="card-body">
+  <section class="pl-sec" id="pl-import" hidden>
+    <button class="pl-volver" onclick="volverPl()">‹ Plantel</button>
+    <h2 class="pl-tit">Importar historial CSV</h2>
+    <div class="card"><div class="card-body">
       <p style="font-size:.8rem;color:#7a8470;margin-bottom:10px">
         Exporta cada pestaña del Google Sheet como CSV (Archivo → Descargar → CSV) y súbela aquí para migrar el historial.
       </p>
@@ -629,10 +967,8 @@ label:first-child{margin-top:0}
         <div class="import-preview" id="imp-preview-txt"></div>
         <button class="btn btn-azul" onclick="confirmarImport()" id="btn-import" style="margin-top:8px">📥 Importar registros</button>
       </div>
-    </div>
-  </div>
-
-  <div id="lista-lotes"><div class="alerta alerta-info" style="margin:0">Cargando lotes…</div></div>
+    </div></div>
+  </section>
 </div>
 
 </div><!-- /#app -->
@@ -670,6 +1006,672 @@ const CURVAS = {
   'Dominat': {20:0.0,21:0.07,22:0.30,23:0.60,24:0.75,25:0.85,26:0.88,27:0.90,28:0.90,29:0.91,30:0.92,31:0.92,32:0.91,33:0.91,34:0.90,35:0.89,36:0.89,37:0.88,38:0.88,39:0.87,40:0.86,41:0.86,42:0.85,43:0.84,44:0.83,45:0.82,46:0.81,47:0.81,48:0.79,49:0.79,50:0.78,51:0.77,52:0.76,53:0.75,54:0.74,55:0.73,56:0.73,57:0.72,58:0.70,59:0.68,60:0.67,61:0.66,62:0.66,63:0.65,64:0.64,65:0.63,66:0.62,67:0.61,68:0.60,69:0.60,70:0.58,71:0.58,72:0.57,73:0.57,74:0.57,75:0.56,76:0.55,77:0.54,78:0.54,79:0.52,80:0.50,81:0.50,82:0.49,83:0.49,84:0.49,85:0.49,86:0.48,87:0.48,88:0.48,89:0.48,90:0.48,91:0.48,92:0.48,93:0.48,94:0.48,95:0.48,96:0.47,97:0.47,98:0.47,99:0.47,100:0.47,101:0.47,102:0.47,103:0.47,104:0.47,105:0.47,106:0.47,107:0.47}
 };
 
+
+// ══ REDISEÑO: encabezado, saludo, semana, valores en vivo, hoja de guardado ══
+const DIAS_CORTOS = ['dom','lun','mar','mié','jue','vie','sáb'];
+const TITULOS_TAB = { pesaje:'Pesaje', graficos:'Tendencia', datos:'Historial', lotes:'Plantel' };
+let tabActual = 'registro';
+
+function fechaMas(f, n) { const d = new Date(f+'T12:00:00'); d.setDate(d.getDate()+n); return d.toLocaleDateString('en-CA'); }
+function diaCorto(f)    { const d = new Date(f+'T12:00:00'); return DIAS_CORTOS[d.getDay()] + ' ' + d.getDate(); }
+function fmtN(n)        { return Number(n||0).toLocaleString('es-CL'); }
+function fmtPct(x, dec=1){ return (x*100).toFixed(dec).replace('.', ',') + ' %'; }
+function saludoHora()   { const h = new Date().getHours(); return h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'; }
+function regAnterior(f) { return [...registrosLote].reverse().find(r => r.fecha < f) || null; }
+
+function toggleMenu(ev) {
+  ev.stopPropagation();
+  document.getElementById('menu').classList.toggle('visible');
+}
+document.addEventListener('click', () => document.getElementById('menu')?.classList.remove('visible'));
+
+function actualizarAvatar() {
+  const base = nombreProductor || currentUser?.email || '·';
+  const ini  = base.split(/[\s@._-]+/).filter(Boolean).slice(0,2).map(w => w[0].toUpperCase()).join('');
+  document.getElementById('avatar').textContent = ini || '·';
+}
+
+// Encabezado: en Registro saluda; en las otras pestañas muestra su título
+function actualizarEncabezado() {
+  const sub = document.getElementById('hdr-sub'), tit = document.getElementById('hdr-titulo');
+  const fechaTxt = new Date().toLocaleDateString('es-CL', { weekday:'long', day:'numeric', month:'short' });
+  if (tabActual !== 'registro') {
+    sub.textContent = tabActual === 'lotes' ? (nombreProductor || currentUser?.email || '')
+                    : loteActual ? loteActual.nombre + ' · ' + loteActual.linea_genetica : (nombreProductor || '');
+    tit.textContent = TITULOS_TAB[tabActual] || '';
+    return;
+  }
+  sub.textContent = saludoHora() + ' · ' + fechaTxt;
+  if (!loteActual) { tit.innerHTML = saludoHora() + (nombreProductor ? ',<br>' + esc(nombreProductor) : ''); return; }
+  const hayHoy = registrosLote.some(r => r.fecha === hoy());
+  if (!hayHoy) { tit.innerHTML = 'Faltan los datos<br>de <em>hoy</em>'; return; }
+  const d = datosPositivos()[0];
+  tit.innerHTML = d ? d.html : saludoHora() + (nombreProductor ? ',<br>' + esc(nombreProductor) : '');
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+// Datos positivos del lote actual. Solo se muestran cosas buenas; si no hay, se usa el saludo clásico.
+// El primero de la lista va al encabezado; rota según el día para que cambie.
+function datosPositivos() {
+  const regs = registrosLote; if (!regs.length) return [];
+  const out = [];
+  const ult = regs[regs.length-1];
+  // Hito: se cruzó un múltiplo de 50 mil huevos en los últimos 3 registros
+  const acum = regs.reduce((s,r) => s + (r.n_huevos||0), 0);
+  const acumAntes = acum - regs.slice(-3).reduce((s,r) => s + (r.n_huevos||0), 0);
+  const hito = Math.floor(acum/50000)*50000;
+  if (hito > 0 && acumAntes < hito) out.push({ prio:1, ico:'🥚', html:`¡Pasaste los <em>${fmtN(hito/1000)} mil huevos</em> en este lote!`, txt:`Pasaste los ${fmtN(hito/1000)} mil huevos en este lote` });
+  // Días seguidos sin bajas (desde el último registro hacia atrás, sin huecos)
+  let sinBajas = 0;
+  for (let i = regs.length-1; i >= 0; i--) {
+    if ((regs[i].mortalidad||0) > 0) break;
+    if (i < regs.length-1 && regs[i].fecha !== fechaMas(regs[i+1].fecha, -1)) break;
+    sinBajas++;
+  }
+  const rot = [];
+  if (sinBajas >= 5) rot.push({ ico:'🕊️', html:`Ya van <em>${sinBajas} días sin bajas</em> 🕊️`, txt:`${sinBajas} días seguidos sin bajas` });
+  // Postura de los últimos 7 registros sobre la curva
+  const u7 = regs.slice(-7).filter(r => r.n_aves > 0);
+  if (u7.length >= 5) {
+    const real = u7.reduce((s,r) => s + r.n_huevos/r.n_aves, 0) / u7.length;
+    const esp  = u7.reduce((s,r) => s + pctEsperado(calcEdadFecha(loteActual.fecha_nac, r.fecha), loteActual.linea_genetica), 0) / u7.length;
+    if (esp > 0 && real >= esp) rot.push({ ico:'📈', html:`${esc(loteActual.nombre)} está <em>sobre la curva</em> esta semana`, txt:'Postura sobre la curva esta semana' });
+  }
+  if (ult.fecha === hoy() && ult.n_huevos > 0) rot.push({ ico:'🥚', solo:'enc', html:`Hoy tus gallinas<br>pusieron <em>${fmtN(ult.n_huevos)} huevos</em>`, txt:`${fmtN(ult.n_huevos)} huevos hoy` });
+  if (rot.length) {
+    const dia = Math.floor(Date.now()/864e5);
+    for (let i = 0; i < rot.length; i++) out.push(rot[(dia+i) % rot.length]);
+  }
+  return out;
+}
+
+// Tira de la semana: 7 días que terminan hoy (o en la fecha elegida si es más antigua)
+function renderSemana() {
+  const cont = document.getElementById('semana'); if (!cont) return;
+  const sel  = document.getElementById('fecha-input').value || hoy();
+  const fin  = sel < fechaMas(hoy(), -6) ? fechaMas(sel, 3) : hoy();
+  const fechas = new Set(registrosLote.map(r => r.fecha));
+  const primero = registrosLote.length ? registrosLote[0].fecha : null;
+  let html = '';
+  for (let i = 6; i >= 0; i--) {
+    const f = fechaMas(fin, -i); if (f > hoy()) continue;
+    const d = new Date(f+'T12:00:00');
+    let cls = 'dia';
+    if (fechas.has(f)) cls += ' ok';
+    else if (primero && f > primero && f < hoy()) cls += ' falta';
+    if (f === sel) cls += ' sel';
+    html += `<button class="${cls}" onclick="irAFecha('${f}')">${DIAS_CORTOS[d.getDay()].slice(0,1).toUpperCase()}<b>${d.getDate()}</b><i></i></button>`;
+  }
+  cont.innerHTML = html;
+}
+function irAFecha(f) {
+  document.getElementById('fecha-input').value = f;
+  onFechaChange();
+}
+// Días sin registro entre el primer registro y ayer (del más reciente al más antiguo)
+function diasFaltantes() {
+  if (!registrosLote.length) return [];
+  const fechas = new Set(registrosLote.map(r => r.fecha));
+  const out = [];
+  for (let f = fechaMas(hoy(), -1); f > registrosLote[0].fecha; f = fechaMas(f, -1)) if (!fechas.has(f)) out.push(f);
+  return out;
+}
+
+// Valores calculados mientras se escribe
+function actualizarVivo() {
+  const v = id => parseFloat(document.getElementById(id).value) || 0;
+  const aves = v('f-aves'), huevos = v('f-huevos'), mort = v('f-mort'), kg = v('f-kg');
+  const fecha = document.getElementById('fecha-input').value;
+  const prev = fecha ? regAnterior(fecha) : null;
+  let tags = '';
+  if (aves > 0 && huevos > 0) {
+    const pct = huevos/aves;
+    const esp = loteActual && fecha ? pctEsperado(calcEdadFecha(loteActual.fecha_nac, fecha), loteActual.linea_genetica) : 0;
+    tags += `<span class="tag">${fmtPct(pct)} postura</span>`;
+    if (esp > 0) tags += `<span class="tag ${pct >= esp ? '' : 'g'}">curva ${fmtPct(esp)}</span>`;
+    if (prev && prev.n_huevos > 0) { const d = huevos - prev.n_huevos; tags += `<span class="tag g">${d >= 0 ? '+' : ''}${fmtN(d)} vs día anterior</span>`; }
+  }
+  document.getElementById('vivo').innerHTML = tags;
+  document.getElementById('h-aves').textContent = prev ? `Día anterior: ${fmtN((prev.n_aves||0) - (prev.mortalidad||0))}` : 'aves vivas en el galpón';
+  const mEl = document.getElementById('h-mort');
+  if (aves > 0 && mort > 0) { const p = mort/aves*100; mEl.textContent = p.toFixed(2).replace('.',',') + ' % del lote' + (p > (userConfig.alertas?.umbralMort ?? 0.3) ? ' · sobre lo normal' : ' · dentro de lo normal'); }
+  else mEl.textContent = 'aves muertas en el día';
+  document.getElementById('h-kg').textContent = aves > 0 && kg > 0 ? `${Math.round(kg/aves*1000)} g por ave` : 'kg entregados en el día';
+}
+
+function paso(id, d) {
+  const el = document.getElementById(id);
+  el.value = Math.max(0, (parseFloat(el.value) || 0) + d);
+  el.dispatchEvent(new Event('input'));
+}
+
+// Notas generales del día (todas las de la cuenta; son pocas). Si la tabla aún no existe, sigue sin ellas.
+async function cargarNotasDia() {
+  notasDia = {};
+  try {
+    const { data, error } = await sb.from('notas_dia').select('fecha,texto').eq('user_id', ownerId);
+    if (!error) (data || []).forEach(n => { notasDia[n.fecha] = n.texto || ''; });
+  } catch (e) { /* sin tabla notas_dia: la nota general queda deshabilitada */ }
+}
+async function guardarNotaDia(fecha) {
+  const texto = document.getElementById('f-nota-gral').value.trim();
+  if ((notasDia[fecha] || '') === texto) return;
+  const { error } = await sb.from('notas_dia').upsert({ user_id: ownerId, fecha, texto, updated_at: new Date().toISOString() }, { onConflict: 'user_id,fecha' });
+  if (error) { toast('No se pudo guardar la nota general: ' + error.message, 'err', 4000); return; }
+  notasDia[fecha] = texto;
+}
+
+function abrirNota() {
+  document.getElementById('nota-btn').style.display = 'none';
+  document.getElementById('nota-wrap').style.display = 'block';
+  document.getElementById('f-obs').focus();
+}
+function sincronizarNota() {
+  const fecha = document.getElementById('fecha-input').value;
+  document.getElementById('f-nota-gral').value = notasDia[fecha] || '';
+  const nl = document.getElementById('nota-lote-nombre'); if (nl) nl.textContent = loteActual ? '(' + loteActual.nombre + ')' : '';
+  const tiene = document.getElementById('f-obs').value.trim() !== '' || document.getElementById('f-nota-gral').value.trim() !== '';
+  document.getElementById('nota-btn').style.display = tiene ? 'none' : 'block';
+  document.getElementById('nota-wrap').style.display = tiene ? 'block' : 'none';
+}
+
+function mostrarHoja(reg, editado) {
+  document.getElementById('hoja-titulo').textContent = editado ? '¡Día actualizado!' : '¡Día guardado!';
+  document.getElementById('hoja-sub').textContent = loteActual.nombre + ' · ' + new Date(reg.fecha+'T12:00:00').toLocaleDateString('es-CL', { weekday:'long', day:'numeric', month:'long' });
+  const dato = datosPositivos().find(d => d.solo !== 'enc');
+  const dEl = document.getElementById('hoja-dato');
+  if (dato) { document.getElementById('hoja-dato-ico').textContent = dato.ico; document.getElementById('hoja-dato-txt').textContent = dato.txt; dEl.style.display = 'flex'; }
+  else dEl.style.display = 'none';
+  const prev = regAnterior(reg.fecha);
+  const dif  = prev && prev.n_huevos > 0 ? reg.n_huevos - prev.n_huevos : null;
+  let res = `<div>Postura<b>${fmtPct(reg.pct_postura)}</b></div><div>Huevos<b>${fmtN(reg.n_huevos)}</b></div>`;
+  res += dif != null && dif >= 0 ? `<div>vs día anterior<b style="color:var(--verde)">+${fmtN(dif)}</b></div>` : `<div>Aves<b>${fmtN(reg.n_aves)}</b></div>`;
+  document.getElementById('hoja-res').innerHTML = res;
+  document.getElementById('hoja-fondo').classList.add('visible');
+  document.getElementById('hoja').classList.add('visible');
+}
+function cerrarHoja() {
+  document.getElementById('hoja-fondo').classList.remove('visible');
+  document.getElementById('hoja').classList.remove('visible');
+}
+
+function _buildCurva(c, p, uc=0.85, up=0.80) {
+  const r = {};
+  for (const [s,mn,mx] of c) r[s]={min:mn,max:mx,prom:Math.round((mn+mx)/2*1000)/1000,unif:uc};
+  for (const [s,mn,mx] of p) r[s]={min:mn,max:mx,prom:Math.round((mn+mx)/2*1000)/1000,unif:up};
+  return r;
+}
+
+// ── Hy-Line Brown (Jaula 2024) ──
+const _HLB_C=[[1,0.07,0.08],[2,0.11,0.14],[3,0.185,0.215],[4,0.26,0.31],[5,0.35,0.41],[6,0.465,0.515],[7,0.565,0.635],[8,0.67,0.75],[9,0.77,0.87],[10,0.88,0.98],[11,0.985,1.095],[12,1.085,1.195],[13,1.165,1.285],[14,1.265,1.375],[15,1.35,1.45],[16,1.42,1.52],[17,1.488,1.593]];
+const _HLB_P=[[18,1.56,1.68],[19,1.62,1.74],[20,1.68,1.8],[21,1.71,1.83],[22,1.74,1.87],[23,1.77,1.9],[24,1.8,1.93],[25,1.82,1.95],[26,1.84,1.97],[27,1.86,1.99],[28,1.88,2.01],[29,1.89,2.03],[30,1.9,2.04],[31,1.92,2.05],[32,1.93,2.07],[33,1.94,2.08],[34,1.95,2.09],[35,1.96,2.09],[36,1.96,2.1],[37,1.97,2.11],[38,1.98,2.12],[39,1.98,2.12],[40,1.99,2.13],[41,1.99,2.13],[42,1.99,2.13],[43,2.0,2.14],[44,2.0,2.14],[45,2.0,2.14],[46,2.01,2.15],[47,2.01,2.15],[48,2.01,2.15],[49,2.01,2.15],[50,2.02,2.16],[51,2.02,2.16],[52,2.02,2.16],[53,2.02,2.16],[54,2.02,2.16],[55,2.02,2.16],[56,2.02,2.16],[57,2.02,2.16],[58,2.02,2.16],[59,2.02,2.16],[60,2.03,2.17],[61,2.03,2.17],[62,2.03,2.17],[63,2.03,2.17],[64,2.03,2.17],[65,2.03,2.17],[66,2.03,2.17],[67,2.03,2.17],[68,2.03,2.17],[69,2.03,2.17],[70,2.03,2.17],[71,2.03,2.17],[72,2.03,2.17],[73,2.03,2.17],[74,2.03,2.17],[75,2.03,2.17],[76,2.03,2.17],[77,2.03,2.17],[78,2.03,2.17],[79,2.03,2.17],[80,2.03,2.17],[81,2.03,2.17],[82,2.03,2.17],[83,2.03,2.17],[84,2.03,2.17],[85,2.03,2.17],[86,2.03,2.17],[87,2.03,2.17],[88,2.03,2.17],[89,2.03,2.17],[90,2.03,2.17],[91,2.03,2.17],[92,2.03,2.17],[93,2.03,2.17],[94,2.03,2.17],[95,2.03,2.17],[96,2.03,2.17],[97,2.03,2.17],[98,2.03,2.17],[99,2.03,2.17],[100,2.03,2.17]];
+
+// ── Hy-Line W-80 (Estándares Chile Jaula 2024) ──
+const _W80_C=[[1,0.063,0.067],[2,0.117,0.125],[3,0.175,0.187],[4,0.246,0.262],[5,0.322,0.343],[6,0.397,0.423],[7,0.497,0.528],[8,0.565,0.602],[9,0.644,0.684],[10,0.719,0.765],[11,0.805,0.856],[12,0.888,0.946],[13,0.961,1.023],[14,1.028,1.094],[15,1.086,1.155],[16,1.137,1.209],[17,1.19,1.266],[18,1.228,1.306]];
+const _W80_P=[[19,1.23,1.31],[20,1.28,1.36],[21,1.31,1.39],[22,1.34,1.42],[23,1.37,1.46],[24,1.39,1.48],[25,1.43,1.52],[26,1.46,1.55],[27,1.47,1.56],[28,1.5,1.59],[29,1.52,1.61],[30,1.53,1.63],[31,1.54,1.64],[32,1.55,1.65],[33,1.56,1.66],[34,1.56,1.66],[35,1.57,1.67],[36,1.57,1.67],[37,1.57,1.67],[38,1.57,1.67],[39,1.57,1.67],[40,1.57,1.67],[41,1.58,1.68],[42,1.58,1.68],[43,1.58,1.68],[44,1.58,1.68],[45,1.59,1.69],[46,1.59,1.69],[47,1.59,1.69],[48,1.59,1.69],[49,1.59,1.69],[50,1.59,1.69],[51,1.59,1.69],[52,1.59,1.69],[53,1.59,1.69],[54,1.59,1.69],[55,1.59,1.7],[56,1.59,1.7],[57,1.59,1.7],[58,1.59,1.7],[59,1.59,1.7],[60,1.59,1.7],[61,1.59,1.7],[62,1.6,1.7],[63,1.6,1.7],[64,1.6,1.7],[65,1.6,1.7],[66,1.6,1.7],[67,1.6,1.7],[68,1.6,1.7],[69,1.6,1.7],[70,1.6,1.7],[71,1.6,1.7],[72,1.6,1.7],[73,1.6,1.7],[74,1.6,1.7],[75,1.6,1.7],[76,1.6,1.7],[77,1.6,1.7],[78,1.6,1.7],[79,1.6,1.7],[80,1.6,1.7],[81,1.6,1.7],[82,1.6,1.7],[83,1.6,1.7],[84,1.6,1.7],[85,1.6,1.7],[86,1.6,1.7],[87,1.6,1.7],[88,1.6,1.7],[89,1.6,1.7],[90,1.6,1.7],[91,1.6,1.7],[92,1.6,1.7],[93,1.6,1.7],[94,1.6,1.7],[95,1.6,1.7],[96,1.6,1.7],[97,1.6,1.7],[98,1.6,1.7],[99,1.6,1.7],[100,1.6,1.7]];
+
+// ── Lohmann Brown-Lite (Guía Sist. Alternativos 2021) ──
+const _LOH_C=[[1,0.073,0.077],[2,0.121,0.129],[3,0.184,0.196],[4,0.261,0.277],[5,0.35,0.372],[6,0.449,0.477],[7,0.549,0.583],[8,0.647,0.687],[9,0.742,0.788],[10,0.834,0.886],[11,0.921,0.977],[12,1.003,1.065],[13,1.082,1.148],[14,1.157,1.229],[15,1.229,1.305],[16,1.298,1.378],[17,1.365,1.449],[18,1.431,1.519]];
+const _LOH_P=[[19,1.498,1.59],[20,1.565,1.661],[21,1.629,1.729],[22,1.685,1.789],[23,1.728,1.834],[24,1.762,1.872],[25,1.788,1.898],[26,1.803,1.915],[27,1.811,1.923],[28,1.816,1.928],[29,1.819,1.931],[30,1.822,1.934],[31,1.825,1.937],[32,1.827,1.939],[33,1.829,1.943],[34,1.832,1.946],[35,1.834,1.948],[36,1.836,1.95],[37,1.838,1.952],[38,1.84,1.954],[39,1.843,1.957],[40,1.845,1.959],[41,1.848,1.962],[42,1.851,1.965],[43,1.853,1.967],[44,1.855,1.969],[45,1.858,1.972],[46,1.859,1.975],[47,1.862,1.978],[48,1.864,1.98],[49,1.867,1.983],[50,1.87,1.986],[51,1.872,1.988],[52,1.874,1.99],[53,1.876,1.992],[54,1.878,1.994],[55,1.881,1.997],[56,1.884,2.0],[57,1.887,2.003],[58,1.889,2.005],[59,1.891,2.007],[60,1.892,2.01],[61,1.895,2.013],[62,1.897,2.015],[63,1.9,2.018],[64,1.902,2.02],[65,1.905,2.023],[66,1.908,2.026],[67,1.91,2.028],[68,1.912,2.03],[69,1.915,2.033],[70,1.917,2.035],[71,1.919,2.037],[72,1.921,2.039],[73,1.924,2.042],[74,1.926,2.046],[75,1.928,2.048],[76,1.93,2.05],[77,1.933,2.053],[78,1.935,2.055],[79,1.937,2.057],[80,1.939,2.059],[81,1.941,2.061],[82,1.943,2.063],[83,1.944,2.064],[84,1.946,2.066],[85,1.947,2.067],[86,1.949,2.069],[87,1.95,2.07],[88,1.952,2.072],[89,1.953,2.073],[90,1.955,2.075],[91,1.956,2.076],[92,1.957,2.079],[93,1.958,2.08],[94,1.96,2.082],[95,1.961,2.083],[96,1.961,2.083],[97,1.962,2.084],[98,1.962,2.084],[99,1.963,2.085],[100,1.963,2.085]];
+
+// ── Dekalb Brown (Product Guide Jaula, Hendrix Genetics) ──
+const _DKB_C=[[1,0.059,0.062],[2,0.112,0.118],[3,0.166,0.174],[4,0.234,0.246],[5,0.322,0.338],[6,0.419,0.441],[7,0.517,0.543],[8,0.605,0.636],[9,0.692,0.728],[10,0.78,0.82],[11,0.868,0.912],[12,0.96,1.01],[13,1.053,1.107],[14,1.136,1.194],[15,1.219,1.281],[16,1.302,1.368],[17,1.375,1.445]];
+const _DKB_P=[[18,1.44,1.48],[19,1.505,1.545],[20,1.575,1.615],[21,1.63,1.67],[22,1.675,1.715],[23,1.71,1.75],[24,1.735,1.775],[25,1.755,1.795],[26,1.77,1.81],[27,1.78,1.82],[28,1.789,1.829],[29,1.797,1.837],[30,1.804,1.844],[31,1.81,1.85],[32,1.815,1.855],[33,1.82,1.86],[34,1.825,1.865],[35,1.83,1.87],[36,1.834,1.874],[37,1.838,1.878],[38,1.842,1.882],[39,1.845,1.885],[40,1.848,1.888],[41,1.85,1.89],[42,1.852,1.892],[43,1.854,1.894],[44,1.856,1.896],[45,1.858,1.898],[46,1.86,1.9],[47,1.862,1.902],[48,1.864,1.904],[49,1.866,1.906],[50,1.868,1.908],[51,1.87,1.91],[52,1.872,1.912],[53,1.874,1.914],[54,1.876,1.916],[55,1.878,1.918],[56,1.88,1.92],[57,1.882,1.922],[58,1.884,1.924],[59,1.886,1.926],[60,1.888,1.928],[61,1.89,1.93],[62,1.892,1.932],[63,1.894,1.934],[64,1.896,1.936],[65,1.898,1.938],[66,1.9,1.94],[67,1.902,1.942],[68,1.904,1.944],[69,1.906,1.946],[70,1.908,1.948],[71,1.91,1.95],[72,1.912,1.952],[73,1.914,1.954],[74,1.916,1.956],[75,1.918,1.958],[76,1.92,1.96],[77,1.921,1.961],[78,1.922,1.962],[79,1.923,1.963],[80,1.924,1.964],[81,1.925,1.965],[82,1.926,1.966],[83,1.927,1.967],[84,1.928,1.968],[85,1.929,1.969],[86,1.93,1.97],[87,1.93,1.97],[88,1.93,1.97],[89,1.93,1.97],[90,1.93,1.97],[91,1.93,1.97],[92,1.93,1.97],[93,1.93,1.97],[94,1.93,1.97],[95,1.93,1.97],[96,1.93,1.97],[97,1.93,1.97],[98,1.93,1.97],[99,1.93,1.97],[100,1.93,1.97]];
+
+// ── Nick Brown (H&N, Tabla 4 y 28) ──
+const _NICK_C=[[1,0.04,0.1],[2,0.095,0.155],[3,0.16,0.22],[4,0.24,0.3],[5,0.333,0.393],[6,0.445,0.505],[7,0.559,0.619],[8,0.664,0.724],[9,0.759,0.819],[10,0.85,0.91],[11,0.937,0.997],[12,1.022,1.082],[13,1.104,1.164],[14,1.183,1.243],[15,1.261,1.321],[16,1.337,1.397],[17,1.41,1.47],[18,1.486,1.546]];
+const _NICK_P=[[19,1.576,1.616],[20,1.655,1.695],[21,1.73,1.77],[22,1.79,1.83],[23,1.83,1.87],[24,1.862,1.902],[25,1.877,1.917],[26,1.888,1.928],[27,1.894,1.934],[28,1.898,1.938],[29,1.902,1.942],[30,1.905,1.945],[31,1.908,1.948],[32,1.911,1.951],[33,1.914,1.954],[34,1.917,1.957],[35,1.92,1.96],[36,1.923,1.963],[37,1.926,1.966],[38,1.929,1.969],[39,1.932,1.972],[40,1.935,1.975],[41,1.938,1.978],[42,1.941,1.981],[43,1.944,1.984],[44,1.947,1.987],[45,1.95,1.99],[46,1.953,1.993],[47,1.956,1.996],[48,1.959,1.999],[49,1.962,2.002],[50,1.965,2.005],[51,1.968,2.008],[52,1.971,2.011],[53,1.974,2.014],[54,1.977,2.017],[55,1.979,2.019],[56,1.981,2.021],[57,1.983,2.023],[58,1.985,2.025],[59,1.987,2.027],[60,1.989,2.029],[61,1.991,2.031],[62,1.993,2.033],[63,1.995,2.035],[64,1.997,2.037],[65,1.999,2.039],[66,2.001,2.041],[67,2.003,2.043],[68,2.005,2.045],[69,2.007,2.047],[70,2.009,2.049],[71,2.011,2.051],[72,2.013,2.053],[73,2.015,2.055],[74,2.017,2.057],[75,2.019,2.059],[76,2.021,2.061],[77,2.023,2.063],[78,2.025,2.065],[79,2.028,2.068],[80,2.03,2.07],[81,2.032,2.072],[82,2.034,2.074],[83,2.036,2.076],[84,2.038,2.078],[85,2.04,2.08],[86,2.042,2.082],[87,2.044,2.084],[88,2.046,2.086],[89,2.048,2.088],[90,2.05,2.09],[91,2.052,2.092],[92,2.054,2.094],[93,2.056,2.096],[94,2.058,2.098],[95,2.06,2.1],[96,2.062,2.102],[97,2.064,2.104],[98,2.066,2.106],[99,2.068,2.108],[100,2.07,2.11]];
+
+const CURVA_HYLINE  = _buildCurva(_HLB_C,  _HLB_P);
+const CURVA_W80     = _buildCurva(_W80_C,  _W80_P);
+const CURVA_LOHMANN = _buildCurva(_LOH_C,  _LOH_P, 0.80);
+const CURVA_DEKALB  = _buildCurva(_DKB_C,  _DKB_P, 0.80);
+const CURVA_ISA     = _buildCurva(_DKB_C,  _DKB_P, 0.80); // ISA Brown: misma empresa Hendrix Genetics, pesos similares
+const CURVA_NICK    = _buildCurva(_NICK_C, _NICK_P);
+
+function getCurvaPeso(linea) {
+  if (!linea) return CURVA_HYLINE;
+  const l = linea.toLowerCase();
+  if (l.includes('w-80') || l.includes('w80'))   return CURVA_W80;
+  if (l.includes('lohmann'))                      return CURVA_LOHMANN;
+  if (l.includes('nick'))                         return CURVA_NICK;
+  if (l.includes('dekalb'))                       return CURVA_DEKALB;
+  if (l.includes('isa'))                          return CURVA_ISA;
+  return CURVA_HYLINE;
+}
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+function renderHistogramaSVG(pesos, ref) {
+  const BIN  = 0.025;
+  const n    = pesos.length;
+  const mean = pesos.reduce((a,b)=>a+b,0)/n;
+  const variance = pesos.map(v=>Math.pow(v-mean,2)).reduce((a,b)=>a+b,0)/n;
+  const sd   = Math.sqrt(variance) || 0.001;
+  const cv   = sd / mean;
+
+  const rMin10 = mean*0.9, rMax10 = mean*1.1;
+  const rMin20 = mean*0.8, rMax20 = mean*1.2;
+  const loV  = Math.floor(Math.min(...pesos)/BIN)*BIN;
+  const hiV  = Math.ceil(Math.max(...pesos)/BIN)*BIN;
+  const span = hiV-loV||BIN;
+  const nBins= Math.max(1, Math.round(span/BIN));
+  const counts = new Array(nBins).fill(0);
+  pesos.forEach(v => { const i=clamp(Math.floor((v-loV)/BIN),0,nBins-1); counts[i]++; });
+  const maxCnt  = Math.max(...counts, 1);
+  const dentroU = pesos.filter(v => v >= rMin10 && v <= rMax10).length;
+  const unifPct  = (dentroU/n*100).toFixed(1);
+
+  // Pico de la curva normal escalada a unidades de conteo
+  const normalPeak = n * BIN / (sd * Math.sqrt(2 * Math.PI));
+  const yMax = Math.max(maxCnt, normalPeak) * 1.12;
+
+  const W=340, H=262, p={t:32,r:16,b:84,l:36};
+  const iW=W-p.l-p.r, iH=H-p.t-p.b;
+  const xOf  = i => p.l+(i/nBins)*iW;
+  const xOfV = v => p.l+((v-loV)/span)*iW;
+  const yOf  = v => p.t+iH-(v/yMax)*iH;
+
+  // Zonas de color de fondo
+  const bx1  =clamp(xOfV(rMin10),p.l,p.l+iW);
+  const bx2  =clamp(xOfV(rMax10),p.l,p.l+iW);
+  const bx120=clamp(xOfV(rMin20),p.l,p.l+iW);
+  const bx220=clamp(xOfV(rMax20),p.l,p.l+iW);
+  const band =`<rect x="${bx120.toFixed(1)}" y="${p.t}" width="${(bx220-bx120).toFixed(1)}" height="${iH}" fill="rgba(184,134,11,.07)" rx="2"/>` +
+               `<rect x="${bx1.toFixed(1)}" y="${p.t}" width="${(bx2-bx1).toFixed(1)}" height="${iH}" fill="rgba(61,122,66,.08)" rx="2"/>`;
+
+  // Grilla horizontal
+  const yStep = yMax<=5?1:yMax<=15?2:yMax<=30?5:10;
+  let grid='', yLabels='';
+  for(let v=0; v<=Math.ceil(yMax); v+=yStep){
+    const y=yOf(v);
+    grid   +=`<line x1="${p.l}" y1="${y.toFixed(1)}" x2="${W-p.r}" y2="${y.toFixed(1)}" stroke="#eee"/>`;
+    yLabels+=`<text x="${p.l-4}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9" fill="#aaa">${v}</text>`;
+  }
+
+  // Barras del histograma
+  const bw=iW/nBins;
+  let bars='';
+  counts.forEach((cnt,i)=>{
+    if(!cnt) return;
+    const binC=loV+(i+0.5)*BIN;
+    const out20=binC<rMin20||binC>rMax20, out10=binC<rMin10||binC>rMax10;
+    const fill  = out20?'rgba(217,139,127,.55)':out10?'rgba(224,180,74,.5)':'rgba(92,158,97,.45)';
+    const stroke= out20?'#b03a2e':out10?'#b8860b':'#3d7a42';
+    const tFill = out20?'#8f2f25':out10?'#7b5e00':'#2a5430';
+    const x=xOf(i)+1, w=Math.max(bw-2,1), y=yOf(cnt), h=p.t+iH-y;
+    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="0.5" rx="1"/>`;
+    bars+=`<text x="${(x+w/2).toFixed(1)}" y="${(h>14?y+11:y-3).toFixed(1)}" text-anchor="middle" font-size="9" fill="${h>14?tFill:'#555'}">${cnt}</text>`;
+  });
+
+  // Curva de distribución normal ajustada a los datos
+  let pts='';
+  for(let i=0; i<=120; i++){
+    const x=loV+(i/120)*span;
+    const yCount=n*BIN*Math.exp(-0.5*Math.pow((x-mean)/sd,2))/(sd*Math.sqrt(2*Math.PI));
+    pts+=`${xOfV(x).toFixed(1)},${yOf(yCount).toFixed(1)} `;
+  }
+  const curve=`<polyline points="${pts.trim()}" fill="none" stroke="#1e5a7a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  // Marcadores ±1σ
+  const sdLx=clamp(xOfV(mean-sd),p.l,p.l+iW);
+  const sdRx=clamp(xOfV(mean+sd),p.l,p.l+iW);
+  const sdLines=`<line x1="${sdLx.toFixed(1)}" y1="${p.t}" x2="${sdLx.toFixed(1)}" y2="${p.t+iH}" stroke="#8a9284" stroke-width="1" stroke-dasharray="3,3"/>` +
+                `<line x1="${sdRx.toFixed(1)}" y1="${p.t}" x2="${sdRx.toFixed(1)}" y2="${p.t+iH}" stroke="#8a9284" stroke-width="1" stroke-dasharray="3,3"/>` +
+                `<text x="${sdLx.toFixed(1)}" y="${(p.t-8).toFixed(1)}" text-anchor="middle" font-size="8" fill="#8a9284">−1σ</text>` +
+                `<text x="${sdRx.toFixed(1)}" y="${(p.t-8).toFixed(1)}" text-anchor="middle" font-size="8" fill="#8a9284">+1σ</text>`;
+
+  // Ejes
+  const axes=`<line x1="${p.l}" y1="${p.t}" x2="${p.l}" y2="${p.t+iH}" stroke="#ccc"/>` +
+              `<line x1="${p.l}" y1="${p.t+iH}" x2="${W-p.r}" y2="${p.t+iH}" stroke="#ccc"/>`;
+
+  // Línea de media y referencia de curva genética
+  const mx=clamp(xOfV(mean),p.l,p.l+iW);
+  const meanLine=`<line x1="${mx.toFixed(1)}" y1="${p.t}" x2="${mx.toFixed(1)}" y2="${p.t+iH}" stroke="#2a5430" stroke-width="1.5"/>` +
+                 `<text x="${mx.toFixed(1)}" y="${(p.t-8).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#2a5430">x̄ ${mean.toFixed(3)}</text>`;
+  let refLine='';
+  if(ref?.prom){
+    const rx=clamp(xOfV(ref.prom),p.l,p.l+iW);
+    const off=Math.abs(rx-mx)<32?11:0;
+    refLine=`<line x1="${rx.toFixed(1)}" y1="${p.t}" x2="${rx.toFixed(1)}" y2="${p.t+iH}" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="5,3"/>` +
+            `<text x="${rx.toFixed(1)}" y="${(p.t-8+off).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#b8860b">★ ${ref.prom.toFixed(3)}</text>`;
+  }
+
+  // Etiquetas eje X
+  const every=nBins<=6?1:nBins<=12?2:nBins<=20?3:4;
+  let xLabels='';
+  for(let i=0;i<=nBins;i+=every){
+    const v=(loV+i*BIN).toFixed(2), x=xOf(i);
+    xLabels+=`<line x1="${x.toFixed(1)}" y1="${p.t+iH}" x2="${x.toFixed(1)}" y2="${p.t+iH+4}" stroke="#ccc"/>` +
+             `<text x="${x.toFixed(1)}" y="${p.t+iH+14}" text-anchor="middle" font-size="8.5" fill="#888">${v}</text>`;
+  }
+
+  // Bracket de uniformidad debajo del eje X
+  const brkY  = p.t+iH+28;
+  const uMid  = (bx1+bx2)/2;
+  const unifBracket =
+    `<line x1="${bx1.toFixed(1)}" y1="${brkY}" x2="${bx2.toFixed(1)}" y2="${brkY}" stroke="#3d7a42" stroke-width="2"/>` +
+    `<line x1="${bx1.toFixed(1)}" y1="${(brkY-5).toFixed(1)}" x2="${bx1.toFixed(1)}" y2="${(brkY+2).toFixed(1)}" stroke="#3d7a42" stroke-width="2"/>` +
+    `<line x1="${bx2.toFixed(1)}" y1="${(brkY-5).toFixed(1)}" x2="${bx2.toFixed(1)}" y2="${(brkY+2).toFixed(1)}" stroke="#3d7a42" stroke-width="2"/>` +
+    `<text x="${uMid.toFixed(1)}" y="${(brkY+14).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2a5430">Uniformidad: ${unifPct}%</text>` +
+    `<text x="${uMid.toFixed(1)}" y="${(brkY+26).toFixed(1)}" text-anchor="middle" font-size="8" fill="#555">${dentroU} de ${n} aves dentro ±10% del promedio</text>`;
+
+  // Caja CV (prominente, esquina superior derecha)
+  const cvPct  = (cv*100).toFixed(1);
+  const cvColor= cv<=0.10?'#2a5430':cv<=0.15?'#c2691c':'#b03a2e';
+  const cvBg   = cv<=0.10?'#e4ede5':cv<=0.15?'#f6eed8':'#f8e4e0';
+  const cvTag  = cv<=0.10?'✓ Buena':cv<=0.15?'⚠ Regular':'✗ Dispersa';
+  const cvBox  =`<rect x="${W-p.r-72}" y="${p.t+2}" width="68" height="34" fill="${cvBg}" stroke="${cvColor}" stroke-width="1.3" rx="5"/>` +
+                `<text x="${W-p.r-38}" y="${p.t+18}" text-anchor="middle" font-size="11" font-weight="bold" fill="${cvColor}">CV ${cvPct}%</text>` +
+                `<text x="${W-p.r-38}" y="${p.t+30}" text-anchor="middle" font-size="8" fill="${cvColor}">${cvTag}</text>`;
+
+  // Leyenda
+  const ly=H-13;
+  const legend=`<rect x="${p.l}" y="${ly-8}" width="9" height="9" fill="rgba(92,158,97,.45)" stroke="#3d7a42" stroke-width="0.5"/>` +
+               `<text x="${p.l+12}" y="${ly}" font-size="8.5" fill="#666">±10%</text>` +
+               `<rect x="${p.l+40}" y="${ly-8}" width="9" height="9" fill="rgba(224,180,74,.5)" stroke="#b8860b" stroke-width="0.5"/>` +
+               `<text x="${p.l+52}" y="${ly}" font-size="8.5" fill="#666">±20%</text>` +
+               `<rect x="${p.l+80}" y="${ly-8}" width="9" height="9" fill="rgba(217,139,127,.55)" stroke="#b03a2e" stroke-width="0.5"/>` +
+               `<text x="${p.l+92}" y="${ly}" font-size="8.5" fill="#666">Fuera</text>` +
+               `<line x1="${p.l+122}" y1="${ly-4}" x2="${p.l+135}" y2="${ly-4}" stroke="#1e5a7a" stroke-width="2"/>` +
+               `<text x="${p.l+138}" y="${ly}" font-size="8.5" fill="#1e5a7a">Dist.normal</text>` +
+               `<line x1="${p.l+200}" y1="${ly-4}" x2="${p.l+213}" y2="${ly-4}" stroke="#2a5430" stroke-width="1.5"/>` +
+               `<text x="${p.l+216}" y="${ly}" font-size="8.5" fill="#2a5430">Media</text>` +
+               (ref?.prom?`<line x1="${p.l+250}" y1="${ly-4}" x2="${p.l+263}" y2="${ly-4}" stroke="#b8860b" stroke-width="1.5" stroke-dasharray="4,3"/><text x="${p.l+266}" y="${ly}" font-size="8.5" fill="#b8860b">Curva</text>`:'');
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" xmlns="http://www.w3.org/2000/svg">` +
+         `<rect width="${W}" height="${H}" fill="#fafafa" rx="4"/>` +
+         `${band}${grid}${bars}${curve}${sdLines}${axes}${xLabels}${yLabels}${meanLine}${refLine}${cvBox}${unifBracket}${legend}` +
+         `</svg>`;
+}
+
+// ══ STATS (antes en GAS, ahora client-side) ═══════════════════
+function calcularStats(pesos) {
+  const vals = pesos.map(Number).filter(v => v > 0);
+  const n = vals.length;
+  if (!n) return { n:0, promedio:0, cv:0, uniformidad:0, fueraRango:0 };
+  const prom = vals.reduce((a,b)=>a+b,0)/n;
+  const sd   = Math.sqrt(vals.map(v=>Math.pow(v-prom,2)).reduce((a,b)=>a+b,0)/n);
+  const cv   = prom > 0 ? sd/prom : 0;
+  const rMin = prom*0.9, rMax = prom*1.1;
+  const fuera= vals.filter(v=>v<rMin||v>rMax).length;
+  const unif = (n-fuera)/n;
+  return {
+    n,
+    promedio:    Math.round(prom*1000)/1000,
+    cv:          Math.round(cv*10000)/10000,
+    uniformidad: Math.round(unif*10000)/10000,
+    fueraRango:  fuera,
+  };
+}
+function parsearPesoVoz(texto) {
+  let t = texto.toLowerCase()
+    .replace(/\bcoma\b/g, '.').replace(/\bpunto\b/g, '.')
+    .replace(/\bkilogramos?\b|\bkilos?\b/g, '')
+    .replace(/\bgramos?\b/g, '').replace(/\by\b/g, '')
+    .replace(/\s+/g, '');
+  const m = t.match(/(\d+\.?\d*)/);
+  if (!m) return null;
+  let n = parseFloat(m[1]);
+  if (isNaN(n) || n <= 0) return null;
+  if (n > 5) n = n / 1000;       // gramos → kg
+  if (n < 0.05 || n > 4) return null;
+  return Math.round(n * 1000) / 1000;
+}
+
+// ══ PESAJE (antes app aparte "Pesaje Pollitas"; misma tabla pesajes) ══
+let pesos = [], pesajesLote = [], modoPesaje = 'manual', pesajeDetalle = null, archivoPesaje = null, excelPesos = null;
+
+async function cargarPesajesLote() {
+  pesajesLote = [];
+  if (!loteActual) return;
+  const { data, error } = await sb.from('pesajes').select('*').eq('lote_id', loteActual.id).order('semana');
+  if (!error) pesajesLote = data || [];
+}
+function curvaPesoLote(sem) { return loteActual ? (getCurvaPeso(loteActual.linea_genetica)[sem] || {}) : {}; }
+function semanaDeFecha(f) { return loteActual ? Math.max(1, Math.floor((new Date(f+'T12:00:00') - new Date(loteActual.fecha_nac+'T12:00:00')) / 864e5 / 7) + 1) : 1; }
+const kg = v => Number(v).toFixed(3).replace('.', ',');
+
+function renderPesaje() {
+  const sel = document.getElementById('p-semana');
+  if (!sel.options.length) sel.innerHTML = Array.from({length:100}, (_,i) => `<option value="${i+1}">Semana ${i+1}</option>`).join('');
+  const f = document.getElementById('p-fecha');
+  if (!f.value) f.value = hoy();
+  onFechaPesaje(true);
+  renderUltimoPesaje();
+  renderListaPesajes();
+  renderPesos();
+}
+function onFechaPesaje(soloEdad) {
+  if (!loteActual) return;
+  const f = document.getElementById('p-fecha').value || hoy();
+  const dias = Math.floor((new Date(f+'T12:00:00') - new Date(loteActual.fecha_nac+'T12:00:00')) / 864e5);
+  const sem = semanaDeFecha(f);
+  document.getElementById('p-semana').value = Math.min(sem, 100);
+  document.getElementById('p-edad').textContent = dias >= 0 ? `Las aves tienen ${dias} días de vida (semana ${sem})` : 'La fecha es anterior al nacimiento del lote';
+  if (!soloEdad) renderPesos();
+}
+function setModoPesaje(m) {
+  modoPesaje = m;
+  ['manual','foto','excel'].forEach(x => {
+    document.getElementById('pm-'+x).classList.toggle('activo', x === m);
+    document.getElementById('pp-'+x).style.display = x === m ? 'block' : 'none';
+  });
+}
+function agregarPeso() {
+  const inp = document.getElementById('p-peso');
+  let v = parseFloat(String(inp.value).replace(',', '.'));
+  if (!v || v <= 0) return;
+  if (v > 10) v = v / 1000;   // gramos → kg
+  agregarPesoVal(v);
+  inp.value = ''; inp.focus();
+}
+function agregarPesoVal(v) {
+  const val = Math.round(v * 1000) / 1000;
+  if (pesos.length >= 3) {
+    const prom = pesos.reduce((a,b)=>a+b,0) / pesos.length, dif = Math.abs(val - prom) / prom;
+    if (dif > 0.20) toast(`${kg(val)} kg está ${(dif*100).toFixed(0)} % lejos del promedio. ¿Es correcto?`, 'warn', 4000);
+  }
+  pesos.push(val);
+  renderPesos();
+}
+function quitarPeso(i) { pesos.splice(i, 1); renderPesos(); }
+function limpiarPesos() { if (pesos.length && confirm(`¿Borrar los ${pesos.length} pesos?`)) { pesos = []; renderPesos(); } }
+
+function renderPesos() {
+  const n = pesos.length;
+  document.getElementById('p-resultado').style.display = n ? 'block' : 'none';
+  actualizarBtnPesaje();
+  if (!n) return;
+  document.getElementById('p-n').textContent = `(${n} aves)`;
+  const prom = pesos.reduce((a,b)=>a+b,0) / n;
+  document.getElementById('p-chips').innerHTML = pesos.map((v,i) => {
+    const d = Math.abs(v - prom) / prom;
+    return `<button class="p-chip ${d > .2 ? 'muy' : d > .1 ? 'fuera' : ''}" onclick="quitarPeso(${i})" title="Tocar para quitar">${kg(v)}</button>`;
+  }).join('');
+  const muy = pesos.filter(v => Math.abs(v - prom) / prom > .2);
+  const ou = document.getElementById('p-outlier');
+  ou.style.display = n >= 3 && muy.length ? 'block' : 'none';
+  ou.textContent = `${muy.length} ${muy.length===1?'peso está':'pesos están'} a más de 20 % del promedio (${muy.map(kg).join(', ')} kg). Revisa si son errores; tócalos para quitarlos.`;
+  const st = calcularStats(pesos), ref = curvaPesoLote(parseInt(document.getElementById('p-semana').value));
+  const unifMin = ref.unif || .85;
+  const cls = (bien, medio) => bien ? 'up' : medio ? '' : 'dn';
+  document.getElementById('p-stats').innerHTML = n < 3 ? '' :
+      `<div class="t-kpi"><small>Promedio</small><b>${kg(st.promedio)}</b><em>kg${ref.prom ? ' · curva ' + kg(ref.prom) : ''}</em></div>`
+    + `<div class="t-kpi"><small>Uniformidad</small><b>${(st.uniformidad*100).toFixed(1).replace('.',',')} %</b><em class="${cls(st.uniformidad >= unifMin, st.uniformidad >= unifMin - .1)}">meta ${(unifMin*100).toFixed(0)} % o más</em></div>`
+    + `<div class="t-kpi"><small>CV</small><b>${(st.cv*100).toFixed(1).replace('.',',')} %</b><em class="${cls(st.cv <= .10, st.cv <= .15)}">${st.cv <= .10 ? 'bueno' : st.cv <= .15 ? 'aceptable' : 'alto'} · meta 10 % o menos</em></div>`
+    + `<div class="t-kpi"><small>Fuera de ±10 %</small><b>${st.fueraRango}</b><em>aves</em></div>`;
+  const c = document.getElementById('p-curva');
+  if (n >= 3 && ref.prom) {
+    const d = (st.promedio - ref.prom) / ref.prom * 100;
+    c.style.display = 'block';
+    c.className = 'p-curva ' + (Math.abs(d) <= 5 ? 'ok' : d < 0 ? 'bajo' : 'sobre');
+    c.textContent = Math.abs(d) <= 5 ? `Peso dentro de la curva (esperado ${kg(ref.prom)} kg)`
+      : `Peso ${Math.abs(d).toFixed(1).replace('.',',')} % ${d < 0 ? 'bajo' : 'sobre'} la curva (esperado ${kg(ref.prom)} kg)`;
+  } else c.style.display = 'none';
+}
+
+// Guardar se habilita también con un peso escrito que aún no se agregó con ＋
+function actualizarBtnPesaje() {
+  const escrito = document.getElementById('p-peso')?.value.trim();
+  document.getElementById('btn-guardar-pesaje').disabled = !loteActual || (!pesos.length && !escrito);
+}
+async function guardarPesaje() {
+  // Si quedó un peso escrito sin tocar ＋, se agrega antes de guardar
+  if (document.getElementById('p-peso').value.trim()) agregarPeso();
+  if (!loteActual || !pesos.length) return;
+  const fecha = document.getElementById('p-fecha').value, semana = parseInt(document.getElementById('p-semana').value);
+  if (!fecha || !semana) { toast('Completa la fecha y la semana', 'warn'); return; }
+  const previo = pesajesLote.find(p => p.semana === semana);
+  if (previo && !confirm(`Ya hay un pesaje de la semana ${semana} (${fmtFecha(previo.fecha)}, ${previo.n_aves} aves). ¿Guardar otro igual?`)) return;
+  const st = calcularStats(pesos), ref = curvaPesoLote(semana);
+  const btn = document.getElementById('btn-guardar-pesaje');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Guardando…';
+  const fila = { lote_id: loteActual.id, semana, fecha, n_aves: st.n, promedio_kg: st.promedio, cv_pct: st.cv, uniformidad: st.uniformidad,
+    rango_min: ref.min || null, rango_max: ref.max || null, fuera_rango: st.fueraRango, metodo: modoPesaje, pesos_raw: pesos.join(','), user_id: ownerId };
+  const { error } = await sb.from('pesajes').insert(fila);
+  btn.innerHTML = 'Guardar pesaje <span class="cta-flecha">→</span>';
+  if (error) { btn.disabled = false; toast('Error: ' + error.message, 'err'); return; }
+  pesos = [];
+  await cargarPesajesLote();
+  renderPesaje();
+  toast(`Pesaje guardado: semana ${semana}, ${st.n} aves`, 'ok');
+  window.scrollTo(0, 0);
+}
+
+function renderUltimoPesaje() {
+  const cont = document.getElementById('p-ultimo');
+  const u = [...pesajesLote].sort((a,b) => (a.fecha||'').localeCompare(b.fecha||'') || a.semana - b.semana).pop();
+  if (!loteActual) { cont.innerHTML = ''; return; }
+  if (!u) { cont.innerHTML = `<div class="alerta alerta-info" style="margin-top:14px">Este lote aún no tiene pesajes. Registra el primero abajo.</div>`; return; }
+  const ref = curvaPesoLote(u.semana), d = ref.prom ? (u.promedio_kg - ref.prom) / ref.prom * 100 : null;
+  cont.innerHTML = `<div class="p-ult"><small>Último pesaje · semana ${u.semana}</small><b>${kg(u.promedio_kg)} kg</b>`
+    + `<div style="font-size:.84rem;opacity:.9">${fmtFecha(u.fecha)} · ${u.n_aves} aves${ref.prom ? ' · curva ' + kg(ref.prom) + ' kg' : ''}</div>`
+    + (d != null ? `<span class="pill">${Math.abs(d) <= 5 ? '✓ en la curva' : (d < 0 ? '▼ ' : '▲ ') + Math.abs(d).toFixed(1).replace('.',',') + ' % ' + (d < 0 ? 'bajo' : 'sobre') + ' la curva'}</span>` : '')
+    + `<span class="pill">Uniformidad ${(u.uniformidad*100).toFixed(1).replace('.',',')} %</span><span class="pill">CV ${(u.cv_pct*100).toFixed(1).replace('.',',')} %</span></div>`;
+}
+
+function renderListaPesajes() {
+  const cont = document.getElementById('p-lista');
+  if (!pesajesLote.length) { cont.innerHTML = '<p class="p-ayuda" style="margin:0 4px">Sin pesajes anteriores.</p>'; return; }
+  const filas = [...pesajesLote].sort((a,b) => b.semana - a.semana || (b.fecha||'').localeCompare(a.fecha||'')).map(p => {
+    const ref = curvaPesoLote(p.semana), d = ref.prom ? (p.promedio_kg - ref.prom) / ref.prom * 100 : null;
+    const ancho = ref.max ? Math.min(p.promedio_kg / (ref.max * 1.15), 1) * 100 : 0;
+    return `<button class="h-dia" onclick="verPesaje('${p.id}')"><div class="h-d">sem<b>${p.semana}</b></div>`
+      + `<div class="h-mid"><div>${p.n_aves} aves · unif. ${(p.uniformidad*100).toFixed(0)} % · CV ${(p.cv_pct*100).toFixed(1).replace('.',',')} %</div>`
+      + `<small>${fmtFecha(p.fecha)}${d != null ? ' · ' + (Math.abs(d) <= 5 ? 'en la curva' : (d > 0 ? '+' : '−') + Math.abs(d).toFixed(1).replace('.',',') + ' % vs curva') : ''}</small>`
+      + (ref.max ? `<div class="h-bar"><i style="width:${ancho}%"></i><u style="left:${ref.prom / (ref.max*1.15) * 100}%"></u></div>` : '') + `</div>`
+      + `<div class="h-pct">${kg(p.promedio_kg)}</div></button>`;
+  }).join('');
+  cont.innerHTML = `<div class="h-lista">${filas}</div>`;
+}
+
+function verPesaje(id) {
+  const p = pesajesLote.find(x => String(x.id) === String(id)); if (!p) return;
+  pesajeDetalle = p;
+  const ps = String(p.pesos_raw || '').split(',').map(Number).filter(v => v > 0);
+  document.getElementById('hp-titulo').textContent = `Semana ${p.semana} · ${kg(p.promedio_kg)} kg`;
+  document.getElementById('hp-sub').textContent = `${fmtFecha(p.fecha)} · ${p.n_aves} aves · uniformidad ${(p.uniformidad*100).toFixed(1).replace('.',',')} % · CV ${(p.cv_pct*100).toFixed(1).replace('.',',')} %`;
+  document.getElementById('hp-hist').innerHTML = ps.length >= 3 ? renderHistogramaSVG(ps, curvaPesoLote(p.semana)) : '<p class="p-ayuda">Este pesaje no tiene los pesos individuales guardados.</p>';
+  document.getElementById('hoja-pes-fondo').classList.add('visible');
+  document.getElementById('hoja-pes').classList.add('visible');
+}
+function cerrarDetallePesaje() {
+  document.getElementById('hoja-pes-fondo').classList.remove('visible');
+  document.getElementById('hoja-pes').classList.remove('visible');
+}
+async function eliminarPesaje() {
+  const p = pesajeDetalle; if (!p) return;
+  if (!confirm(`¿Eliminar el pesaje de la semana ${p.semana} (${fmtFecha(p.fecha)}, ${p.n_aves} aves)? No se puede deshacer.`)) return;
+  const { error } = await sb.from('pesajes').delete().eq('id', p.id);
+  if (error) { toast('Error: ' + error.message, 'err'); return; }
+  cerrarDetallePesaje();
+  await cargarPesajesLote();
+  renderPesaje();
+  toast('Pesaje eliminado', 'ok');
+}
+
+// Voz: dicta "uno coma dos cinco" o "mil doscientos"
+let reconocimiento = null;
+function toggleVoz() {
+  if (reconocimiento) { reconocimiento.stop(); reconocimiento = null; actualizarMic(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Tu navegador no permite dictar. Usa Chrome o Safari.', 'warn'); return; }
+  reconocimiento = new SR();
+  reconocimiento.lang = 'es-CL'; reconocimiento.continuous = true; reconocimiento.interimResults = false;
+  reconocimiento.onresult = e => {
+    const p = parsearPesoVoz(e.results[e.results.length - 1][0].transcript.trim());
+    if (p) { agregarPesoVal(p); toast(`🎤 ${kg(p)} kg`); }
+  };
+  reconocimiento.onerror = () => { reconocimiento = null; actualizarMic(); };
+  reconocimiento.onend   = () => { reconocimiento = null; actualizarMic(); };
+  reconocimiento.start(); actualizarMic();
+  toast('🎤 Escuchando… di cada peso', '', 2000);
+}
+function actualizarMic() { document.getElementById('btn-mic')?.classList.toggle('activo', !!reconocimiento); }
+
+// Foto: la Edge Function ocr-pesaje-ts lee los pesos de la planilla
+function onFotoPesaje(input) {
+  const file = input.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = e => {
+    archivoPesaje = { dataUrl: e.target.result, mediaType: file.type };
+    const img = document.getElementById('p-foto-prev');
+    img.style.display = file.type.startsWith('image/') ? 'block' : 'none';
+    if (file.type.startsWith('image/')) img.src = e.target.result;
+    document.getElementById('p-foto-nombre').textContent = file.name;
+    document.getElementById('btn-leer-foto').style.display = 'block';
+  };
+  r.readAsDataURL(file); input.value = '';
+}
+async function leerFotoPesaje() {
+  if (!archivoPesaje) return;
+  const btn = document.getElementById('btn-leer-foto');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Leyendo…';
+  try {
+    const { data, error } = await sb.functions.invoke('ocr-pesaje-ts', { body: { imagen: archivoPesaje.dataUrl.split(',')[1], mediaType: archivoPesaje.mediaType || 'image/jpeg' } });
+    if (error) throw error;
+    if (data?.ok && data.pesos?.length) { data.pesos.forEach(v => agregarPesoVal(v)); toast(`${data.pesos.length} pesos leídos. Revísalos antes de guardar.`, 'ok', 4000); }
+    else toast(data?.error || 'No se encontraron pesos en la imagen', 'warn');
+  } catch (e) { toast('No se pudo leer la foto: ' + (e.message || e), 'err'); }
+  finally { btn.disabled = false; btn.textContent = 'Leer pesos de la foto'; }
+}
+
+// Excel / CSV: la librería se carga solo cuando se usa
+function cargarXLSX() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((ok, mal) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; sc.onload = ok; sc.onerror = mal; document.head.appendChild(sc); });
+}
+async function onExcelPesaje(input) {
+  const file = input.files[0]; if (!file) return;
+  const est = document.getElementById('p-excel-estado'), btn = document.getElementById('btn-importar-excel');
+  est.textContent = `Leyendo ${file.name}…`; btn.style.display = 'none'; excelPesos = null;
+  try { await cargarXLSX(); } catch (e) { est.textContent = 'No se pudo cargar el lector de Excel (¿sin internet?).'; return; }
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const wb = XLSX.read(e.target.result, { type:'array' });
+      const filas = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header:1, defval:'' });
+      const nums = [];
+      filas.forEach(f => f.forEach(c => { const v = parseFloat(String(c).replace(',', '.')); if (!isNaN(v) && v > 0) nums.push(v); }));
+      const enKg = nums.filter(v => v >= .05 && v <= 4), enG = nums.filter(v => v >= 50 && v <= 4000);
+      excelPesos = enKg.length >= enG.length && enKg.length ? enKg.map(v => Math.round(v*1000)/1000) : enG.map(v => Math.round(v)/1000);
+      if (!excelPesos.length) { est.textContent = 'No se encontraron pesos válidos (0,05–4 kg o 50–4000 g).'; return; }
+      est.textContent = `${excelPesos.length} pesos encontrados. Ej: ${excelPesos.slice(0,3).map(kg).join(' · ')} kg`;
+      btn.textContent = `Agregar ${excelPesos.length} pesos`; btn.style.display = 'block';
+    } catch (err) { est.textContent = 'No se pudo leer el archivo: ' + err.message; }
+  };
+  r.readAsArrayBuffer(file); input.value = '';
+}
+function importarExcelPesaje() {
+  if (!excelPesos?.length) return;
+  excelPesos.forEach(v => agregarPesoVal(v));
+  toast(`${excelPesos.length} pesos agregados`, 'ok');
+  excelPesos = null;
+  document.getElementById('p-excel-estado').textContent = '';
+  document.getElementById('btn-importar-excel').style.display = 'none';
+}
+
 // ══ ESTADO ══════════════════════════════════════════════════════
 let lotes = [], loteActual = null, registrosLote = [];
 let ubicaciones = [];
@@ -681,8 +1683,18 @@ const NV_DEFAULT = { sucios:'Sucios', rotos:'Rotos', trizados:'Trizados', sangre
 const ALERTAS_DEFAULT = { email:'', copiaAsesor:true, umbralMort:0.30, umbralCaida:3, activas:true };
 let userConfig = { noVendibles: { ...NV_DEFAULT }, alertas: { ...ALERTAS_DEFAULT } };
 let nombreProductor = '';
+let notasDia = {}; // fecha → nota general del día (tabla notas_dia, una por cuenta y fecha)
 let csvPendiente = null;
 let chartsInst = {};
+if (window.Chart) {
+  Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif";
+  Chart.defaults.color = '#6a7565';
+  Chart.defaults.borderColor = '#ece6d9';
+  Chart.defaults.plugins.legend.position = 'bottom';
+  Chart.defaults.plugins.legend.labels.boxWidth = 12;
+  Chart.defaults.scales.category.ticks.maxRotation = 0;   // etiquetas del eje X derechas; Chart.js salta las que no caben
+  Chart.defaults.scales.category.ticks.autoSkipPadding = 8;
+}
 let posturaAgrup = 'dia'; // 'dia' | 'sem' — agrupación de la curva de postura
 function setPosturaAgrup(modo){
   posturaAgrup = modo;
@@ -703,31 +1715,38 @@ function setPosturaAgrup(modo){
 async function mostrarApp() {
   document.getElementById('pantalla-login').style.display = 'none';
   document.getElementById('app').style.display = 'block';
-  document.getElementById('nav-user').textContent = '👤 ' + currentUser.email + ' · salir';
+  document.getElementById('nav-user').textContent = currentUser.email;
   document.getElementById('fecha-input').value = hoy();
   await resolverOwner();
   mostrarBannerCuenta();
-  await Promise.all([cargarLotes(), cargarConfig(), cargarNombreProductor()]);
-  autoSeleccionarLote();
+  await Promise.all([cargarLotes(), cargarConfig(), cargarNombreProductor(), cargarNotasDia()]);
+  actualizarAvatar();
+  actualizarEncabezado();
+  await autoSeleccionarLote();
+  // Enlaces directos a una pestaña: …/src/supabase/#pesaje, #tendencia, #historial, #plantel
+  const destino = { pesaje:'pesaje', tendencia:'graficos', historial:'datos', plantel:'lotes' }[location.hash.slice(1)];
+  if (destino) irTab(destino);
 }
 // Recuerda el último lote usado (o toma el primero activo) para no perder la selección
-function autoSeleccionarLote(){
+async function autoSeleccionarLote(){
   if (loteActual) return;
   const activos = lotes.filter(l => l.activo);
   if (!activos.length) return;
   let saved = null; try { saved = localStorage.getItem('avivet_lote_'+ownerId); } catch(e){}
   const elegir = activos.find(l => l.id === saved) || activos[0];
-  seleccionarLote(elegir.id);
+  await seleccionarLote(elegir.id);
 }
 
 // ══ TABS ════════════════════════════════════════════════════════
 function irTab(tab) {
-  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['registro','graficos','datos','lotes'][i]===tab));
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['registro','pesaje','graficos','datos','lotes'][i]===tab));
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-'+tab).classList.add('active');
+  tabActual = tab; actualizarEncabezado(); window.scrollTo(0,0);
   if (tab === 'graficos') renderGraficosTab();
-  if (tab === 'lotes')    { renderListaLotes(); renderListaUbicaciones(); renderConfigCard(); renderAlertasCard(); cargarEquipo(); }
+  if (tab === 'lotes')    { volverPl(); renderListaLotes(); renderListaUbicaciones(); renderConfigCard(); renderAlertasCard(); cargarEquipo(); }
   if (tab === 'datos')    renderHistorial();
+  if (tab === 'pesaje')   renderPesaje();
 }
 
 // ══ EQUIPO — acceso compartido ═════════════════════════════════
@@ -799,7 +1818,7 @@ function renderSelectorLotes() {
   const mkBtn = (prefix, fn) => activos.map(l => {
     const sem  = calcEdad(l.fecha_nac);
     const ubic = ubicaciones.find(u => u.id === l.ubicacion_id);
-    const info = ubic ? `${ubic.nombre} · ${sem} sem` : `${sem} sem`;
+    const info = `${sem} sem`;
     const sel  = loteActual?.id === l.id ? ' activo' : '';
     return `<button class="lote-btn${sel}" id="${prefix}${l.id}" onclick="${fn}('${l.id}')">${l.nombre}<span class="lote-info">${info}</span></button>`;
   }).join('');
@@ -809,6 +1828,12 @@ function renderSelectorLotes() {
 
   const graf = document.getElementById('g-lotes-btns');
   if (graf) graf.innerHTML = activos.length ? mkBtn('g-lbtn-', 'seleccionarLoteGraficos') : vacio;
+
+  const pesj = document.getElementById('p-lotes-btns');
+  if (pesj) pesj.innerHTML = activos.length ? mkBtn('p-lbtn-', 'seleccionarLotePesaje') : vacio;
+
+  const hist = document.getElementById('h-lotes-btns');
+  if (hist) hist.innerHTML = activos.length ? mkBtn('h-lbtn-', 'cambiarLoteDatos') : vacio;
 }
 
 async function seleccionarLote(id) {
@@ -817,15 +1842,27 @@ async function seleccionarLote(id) {
   document.querySelectorAll('.lote-btn').forEach(b => b.classList.remove('activo'));
   document.getElementById('lbtn-'+id)?.classList.add('activo');
   document.getElementById('g-lbtn-'+id)?.classList.add('activo');
-  document.getElementById('card-info').style.display = 'block';
+  document.getElementById('h-lbtn-'+id)?.classList.add('activo');
+  document.getElementById('p-lbtn-'+id)?.classList.add('activo');
+  // Con varios lotes, el chip elegido queda a la vista
+  ['lbtn-','g-lbtn-','h-lbtn-','p-lbtn-'].forEach(p => document.getElementById(p+id)?.scrollIntoView({ inline:'center', block:'nearest' }));
+  document.getElementById('card-info').style.display = 'flex';
+  document.getElementById('hero-mini').style.display = 'flex';
   document.getElementById('btn-guardar').disabled = false;
   mostrarLoading(true, 'Cargando registros…');
-  const { data } = await sb.from('registros').select('*').eq('lote_id', id).order('fecha');
+  const [{ data }] = await Promise.all([sb.from('registros').select('*').eq('lote_id', id).order('fecha'), cargarPesajesLote()]);
   registrosLote = data || [];
   mostrarLoading(false);
   actualizarInfoLote();
   onFechaChange();
   mostrarHuecos();
+  actualizarEncabezado();
+}
+
+async function seleccionarLotePesaje(id) {
+  pesos = [];
+  await seleccionarLote(id);
+  renderPesaje();
 }
 
 async function seleccionarLoteGraficos(id) {
@@ -835,52 +1872,58 @@ async function seleccionarLoteGraficos(id) {
 
 function actualizarInfoLote() {
   if (!loteActual) return;
-  const fecha = document.getElementById('fecha-input').value;
-  const sem   = fecha ? calcEdadFecha(loteActual.fecha_nac, fecha) : calcEdad(loteActual.fecha_nac);
-  const esp   = pctEsperado(sem, loteActual.linea_genetica);
-
   const ult        = registrosLote.length ? registrosLote[registrosLote.length - 1] : null;
-  const avesActual = ult ? (ult.n_aves || loteActual.n_aves) : loteActual.n_aves;
-  const mortHoy    = ult ? (ult.mortalidad || 0) : 0;
-  const mortPctHoy = avesActual > 0 ? (mortHoy / avesActual * 100) : 0;
-
+  const avesActual = ult ? (ult.n_aves || loteActual.n_aves) - (ult.mortalidad || 0) : loteActual.n_aves;
   const ult7    = registrosLote.slice(-7);
   const mort7d  = ult7.reduce((s, r) => s + (r.mortalidad || 0), 0);
   const avesIni7= ult7.length ? (ult7[0].n_aves || avesActual) : avesActual;
   const mortPct7= avesIni7 > 0 ? (mort7d / avesIni7 * 100) : 0;
-  const kg7d    = ult7.reduce((s, r) => s + (r.kg_alimento || 0), 0);
-  const huev7d  = ult7.reduce((s, r) => s + (r.n_huevos || 0), 0);
-  const conv7d  = huev7d > 0 ? (kg7d / huev7d).toFixed(4) : '—';
 
-  document.getElementById('info-edad').textContent      = sem + ' sem';
-  document.getElementById('info-esperado').textContent  = (esp*100).toFixed(1)+'%';
-  document.getElementById('info-aves').textContent      = Number(avesActual).toLocaleString('es-CL');
-  document.getElementById('info-conv').textContent      = conv7d !== '—' ? conv7d + ' kg' : '—';
-  document.getElementById('info-mort-hoy').textContent  = mortHoy > 0 ? `${mortHoy} av. (${mortPctHoy.toFixed(2)}%)` : '0';
-  document.getElementById('info-mort-7d').textContent   = mort7d  > 0 ? `${mort7d} av. (${mortPct7.toFixed(2)}%)` : '0';
+  document.getElementById('info-aves').textContent = fmtN(avesActual);
+  document.getElementById('info-edad').textContent = calcEdad(loteActual.fecha_nac) + ' semanas';
+  const m7 = document.getElementById('info-mort-7d');
+  m7.textContent = mort7d > 0 ? `${mort7d} (${mortPct7.toFixed(2).replace('.',',')} %)` : '0';
+  m7.className = mortPct7 > 2.1 ? 'rojo' : mortPct7 > 0.7 ? 'naranja' : '';
 
-  const mortHoyEl = document.getElementById('info-mort-hoy');
-  const mort7dEl  = document.getElementById('info-mort-7d');
-  mortHoyEl.className = 'info-value ' + (mortPctHoy > 0.3 ? 'rojo' : mortPctHoy > 0 ? 'naranja' : '');
-  mort7dEl.className  = 'info-value ' + (mortPct7  > 2.1 ? 'rojo' : mortPct7  > 0.7 ? 'naranja' : '');
+  const arc = document.getElementById('ring-arc'), meta = document.getElementById('ring-meta');
+  if (!ult || !ult.n_aves) {
+    document.getElementById('info-postura').textContent = '—';
+    document.getElementById('info-titulo').textContent = 'Sin registros todavía';
+    document.getElementById('info-detalle').textContent = 'Cuando guardes el primer día, aquí verás la postura.';
+    document.getElementById('info-pill').style.display = 'none';
+    arc.style.strokeDashoffset = 251.3; meta.style.display = 'none';
+    return;
+  }
+  const pct = ult.n_huevos / ult.n_aves;
+  const esp = pctEsperado(calcEdadFecha(loteActual.fecha_nac, ult.fecha), loteActual.linea_genetica);
+  const cuando = ult.fecha === hoy() ? 'Postura de hoy' : ult.fecha === fechaMas(hoy(), -1) ? 'Postura de ayer' : 'Último registro · ' + diaCorto(ult.fecha);
+  document.getElementById('info-postura').textContent = Math.round(pct*100) + '%';
+  document.getElementById('info-titulo').textContent = cuando;
+  document.getElementById('info-detalle').innerHTML = `${fmtN(ult.n_huevos)} huevos de ${fmtN(ult.n_aves)} aves.<br>Meta de la curva: ${fmtPct(esp)}`;
+  arc.style.strokeDashoffset = 251.3 * (1 - Math.min(pct, 1));
+  meta.style.display = esp > 0 ? '' : 'none';
+  meta.setAttribute('transform', `rotate(${Math.min(esp,1)*360} 48 48)`);
+  // Promedio de los últimos 7 registros vs los 7 anteriores
+  const prom = arr => { const a = arr.filter(r => r.n_aves > 0); return a.length ? a.reduce((s,r) => s + r.n_huevos/r.n_aves, 0) / a.length : null; };
+  const pA = prom(registrosLote.slice(-7)), pB = prom(registrosLote.slice(-14, -7));
+  const pill = document.getElementById('info-pill');
+  if (pA != null && pB != null) {
+    const d = (pA - pB) * 100;
+    pill.textContent = `${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1).replace('.',',')} pts vs semana anterior`;
+    pill.style.display = '';
+  } else pill.style.display = 'none';
 }
 
 function mostrarHuecos() {
-  if (!registrosLote.length) return;
-  const fechas = new Set(registrosLote.map(r => r.fecha));
-  const sorted = [...fechas].sort();
-  const faltantes = [];
-  const cursor = new Date(sorted[0]+'T12:00:00');
-  cursor.setDate(cursor.getDate()+1);
-  const fin = new Date(sorted[sorted.length-1]+'T12:00:00');
-  while (cursor < fin) {
-    const str = cursor.toISOString().slice(0,10);
-    if (!fechas.has(str)) faltantes.push(str.split('-').reverse().join('/'));
-    cursor.setDate(cursor.getDate()+1);
-  }
+  renderSemana();
   const el = document.getElementById('aviso-huecos');
-  if (faltantes.length) { el.textContent = `⚠️ Días sin registro: ${faltantes.slice(0,5).join(', ')}${faltantes.length>5?' y '+(faltantes.length-5)+' más':''}`;  el.classList.add('visible'); }
-  else el.classList.remove('visible');
+  const f = diasFaltantes();
+  if (!f.length) { el.classList.remove('visible'); return; }
+  const txt = f.length === 1 ? `Falta el ${diaCorto(f[0])}`
+            : f.length <= 3 ? `Faltan ${f.length} días: ${f.map(diaCorto).join(', ')}`
+            : `Faltan ${f.length} días sin registro (el más reciente: ${diaCorto(f[0])})`;
+  el.innerHTML = `<span>${txt}</span><button onclick="irAFecha('${f[0]}')">Completar</button>`;
+  el.classList.add('visible');
 }
 
 async function crearLote() {
@@ -900,6 +1943,61 @@ async function crearLote() {
     await cargarLotes(); renderListaLotes(); renderListaUbicaciones();
   } else toast('Error: '+error.message,'err');
   btn.disabled=false; btn.textContent='+ Crear lote';
+}
+
+// ══ PLANTEL: menú agrupado; cada fila abre la pantalla de ese ajuste ══
+function abrirPl(id) {
+  document.getElementById('pl-menu').hidden = true;
+  document.querySelectorAll('.pl-sec').forEach(x => x.hidden = x.id !== 'pl-' + id);
+  if (id === 'lotes') renderListaLotes();
+  if (id === 'equipo') cargarEquipo();
+  window.scrollTo(0, 0);
+}
+function volverPl() {
+  document.querySelectorAll('.pl-sec').forEach(x => x.hidden = true);
+  document.getElementById('pl-menu').hidden = false;
+  renderPlantelMenu();
+  window.scrollTo(0, 0);
+}
+function renderPlantelMenu() {
+  const cont = document.getElementById('pl-menu'); if (!cont) return;
+  const activos = lotes.filter(l => l.activo), archivados = lotes.length - activos.length;
+  const fila = (onclick, ico, tit, sub, val, extra = '') =>
+    `<button class="pl-it ${extra}" onclick="${onclick}">${ico}<div class="pl-t"><div>${tit}</div>${sub ? `<small>${sub}</small>` : ''}</div>`
+    + (val != null ? `<span class="pl-v">${val}</span>` : '') + `<span class="pl-chev">›</span></button>`;
+  const ico = e => `<div class="pl-ico">${e}</div>`;
+  const al = userConfig.alertas || ALERTAS_DEFAULT;
+  const alSub = al.activas === false ? 'Desactivadas (el asesor igual recibe copia)'
+    : `Mortalidad > ${String(al.umbralMort ?? 0.3).replace('.', ',')} % · caída > ${al.umbralCaida ?? 3} pts`;
+  const nv = userConfig.noVendibles || NV_DEFAULT;
+
+  let html = `<div class="lbl">Lotes activos</div><div class="pl-grp">`;
+  html += activos.map(l => {
+    const ub = ubicaciones.find(u => u.id === l.ubicacion_id);
+    return fila(`abrirPl('lotes')`, `<div class="pl-sem">${calcEdad(l.fecha_nac)}<small>sem</small></div>`, esc(l.nombre),
+      [l.linea_genetica, fmtN(l.n_aves) + ' aves', ub ? esc(ub.nombre) : ''].filter(Boolean).join(' · '));
+  }).join('');
+  html += `<button class="pl-it pl-add" onclick="abrirPl('nuevo')">＋ Nuevo lote</button></div>`;
+
+  html += `<div class="lbl">Plantel</div><div class="pl-grp">`
+    + fila(`abrirPl('nombre')`, ico('🏷️'), 'Nombre del plantel', '', nombreProductor ? esc(nombreProductor) : 'Sin nombre')
+    + fila(`abrirPl('ubic')`, ico('📍'), 'Ubicaciones', 'Carros, pabellones, galpones', ubicaciones.length)
+    + fila(`abrirPl('nv')`, ico('⚠️'), 'Categorías no vendibles', [nv.sucios, nv.rotos, nv.trizados, nv.sangre].map(esc).join(' · '), null)
+    + fila(`abrirPl('lotes')`, ico('🗄️'), 'Todos los lotes', 'Editar, cambiar ubicación, archivar', archivados ? archivados + ' archivados' : null)
+    + `</div>`;
+
+  html += `<div class="lbl">Avisos y equipo</div><div class="pl-grp">`
+    + fila(`abrirPl('alertas')`, ico('🔔'), 'Alertas por correo', alSub, null)
+    + fila(`abrirPl('equipo')`, ico('👥'), 'Equipo', 'Personas con acceso a esta cuenta', equipo.length || null)
+    + `</div>`;
+
+  html += `<div class="lbl">Más</div><div class="pl-grp">`
+    + `<a class="pl-it" href="../ventas/">${ico('📦')}<div class="pl-t"><div>Bodega, pedidos y ventas</div></div><span class="pl-chev">›</span></a>`
+    + fila(`abrirPl('import')`, ico('📁'), 'Importar historial CSV', 'Desde Google Sheets', null)
+    + `<a class="pl-it" href="../../docs/manual.html" target="_blank" rel="noopener">${ico('📖')}<div class="pl-t"><div>Manual de uso</div></div><span class="pl-chev">›</span></a>`
+    + `<button class="pl-it pl-salir" onclick="logout()">${ico('↪')}<div class="pl-t"><div>Cerrar sesión</div><small>${esc(currentUser?.email || '')}</small></div></button>`
+    + `</div>`;
+  cont.innerHTML = html;
 }
 
 function renderListaLotes() {
@@ -925,7 +2023,7 @@ function renderListaLotes() {
         </div>
         <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;margin-left:8px">
           ${l.activo
-            ? `<button class="btn btn-rojo btn-sm" onclick="archivarLote('${l.id}')">Archivar</button>`
+            ? `<button class="btn btn-gris btn-sm" onclick="archivarLote('${l.id}')">Archivar</button>`
             : '<span style="font-size:.72rem;color:#bbb">Archivado</span>'}
           <button class="btn btn-sm" style="background:#ffebee;color:var(--rojo);border:1px solid #ffcdd2"
             onclick="eliminarLote('${l.id}','${l.nombre.replace(/'/g,"\\'")}')">🗑️ Eliminar</button>
@@ -969,7 +2067,7 @@ Escribe el nombre exacto del lote para confirmar:`);
   const { error } = await sb.from('lotes').delete().eq('id', id);
   if (!error) {
     toast('🗑️ Lote eliminado permanentemente','warn',4000);
-    if (loteActual?.id === id) { loteActual = null; registrosLote = []; document.getElementById('card-info').style.display='none'; document.getElementById('btn-guardar').disabled=true; }
+    if (loteActual?.id === id) { loteActual = null; registrosLote = []; document.getElementById('card-info').style.display='none'; document.getElementById('hero-mini').style.display='none'; document.getElementById('btn-guardar').disabled=true; }
     await cargarLotes(); renderListaLotes();
   } else toast('Error: '+error.message,'err');
 }
@@ -1028,6 +2126,7 @@ async function cargarNombreProductor() {
   nombreProductor = data?.nombre || '';
   const inp = document.getElementById('np-nombre');
   if (inp) inp.value = nombreProductor;
+  actualizarAvatar();
 }
 
 async function guardarNombreProductor() {
@@ -1135,8 +2234,9 @@ function cambiarFecha(dias) {
   const inp = document.getElementById('fecha-input');
   const d   = new Date(inp.value+'T12:00:00');
   d.setDate(d.getDate()+dias);
-  inp.value = d.toISOString().slice(0,10);
-  onFechaChange();
+  const f = d.toLocaleDateString('en-CA');
+  if (f > hoy()) return;
+  irAFecha(f);
 }
 
 function onFechaChange() {
@@ -1146,7 +2246,17 @@ function onFechaChange() {
   actualizarInfoLote();
   const reg = registrosLote.find(r => r.fecha === fechaStr);
   if (reg) { cargarEnFormulario(reg); setModoEdicion(true, reg); }
-  else      { setModoEdicion(false); }
+  else {
+    // Día sin registro en ESTE lote: formulario en blanco (antes quedaban los datos y la nota
+    // del lote o día anterior, y se guardaban repetidos en otro lote).
+    setModoEdicion(false);
+    limpiarFormulario();
+    // Las aves parten de las del día anterior de este lote menos su mortalidad
+    const prev = regAnterior(fechaStr);
+    document.getElementById('f-aves').value = prev ? (prev.n_aves||0) - (prev.mortalidad||0) : (loteActual.n_aves || '');
+  }
+  renderSemana();
+  actualizarVivo();
 }
 
 function setModoEdicion(activo, reg=null) {
@@ -1154,8 +2264,8 @@ function setModoEdicion(activo, reg=null) {
   registroEdicion = reg;
   const banner = document.getElementById('banner-edicion');
   const btn    = document.getElementById('btn-guardar');
-  if (activo) { banner.classList.add('visible'); btn.classList.add('edicion'); btn.textContent='✏️ Actualizar registro'; }
-  else        { banner.classList.remove('visible'); btn.classList.remove('edicion'); btn.textContent='✅ Guardar registro'; }
+  if (activo) { banner.classList.add('visible'); btn.classList.add('edicion'); btn.innerHTML='Actualizar día <span class="cta-flecha">→</span>'; }
+  else        { banner.classList.remove('visible'); btn.classList.remove('edicion'); btn.innerHTML='Guardar día <span class="cta-flecha">→</span>'; }
 }
 
 function cancelarEdicion() {
@@ -1181,12 +2291,14 @@ function cargarEnFormulario(r) {
   document.getElementById('f-trizados').value= r.trizados  || 0;
   document.getElementById('f-sangre').value  = r.sangre    || 0;
   document.getElementById('f-obs').value     = r.observaciones || '';
+  sincronizarNota();
   actualizarTotales();
 }
 
 function limpiarFormulario() {
   ['f-mort','f-kg','f-huevos','f-chico','f-mediano','f-grande','f-xl','f-superxl','f-jumbo','f-sucios','f-rotos','f-trizados','f-sangre'].forEach(id => document.getElementById(id).value=0);
   document.getElementById('f-obs').value='';
+  sincronizarNota();
   actualizarTotales();
 }
 
@@ -1245,16 +2357,22 @@ async function guardarRegistro(sobreescribir=false) {
   }
 
   if (!error) {
-    toast(modoEdicion ? '✏️ Registro actualizado' : `✅ Guardado — ${(pctPost*100).toFixed(1)}% postura (esp: ${(pctEsp*100).toFixed(1)}%)`,'ok',3500);
+    const editado = modoEdicion;
+    await guardarNotaDia(fecha);
     verificarAlertas(loteActual.nombre, fecha, nAves, mort, pctPost, prevReg);
     await seleccionarLote(loteActual.id);
-    const sig = nuevoDia(fecha);
+    mostrarHoja(payload, editado);
+    // Siguiente día pendiente después del guardado; si no hay, hoy
+    const fechas = new Set(registrosLote.map(r => r.fecha));
+    let sig = fechaMas(fecha, 1);
+    while (sig < hoy() && fechas.has(sig)) sig = fechaMas(sig, 1);
+    if (sig > hoy()) sig = hoy();
     document.getElementById('fecha-input').value = sig;
-    document.getElementById('f-aves').value = nAves - mort;
     onFechaChange();
+    if (!fechas.has(sig)) { limpiarFormulario(); document.getElementById('f-aves').value = nAves - mort; actualizarVivo(); }
   } else toast('Error: '+error.message,'err');
 
-  btn.disabled=false; btn.innerHTML = modoEdicion ? '✏️ Actualizar registro' : '✅ Guardar registro';
+  btn.disabled=false; btn.innerHTML = (modoEdicion ? 'Actualizar día' : 'Guardar día') + ' <span class="cta-flecha">→</span>';
   btn.className = 'btn btn-verde' + (modoEdicion?' edicion':'');
 }
 
@@ -1279,6 +2397,9 @@ function actualizarTotales() {
   const tamano  = v('f-chico')+v('f-mediano')+v('f-grande')+v('f-xl')+v('f-superxl')+v('f-jumbo')+noVend;
 
   document.getElementById('total-tamano').textContent = tamano.toLocaleString('es-CL');
+  const partes = [['f-chico','#efe4cc'],['f-mediano','#e6d5b1'],['f-grande','#d9bf8c'],['f-xl','#c9a66a'],['f-superxl','#b8860b'],['f-jumbo','#8a6508']].map(([id,c]) => [v(id),c]).concat([[noVend,'#d98b7f']]);
+  const base = Math.max(huevos, tamano) || 1;
+  document.getElementById('clas-bar').innerHTML = partes.filter(([n]) => n > 0).map(([n,c]) => `<i style="width:${n/base*100}%;background:${c}"></i>`).join('');
   document.getElementById('total-calidad').textContent= noVend.toLocaleString('es-CL');
 
   const dEl = document.getElementById('diff-tamano');
@@ -1296,46 +2417,128 @@ function toggleClas() {
   ['cuerpo-tamano','cuerpo-calidad'].forEach(id => document.getElementById(id).style.display = _clastoggle?'none':'');
   document.getElementById('card-calidad').style.display = _clastoggle?'none':'';
   const btn = document.getElementById('btn-toggle-clas');
-  btn.textContent = _clastoggle ? '✏️ Clasificar' : '⏭ Después';
+  btn.textContent = _clastoggle ? 'Clasificar ahora ›' : 'Clasificar después ›';
   btn.className   = 'btn-toggle'+(_clastoggle?' on':'');
 }
 
 // ══ GRÁFICOS ════════════════════════════════════════════════════
+let periodoT = 7; // días de los indicadores de Tendencia (0 = todo el lote)
+const TITULOS_GRAF = {
+  curva:      ['Postura vs curva genética', 'Línea dorada = lo esperado para la línea genética'],
+  mortalidad: ['Mortalidad', 'Aves por semana de vida y acumulada'],
+  tamano:     ['Tamaños', 'Clasificación de los últimos 28 días'],
+  dona:       ['Distribución por tamaño', 'Proporción de cada tamaño por semana'],
+  novend:     ['No vendibles', '% de sucios, rotos, trizados y con sangre por semana'],
+  acumulado:  ['Huevos acumulados', 'Producción total del lote'],
+  peso:       ['Peso corporal vs curva', 'Promedio de cada pesaje · banda dorada = rango de la línea genética'],
+  tabla:      ['Resumen por semana de vida', 'Postura real vs esperada y mortalidad'],
+};
+
 function renderGraficosTab() {
   const sinLote = document.getElementById('g-sin-lote');
   const cont    = document.getElementById('g-contenido');
-  if (!loteActual || !registrosLote.length) { sinLote.style.display='block'; cont.style.display='none'; return; }
+  if (!loteActual || (!registrosLote.length && !pesajesLote.length)) { sinLote.style.display='block'; cont.style.display='none'; return; }
   sinLote.style.display='none'; cont.style.display='block';
   actualizarResumenCards();
-  cambiarGtab('kpis');
+  renderHitos();
+  if (document.getElementById('wrap-kpis').open) renderKPIs();
+  const activo = document.querySelector('#t-seg .gtab.activo');
+  cambiarGtab(!registrosLote.length ? 'peso' : activo ? activo.id.replace('gtab-','') : 'curva');
+}
+
+function setPeriodoT(dias) {
+  periodoT = dias;
+  document.querySelectorAll('#t-periodo .chip-p').forEach((b,i) => b.classList.toggle('activo', [7,30,0][i] === dias));
+  actualizarResumenCards();
+}
+
+// Indicadores del periodo elegido y su cambio contra el periodo anterior del mismo largo
+function indicadoresPeriodo(regs) {
+  if (!regs.length) return null;
+  const conAves = regs.filter(r => r.n_aves > 0);
+  const huevos = regs.reduce((s,r) => s + (r.n_huevos||0), 0);
+  const kg     = regs.reduce((s,r) => s + (r.kg_alimento||0), 0);
+  const mort   = regs.reduce((s,r) => s + (r.mortalidad||0), 0);
+  const nv     = regs.reduce((s,r) => s + (r.sucios||0) + (r.rotos||0) + (r.trizados||0) + (r.sangre||0), 0);
+  const post   = conAves.length ? conAves.reduce((s,r) => s + r.n_huevos/r.n_aves, 0) / conAves.length : null;
+  const esp    = conAves.length ? conAves.reduce((s,r) => s + pctEsperado(calcEdadFecha(loteActual.fecha_nac, r.fecha), loteActual.linea_genetica), 0) / conAves.length : null;
+  const aves0  = regs[0].n_aves || loteActual.n_aves || 0;
+  return { post, esp, mort, mortPct: aves0 > 0 ? mort/aves0*100 : null, conv: huevos > 0 && kg > 0 ? kg/huevos : null, nvPct: huevos > 0 ? nv/huevos*100 : null, huevos };
 }
 
 function actualizarResumenCards() {
-  const total = registrosLote.reduce((s,r)=>s+(r.n_huevos||0),0);
-  const ult7  = registrosLote.slice(-7);
-  const prom7 = ult7.length ? ult7.reduce((s,r)=>s+(r.pct_postura||0),0)/ult7.length : 0;
-  const ultimo= registrosLote[registrosLote.length-1];
-  document.getElementById('g-acumulado').textContent = total.toLocaleString('es-CL');
-  document.getElementById('g-semana').textContent    = (prom7*100).toFixed(1)+'%';
-  document.getElementById('g-ultimo').textContent    = ultimo ? (((ultimo.pct_postura||0)*100).toFixed(1)+'%') : '—';
+  const cont = document.getElementById('t-kpis'); if (!cont) return;
+  const ult = registrosLote[registrosLote.length-1]; if (!ult) { cont.innerHTML = ''; return; }
+  let actual, prev = [];
+  if (periodoT > 0) {
+    const desde = fechaMas(ult.fecha, -(periodoT-1)), desdePrev = fechaMas(desde, -periodoT);
+    actual = registrosLote.filter(r => r.fecha >= desde);
+    prev   = registrosLote.filter(r => r.fecha >= desdePrev && r.fecha < desde);
+  } else actual = registrosLote;
+  const a = indicadoresPeriodo(actual), b = indicadoresPeriodo(prev);
+  const dec = (v, d=1) => v == null ? '—' : v.toFixed(d).replace('.', ',');
+  const ant = periodoT > 0 ? 'vs ' + periodoT + ' días ant.' : '';
+  // Flecha: "mejor" puede ser subir (postura) o bajar (mortalidad, conversión, no vendibles)
+  const cambio = (va, vb, d, menorEsMejor, unidad='') => {
+    if (va == null || vb == null || !ant) return '';
+    const dif = va - vb; if (Math.abs(dif) < Math.pow(10,-d)/2) return `<em>= igual ${ant}</em>`;
+    const bien = menorEsMejor ? dif < 0 : dif > 0;
+    return `<em class="${bien?'up':'dn'}">${dif>0?'▲':'▼'} ${dec(Math.abs(dif), d)}${unidad} ${ant}</em>`;
+  };
+  const difCurva = a.post != null && a.esp ? (a.post - a.esp) * 100 : null;
+  cont.innerHTML =
+    `<div class="t-kpi"><small>Postura</small><b>${dec(a.post!=null?a.post*100:null)} %</b>`
+      + (difCurva != null ? `<em class="${difCurva>=0?'up':'dn'}">${difCurva>=0?'▲':'▼'} ${dec(Math.abs(difCurva))} ${difCurva>=0?'sobre':'bajo'} la curva</em>` : '') + `</div>`
+    + `<div class="t-kpi"><small>Mortalidad</small><b>${dec(a.mortPct, 2)} %</b>${cambio(a.mortPct, b?.mortPct, 2, true, ' pts') || `<em>${fmtN(a.mort)} aves</em>`}</div>`
+    + `<div class="t-kpi"><small>Conversión</small><b>${dec(a.conv, 3)}</b>${cambio(a.conv, b?.conv, 3, true) || '<em>kg alimento / huevo</em>'}</div>`
+    + `<div class="t-kpi"><small>No vendibles</small><b>${dec(a.nvPct)} %</b>${cambio(a.nvPct, b?.nvPct, 1, true, ' pts') || `<em>del total de huevos</em>`}</div>`;
+}
+
+// Hitos del lote: solo cosas logradas (o por lograr), nunca reproches
+function renderHitos() {
+  const cont = document.getElementById('t-hitos'); if (!cont) return;
+  const regs = registrosLote, h = [];
+  if (!regs.length) { cont.innerHTML = '<p class="p-ayuda" style="margin:0 4px">Los hitos aparecen cuando el lote empieza a registrar postura.</p>'; return; }
+  // Mejor semana de postura (semanas con al menos 5 días registrados)
+  const porSem = {};
+  regs.filter(r => r.n_aves > 0).forEach(r => { const k = r.semana_vida; (porSem[k] = porSem[k] || []).push(r.n_huevos/r.n_aves); });
+  let mejor = null;
+  Object.entries(porSem).forEach(([sem, v]) => { if (v.length >= 5) { const p = v.reduce((x,y)=>x+y,0)/v.length; if (!mejor || p > mejor.p) mejor = { sem, p }; } });
+  if (mejor) h.push(`<div class="hito"><div class="m">🏆</div><div><b>Mejor semana: sem ${mejor.sem}</b><small>${fmtPct(mejor.p)} de postura promedio</small></div></div>`);
+  // Días seguidos sin bajas: actual y récord del lote
+  let racha = 0, record = 0;
+  regs.forEach(r => { racha = (r.mortalidad||0) === 0 ? racha + 1 : 0; record = Math.max(record, racha); });
+  if (racha >= 3) h.push(`<div class="hito"><div class="m" style="background:var(--green-l)">🕊️</div><div><b>${racha} días seguidos sin bajas</b><small>${racha >= record ? '¡Es el récord del lote!' : 'Récord del lote: ' + record + ' días'}</small></div></div>`);
+  // Huevos acumulados y próximo hito de 50 mil
+  const total = regs.reduce((s,r) => s + (r.n_huevos||0), 0);
+  const logrado = Math.floor(total/50000)*50000, proximo = logrado + 50000;
+  if (logrado > 0) h.push(`<div class="hito"><div class="m">🥚</div><div><b>${fmtN(logrado/1000)} mil huevos</b><small>${fmtN(total)} producidos en el lote</small></div></div>`);
+  h.push(`<div class="hito lock"><div class="m">🥚</div><div><b>${fmtN(proximo/1000)} mil huevos</b><small>Faltan ${fmtN(proximo-total)}</small><div class="prog"><i style="width:${(total-logrado)/50000*100}%"></i></div></div></div>`);
+  cont.innerHTML = h.join('');
 }
 
 function cambiarGtab(tipo) {
-  ['kpis','curva','acumulado','tamano','mortalidad','novend','dona','tabla'].forEach(t => {
+  ['curva','acumulado','tamano','mortalidad','novend','dona','tabla','peso'].forEach(t => {
     document.getElementById('gtab-'+t).classList.toggle('activo', t===tipo);
     const wrap = document.getElementById('wrap-'+t);
-    if (t==='tabla' || t==='kpis') wrap.style.display = tipo===t ? 'block' : 'none';
+    if (t==='tabla') wrap.style.display = tipo===t ? 'block' : 'none';
     else wrap.classList.toggle('visible', t===tipo);
   });
-  document.getElementById('postura-agrup').style.display = tipo==='curva' ? 'flex' : 'none';
+  // Deja visible el botón activo del selector (en celular el selector se desplaza de lado)
+  const btnAct = document.getElementById('gtab-'+tipo), seg = document.getElementById('t-seg');
+  if (btnAct && seg) seg.scrollTo({ left: Math.max(0, btnAct.offsetLeft - seg.clientWidth/2 + btnAct.clientWidth/2), behavior:'smooth' });
+  const [tit, sub] = TITULOS_GRAF[tipo] || ['', ''];
+  document.getElementById('t-chart-tit').textContent = tit;
+  document.getElementById('t-chart-sub').textContent = sub;
+  document.getElementById('postura-agrup').style.display = tipo==='curva' ? 'inline-flex' : 'none';
   if (tipo==='tabla') renderTablaSemanal();
-  else if (tipo==='kpis') renderKPIs();
   else renderChart(tipo);
 }
 
 function renderChart(tipo) {
   if (chartsInst[tipo]) { chartsInst[tipo].destroy(); delete chartsInst[tipo]; }
   const canvas = document.getElementById('chart-'+tipo);
+  if (tipo === 'peso') { renderChartPeso(canvas); return; }
   if (!canvas || !registrosLote.length) return;
   const ctx = canvas.getContext('2d');
 
@@ -1358,18 +2561,21 @@ function renderChart(tipo) {
       labels   = registrosLote.map(r => r.fecha.slice(5).replace('-','/'));
       postura  = registrosLote.map(r => ((r.pct_postura||0)*100).toFixed(1));
       esperado = registrosLote.map(r => ((r.pct_esperado||0)*100).toFixed(1));
-      prad = 2;
+      prad = registrosLote.length > 45 ? 0 : 2;  // con muchos días, solo la línea
     }
+    // Eje Y desde la decena bajo el valor más bajo (la curva no queda aplastada arriba)
+    const valores = [...postura, ...esperado].map(Number).filter(v => v > 0);
+    const yMin = valores.length ? Math.max(0, Math.floor((Math.min(...valores) - 5) / 10) * 10) : 0;
     chartsInst[tipo] = new Chart(ctx, { type:'line', data:{ labels, datasets:[
-      { label:'% Postura real', data:postura, borderColor:'#3d7a42', backgroundColor:'rgba(61,122,66,.1)', borderWidth:2, tension:.3, pointRadius:prad },
-      { label:'% Esperado curva', data:esperado, borderColor:'#b8860b', backgroundColor:'transparent', borderWidth:1.5, borderDash:[5,4], tension:.3, pointRadius:0 }
-    ]}, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{ y:{ min:0, max:100, ticks:{callback:v=>v+'%'} } } }});
+      { label:'% Postura real', data:postura, borderColor:'#2a5430', backgroundColor:'rgba(61,122,66,.08)', fill:'start', borderWidth:2.5, tension:.3, pointRadius:prad, pointHoverRadius:4 },
+      { label:'% Esperado curva', data:esperado, borderColor:'#b8860b', backgroundColor:'transparent', borderWidth:2, borderDash:[5,5], tension:.3, pointRadius:0 }
+    ]}, options:{ responsive:true, maintainAspectRatio:false, interaction:{ mode:'index', intersect:false }, plugins:{legend:{position:'bottom'}}, scales:{ x:{ grid:{ display:false }, ticks:{ maxTicksLimit:7, maxRotation:0 } }, y:{ min:yMin, max:100, ticks:{callback:v=>v+'%'} } } }});
   } else if (tipo==='acumulado') {
     const labels  = registrosLote.map(r => r.fecha.slice(5).replace('-','/'));
     let acum=0; const acumulado = registrosLote.map(r=>(acum+=(r.n_huevos||0),acum));
     chartsInst[tipo] = new Chart(ctx, { type:'bar', data:{ labels, datasets:[
       { label:'Acumulado huevos', data:acumulado, backgroundColor:'rgba(30,90,122,.7)', borderColor:'#1e5a7a', borderWidth:1 }
-    ]}, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{y:{beginAtZero:true}} }});
+    ]}, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{y:{beginAtZero:true}} }});
   } else if (tipo==='tamano') {
     const labels = registrosLote.slice(-28).map(r => r.fecha.slice(5).replace('-','/'));
     const last28 = registrosLote.slice(-28);
@@ -1377,7 +2583,7 @@ function renderChart(tipo) {
     chartsInst[tipo] = new Chart(ctx, { type:'bar', data:{ labels, datasets:[
       mk('jumbo','#1e5a7a'), mk('super_xl','#2a5430'), mk('xl','#3d7a42'),
       mk('grande','#5c9e61'), mk('mediano','#b8860b'), mk('chico','#c2691c')
-    ]}, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}} }});
+    ]}, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}} }});
   } else if (tipo==='mortalidad') {
     // Mortalidad por semana de vida (barras) + acumulada (línea)
     const m = {};
@@ -1389,7 +2595,7 @@ function renderChart(tipo) {
     chartsInst[tipo] = new Chart(ctx, { data:{ labels, datasets:[
       { type:'bar',  label:'Mortalidad (aves/semana)', data, backgroundColor:'rgba(176,58,46,.75)', borderColor:'#b03a2e', borderWidth:1, yAxisID:'y', order:2 },
       { type:'line', label:'Acumulada', data:acum, borderColor:'#6a7565', backgroundColor:'transparent', borderWidth:2, tension:.3, pointRadius:0, yAxisID:'y1', order:1 }
-    ]}, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'top'}}, scales:{
+    ]}, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}}, scales:{
       y:{ beginAtZero:true, position:'left', ticks:{precision:0}, title:{display:true,text:'por semana'} },
       y1:{ beginAtZero:true, position:'right', grid:{drawOnChartArea:false}, ticks:{precision:0}, title:{display:true,text:'acumulada'} }
     } }});
@@ -1468,6 +2674,25 @@ function renderChart(tipo) {
       }
     });
   }
+}
+
+// Peso promedio de cada pesaje sobre la banda min–max de la curva de la línea genética
+function renderChartPeso(canvas) {
+  if (!canvas) return;
+  const ps = [...pesajesLote].sort((a,b) => a.semana - b.semana);
+  if (!ps.length) { canvas.parentElement.querySelector('.sin-peso')?.remove(); canvas.insertAdjacentHTML('beforebegin', '<p class="p-ayuda sin-peso">Este lote no tiene pesajes. Regístralos en la pestaña Pesaje.</p>'); return; }
+  canvas.parentElement.querySelector('.sin-peso')?.remove();
+  const curva = getCurvaPeso(loteActual.linea_genetica);
+  const maxSem = Math.max(...ps.map(p => p.semana)) + 2, minSem = Math.max(1, Math.min(...ps.map(p => p.semana)) - 1);
+  const sems = []; for (let s = minSem; s <= maxSem; s++) sems.push(s);
+  const val = s => { const p = ps.filter(x => x.semana === s).pop(); return p ? +p.promedio_kg : null; };
+  chartsInst.peso = new Chart(canvas.getContext('2d'), { type:'line', data:{ labels: sems.map(s => 'S' + s), datasets:[
+    { label:'Máx. curva', data: sems.map(s => curva[s]?.max ?? null), borderColor:'rgba(184,134,11,.5)', borderWidth:1, pointRadius:0, fill:false },
+    { label:'Rango de la curva', data: sems.map(s => curva[s]?.min ?? null), borderColor:'rgba(184,134,11,.5)', backgroundColor:'rgba(184,134,11,.13)', borderWidth:1, pointRadius:0, fill:'-1' },
+    { label:'Peso promedio', data: sems.map(val), borderColor:'#2a5430', backgroundColor:'#2a5430', borderWidth:2.5, pointRadius:4, spanGaps:true, tension:.25 },
+  ]}, options:{ responsive:true, maintainAspectRatio:false, interaction:{ mode:'index', intersect:false },
+    plugins:{ legend:{ position:'bottom', labels:{ filter: it => it.text !== 'Máx. curva' } }, tooltip:{ callbacks:{ label: c => c.raw == null ? null : `${c.dataset.label}: ${kg(c.raw)} kg` } } },
+    scales:{ x:{ grid:{ display:false } }, y:{ ticks:{ callback: v => v.toFixed(2).replace('.', ',') + ' kg' } } } } });
 }
 
 function renderTablaSemanal() {
@@ -1888,7 +3113,8 @@ async function verificarAlertas(loteNombre, fecha, nAves, mort, pctPost, prevReg
   if (!alertas.length) return;
 
   try {
-    await sb.functions.invoke('alerta-produccion', {
+    // invoke() no lanza excepción si falla: devuelve { error }. Hay que revisarlo.
+    const { data, error } = await sb.functions.invoke('alerta-produccion', {
       body: {
         lote: loteNombre, fecha, alertas,
         // Si el productor apagó sus alertas, igual va al asesor (to nulo → solo asesor)
@@ -1896,6 +3122,7 @@ async function verificarAlertas(loteNombre, fecha, nAves, mort, pctPost, prevReg
         copiaAsesor: true // el asesor (AviVet) recibe siempre
       },
     });
+    if (error || data?.ok === false) throw error || new Error(JSON.stringify(data?.data || data));
     if (productorRecibe) toast('⚠️ Alerta enviada por email','warn',4000);
   } catch (e) {
     console.warn('No se pudo enviar alerta:', e);
@@ -1903,58 +3130,93 @@ async function verificarAlertas(loteNombre, fecha, nAves, mort, pctPost, prevReg
 }
 
 // Selector de lote de la pestaña Datos (permite cambiar sin volver a Registro)
-function renderDatosSelector() {
-  const activos = lotes.filter(l => l.activo);
-  const selWrap = document.getElementById('datos-selector-wrap');
-  const sel     = document.getElementById('datos-lote-sel');
-  if (!activos.length) { selWrap.style.display = 'none'; return; }
-  selWrap.style.display = 'block';
-  sel.innerHTML = activos.map(l => `<option value="${l.id}">${l.nombre}</option>`).join('');
-  if (loteActual) sel.value = loteActual.id;
-}
+let histSemanas = 8; // semanas visibles en Historial (se amplía con "Ver semanas anteriores")
 async function cambiarLoteDatos(id) {
+  histSemanas = 8;
   await seleccionarLote(id);
   renderHistorial();
 }
 
+// Historial agrupado por semana de vida: todos los días desde el primer registro hasta hoy,
+// con los días sin registro marcados para completarlos.
 function renderHistorial() {
-  renderDatosSelector();
   const sinLote = document.getElementById('datos-sin-lote');
   const wrap    = document.getElementById('datos-tabla-wrap');
   if (!loteActual) { sinLote.style.display='block'; wrap.style.display='none'; return; }
   sinLote.style.display = 'none';
   wrap.style.display    = 'block';
-  document.getElementById('datos-lote-nombre').textContent = loteActual.nombre;
-  const tbody = document.getElementById('datos-body');
+  const cont = document.getElementById('h-semanas');
   if (!registrosLote.length) {
-    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#aaa;padding:20px">Sin registros aún</td></tr>';
+    document.getElementById('h-resumen').textContent = '';
+    cont.innerHTML = '<div class="alerta alerta-info" style="margin-top:14px">Sin registros aún. Guarda el primer día en la pestaña Registro.</div>';
+    document.getElementById('h-mas').style.display = 'none';
     return;
   }
-  const rows = [...registrosLote].reverse();
-  tbody.innerHTML = rows.map(r => {
-    const pct  = (r.pct_postura||0)*100;
-    const esp  = (r.pct_esperado||0)*100;
-    const dif  = pct - esp;
-    const col  = dif >= 0 ? 'var(--verde)' : 'var(--rojo)';
-    const def  = (r.sucios||0)+(r.rotos||0)+(r.trizados||0)+(r.sangre||0);
-    return `<tr>
-      <td style="white-space:nowrap">${fmtFecha(r.fecha)}</td>
-      <td>${r.semana_vida||'—'}</td>
-      <td>${(r.n_aves||0).toLocaleString('es-CL')}</td>
-      <td>${r.mortalidad||0}</td>
-      <td>${(r.n_huevos||0).toLocaleString('es-CL')}</td>
-      <td style="font-weight:700;color:${col}">${pct.toFixed(1)}%</td>
-      <td>${(r.kg_alimento||0).toFixed(2)}</td>
-      <td>${def||0}</td>
-      <td><button class="btn-editar-row" onclick="editarDesdeHistorial('${r.fecha}')">✏️</button></td>
-    </tr>`;
+  const porFecha = {}; registrosLote.forEach(r => { porFecha[r.fecha] = r; });
+  // Días del más reciente al más antiguo, agrupados por semana de vida
+  const semanas = [];
+  for (let f = hoy(); f >= registrosLote[0].fecha; f = fechaMas(f, -1)) {
+    const sem = calcEdadFecha(loteActual.fecha_nac, f);
+    let g = semanas[semanas.length - 1];
+    if (!g || g.sem !== sem) { g = { sem, dias: [] }; semanas.push(g); }
+    g.dias.push({ fecha: f, r: porFecha[f] || null });
+  }
+  const faltan = semanas.reduce((n, g) => n + g.dias.filter(d => !d.r && d.fecha < hoy()).length, 0);
+  document.getElementById('h-resumen').textContent = `${fmtN(registrosLote.length)} días registrados` + (faltan ? ` · ${faltan} sin registro` : '');
+
+  const mesCorto = f => new Date(f+'T12:00:00').toLocaleDateString('es-CL', { day:'numeric', month:'short' }).replace('.', '');
+  cont.innerHTML = semanas.slice(0, histSemanas).map(g => {
+    const conDatos = g.dias.filter(d => d.r && d.r.n_aves > 0);
+    const prom = conDatos.length ? conDatos.reduce((s,d) => s + d.r.n_huevos/d.r.n_aves, 0) / conDatos.length : null;
+    const esp  = pctEsperado(g.sem, loteActual.linea_genetica);
+    const f1 = g.dias[g.dias.length-1].fecha, f2 = g.dias[0].fecha;
+    const rango = f1 === f2 ? mesCorto(f2) : f1.slice(0,7) === f2.slice(0,7) ? `${Number(f1.slice(8))} – ${mesCorto(f2)}` : `${mesCorto(f1)} – ${mesCorto(f2)}`;
+    const filas = g.dias.map(d => {
+      const dt = new Date(d.fecha+'T12:00:00');
+      const dia = `<div class="h-d">${DIAS_CORTOS[dt.getDay()]}<b>${dt.getDate()}</b></div>`;
+      if (!d.r) {
+        const esHoy = d.fecha === hoy();
+        return `<button class="h-dia ${esHoy ? 'hoy' : 'falta'}" onclick="editarDesdeHistorial('${d.fecha}')">${dia}`
+          + `<div class="h-mid"><div>${esHoy ? 'Hoy, pendiente' : 'Sin registro'}</div></div>`
+          + `<span class="h-btn ${esHoy ? 'hoy' : ''}">${esHoy ? 'Registrar' : 'Completar'}</span></button>`;
+      }
+      const r = d.r, p = r.n_aves > 0 ? r.n_huevos / r.n_aves : 0;
+      const e = pctEsperado(r.semana_vida || g.sem, loteActual.linea_genetica);
+      const nota = (r.observaciones || '').trim() && !/^\[[^\]]+\]$/.test(r.observaciones.trim()) ? ' · 📝' : '';
+      return `<button class="h-dia" onclick="editarDesdeHistorial('${d.fecha}')">${dia}`
+        + `<div class="h-mid"><div>${fmtN(r.n_huevos)} huevos · ${r.mortalidad||0} ${r.mortalidad===1?'baja':'bajas'}${nota}</div>`
+        + `<div class="h-bar"><i style="width:${Math.min(p,1)*100}%"></i>${e>0?`<u style="left:${Math.min(e,1)*100}%"></u>`:''}</div></div>`
+        + `<div class="h-pct">${(p*100).toFixed(1).replace('.',',')}</div></button>`;
+    }).join('');
+    return `<div class="h-sem"><b>Semana ${g.sem}</b><small>${rango}</small>`
+      + (prom != null ? `<em class="${esp>0 && prom<esp ? 'dn' : ''}">${fmtPct(prom)} prom.</em>` : '') + `</div>`
+      + `<div class="h-lista">${filas}</div>`;
   }).join('');
+  document.getElementById('h-mas').style.display = semanas.length > histSemanas ? 'block' : 'none';
+}
+
+// Descarga el historial del lote en CSV (separador ; para que Excel en español lo abra en columnas)
+function exportarHistorialCSV() {
+  if (!loteActual || !registrosLote.length) return;
+  const nv = userConfig.noVendibles || NV_DEFAULT;
+  const cab = ['Fecha','Semana','Aves','Mortalidad','Kg alimento','Huevos','Chico','Mediano','Grande','XL','Super XL','Jumbo',
+               nv.sucios, nv.rotos, nv.trizados, nv.sangre, '% Postura','% Esperado','Nota'];
+  const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  const num = v => String(v ?? 0).replace('.', ',');
+  const filas = registrosLote.map(r => [r.fecha, r.semana_vida, r.n_aves, r.mortalidad, num(r.kg_alimento), r.n_huevos,
+    r.chico, r.mediano, r.grande, r.xl, r.super_xl, r.jumbo, r.sucios, r.rotos, r.trizados, r.sangre,
+    num(((r.pct_postura||0)*100).toFixed(1)), num(((r.pct_esperado||0)*100).toFixed(1)), r.observaciones || ''].map(q).join(';'));
+  const blob = new Blob(['﻿' + [cab.map(q).join(';'), ...filas].join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `historial-${loteActual.nombre.replace(/[^\wáéíóúñ-]+/gi, '_')}-${hoy()}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 function editarDesdeHistorial(fecha) {
   irTab('registro');
-  document.getElementById('fecha-input').value = fecha;
-  onFechaChange();
+  irAFecha(fecha);
 }
 
 function mostrarLoading(show, txt='Cargando…') {

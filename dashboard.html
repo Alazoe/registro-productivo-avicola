@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -10,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.1.0/chartjs-plugin-annotation.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <style>
 :root {
@@ -173,6 +175,9 @@ select, input { font-family: inherit; }
 .chart-leyenda { display: flex; gap: 16px; font-size: 13px; color: var(--tenue); }
 .chart-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
 .chart-canvas-wrap { position: relative; height: 240px; width: 100%; }
+.nota-chart { display:none; position:absolute; z-index:5; max-width:320px; padding:7px 10px; background:#fff;
+  border:1px solid #ddd8cc; border-left:3px solid #b8860b; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,.08);
+  font:12px/1.45 'DM Sans',sans-serif; color:#4d5748; pointer-events:none; }
 .pending-aviso {
   display: flex; align-items: center; gap: 8px; margin-top: 14px;
   padding: 9px 14px; border-radius: 6px; font-size: 13px; border: 1px dashed;
@@ -211,7 +216,7 @@ select, input { font-family: inherit; }
 .btn-resumen.activo { background: var(--acento); border-color: var(--acento); color: #fff; }
 .btn-resumen:disabled { opacity: .6; cursor: default; }
 
-.resumen-wrap { max-width: 960px; }
+.resumen-wrap { max-width: 1080px; }
 .resumen-header { margin-bottom: 24px; border-bottom: 1px solid var(--linea); padding-bottom: 18px; }
 .resumen-titulo { font-family: var(--fuente-t); font-size: 34px; font-weight: 600; color: var(--prim); line-height: 1.1; letter-spacing: -.01em; }
 .resumen-periodo { font-size: 11px; font-weight: 700; color: var(--tenue); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
@@ -236,8 +241,8 @@ select, input { font-family: inherit; }
 .resumen-grid { display: grid; gap: 1px; background: var(--linea); border: 1px solid var(--linea); border-radius: 10px; margin-bottom: 22px; overflow-x: auto; }
 .resumen-fila {
   display: grid;
-  grid-template-columns: 190px 80px 140px 95px 125px 95px 105px;
-  min-width: 830px;
+  grid-template-columns: 190px 80px 140px 95px 125px 95px 105px 185px;
+  min-width: 1015px;
   background: var(--papel);
   align-items: center;
 }
@@ -295,6 +300,39 @@ select, input { font-family: inherit; }
   .resumen-titulo { font-size: 28px; }
 }
 
+/* CONSTANCIA DE REGISTRO (últimos 30 días, por lote) */
+.const-card { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 16px 18px; margin-bottom: 24px; }
+.const-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.const-titulo { font-family: var(--fuente-m); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); }
+.const-fila { display: grid; grid-template-columns: minmax(150px, 210px) 1fr auto; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--fondo-2); }
+.const-fila:first-of-type { border-top: 0; }
+.const-lote { font-weight: 600; font-size: 14px; }
+.const-num { font-family: var(--fuente-t); font-size: 20px; font-weight: 600; color: var(--prim); white-space: nowrap; }
+.const-num small { font-family: var(--fuente-c); font-size: 12px; color: var(--tenue); font-weight: 400; }
+.const-racha { font-size: 12px; color: var(--acento); font-weight: 600; white-space: nowrap; }
+.const-falta { font-size: 11.5px; color: var(--mal); margin-top: 3px; }
+.cuad { display: grid; grid-template-columns: repeat(30, 1fr); gap: 4px; max-width: 760px; }
+.cuad i { aspect-ratio: 1; border-radius: 3px; background: var(--prim-mid); display: block; }
+.cuad i.n { background: #f0d6d0; }
+.cuad i.h { background: transparent; outline: 1.5px dashed var(--prim-mid); outline-offset: -1.5px; }
+.cuad i.x { background: var(--fondo-2); }
+.cuad.mini { grid-template-columns: repeat(30, 4px); gap: 1px; }
+.cuad.mini i { aspect-ratio: auto; height: 14px; border-radius: 1px; }
+.const-leyenda { display: flex; gap: 14px; font-size: 11px; color: var(--tenue); margin-top: 10px; flex-wrap: wrap; }
+.const-leyenda span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--prim-mid); }
+.const-leyenda .l-n::before { background: #f0d6d0; }
+.const-leyenda .l-h::before { background: transparent; outline: 1.5px dashed var(--prim-mid); outline-offset: -1.5px; }
+@media (max-width: 640px) { .const-fila { grid-template-columns: 1fr auto; } .const-fila .cuad { grid-column: 1 / -1; order: 3; } }
+
+.tabla-pesajes { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabla-pesajes th { font-family: var(--fuente-m); font-size: 9.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--tenue); text-align: left; padding: 0 8px 7px; font-weight: 500; border-bottom: 1px solid var(--linea); white-space: nowrap; }
+.tabla-pesajes td { padding: 7px 8px; border-bottom: 1px solid var(--fondo-2); white-space: nowrap; }
+.nota-fila { display: grid; grid-template-columns: 64px 110px 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--fondo-2); font-size: 13.5px; align-items: baseline; }
+.nota-fecha { font-family: var(--fuente-m); font-size: 11px; color: var(--tenue); }
+.nota-quien { font-size: 11px; font-weight: 600; color: var(--prim); background: var(--verde-cl); border-radius: 4px; padding: 2px 7px; justify-self: start; }
+.nota-quien.gral { color: #7b5e00; background: #f6efd9; }
+@media (max-width: 640px) { .nota-fila { grid-template-columns: 56px 1fr; } .nota-txt { grid-column: 1 / -1; } }
+
 /* IMPRESIÓN (Resumen → PDF) */
 @media print {
   @page { margin: 12mm; }
@@ -306,7 +344,7 @@ select, input { font-family: inherit; }
   #main { padding: 0; overflow: visible; }
   .resumen-wrap { max-width: none; }
   .resumen-grid { overflow: visible; border-radius: 0; }
-  .resumen-fila { min-width: 0; break-inside: avoid; grid-template-columns: 2fr 1fr 1.4fr 1fr 1.3fr 1fr 1.1fr; }
+  .resumen-fila { min-width: 0; break-inside: avoid; grid-template-columns: 2fr 1fr 1.4fr 1fr 1.3fr 1fr 1.1fr 1.7fr; }
   .resumen-num { font-size: 18px; }
   .resumen-cel { padding: 7px 9px; font-size: 12px; }
   .resumen-header { margin-bottom: 14px; }
@@ -389,7 +427,7 @@ select, input { font-family: inherit; }
 let modoResumen = false;
 let semanaOffset = 0; // 0 = periodo actual, -1 = anterior, etc.
 let filtroProductor = 'todos'; // 'todos' o un g.id
-let agrupacion = 'semana';     // 'semana' | '4semanas' | 'mes'
+let agrupacion = '7dias';      // '7dias' | 'semana' | '4semanas' | 'mes'
 const SUPABASE_URL  = "https://xewujmpycclqjhlmiica.supabase.co";
 const SUPABASE_ANON = "sb_publishable_v5_FU1w-7P7oeNrW6FYRBQ_cuX-pa9_";
 const PALETTE = ["#2a5430","#b8860b","#1e5a7a","#b03a2e","#c2691c","#5c6b3a","#7a4b8c","#3d7a42"];
@@ -519,6 +557,125 @@ function refrescar() { modoResumen ? renderResumen() : render(); }
 function alertColor(d) { return d===0?'var(--ok)':d<=1?'#c2691c':d<=2?'#a8471c':'var(--mal)'; }
 function alertLabel(d) { return d===0?'Al día':d===1?'1 día':d+' días'; }
 
+// ── CONSTANCIA DE REGISTRO ─────────────────────────────────────────────
+// Ventana de `n` días que termina hoy. Hoy sin registro cuenta como "pendiente", no como falta.
+// Los días anteriores al primer registro del lote no cuentan (lote recién empezado).
+const masDias = (f, n) => { const d = new Date(f+'T12:00:00'); d.setDate(d.getDate()+n); return fmtISO(d); };
+const diaCorto = f => new Date(f+'T12:00:00').toLocaleDateString('es-CL', { weekday:'short', day:'numeric' }).replace('.', '');
+function constanciaLote(l, n = 30) {
+  const hoy = hoyISO();
+  const fechas = new Set(l.registros.map(r => r.fecha));
+  const primero = l.registros.length ? l.registros[0].fecha : hoy;
+  const dias = [];
+  let registrados = 0, posibles = 0;
+  for (let i = n - 1; i >= 0; i--) {
+    const f = masDias(hoy, -i);
+    let e;
+    if (fechas.has(f)) e = 'ok';
+    else if (f < primero) e = 'x';
+    else if (f === hoy) e = 'h';
+    else e = 'n';
+    if (e === 'ok') registrados++;
+    if (e === 'ok' || e === 'n') posibles++;
+    dias.push({ fecha: f, e });
+  }
+  // Racha: días seguidos con registro hasta el último (vale si el último es hoy o ayer)
+  let racha = 0;
+  let f = fechas.has(hoy) ? hoy : masDias(hoy, -1);
+  while (fechas.has(f)) { racha++; f = masDias(f, -1); }
+  const faltan = dias.filter(d => d.e === 'n').map(d => d.fecha).reverse();
+  return { dias, registrados, posibles, racha, faltan };
+}
+function htmlCuadritos(c, mini = false) {
+  const tit = { ok:'registrado', n:'sin registro', h:'hoy (pendiente)', x:'antes del primer registro' };
+  return `<div class="cuad${mini?' mini':''}">` + c.dias.map(d => `<i class="${d.e==='ok'?'':d.e}" title="${diaCorto(d.fecha)} · ${tit[d.e]}"></i>`).join('') + '</div>';
+}
+// Notas de los últimos 30 días: las de cada lote y las generales del día, de la más reciente a la más antigua.
+// Las marcas automáticas tipo "[Odoo]" no son notas del productor y se omiten.
+function tarjetaNotas(lotes, notasGral, mostrarLote) {
+  const desde = masDias(hoyISO(), -29);
+  const items = [];
+  (notasGral || []).forEach(n => { if (n.fecha >= desde && (n.texto||'').trim()) items.push({ fecha:n.fecha, quien:'General', txt:n.texto.trim(), gral:true }); });
+  lotes.forEach(l => l.registros.forEach(r => {
+    if (r.fecha >= desde && r.obs && !/^\[[^\]]+\]$/.test(r.obs)) items.push({ fecha:r.fecha, quien:l.nombre, txt:r.obs });
+  }));
+  if (!items.length) return null;
+  items.sort((a,b) => b.fecha.localeCompare(a.fecha) || (b.gral?1:0) - (a.gral?1:0));
+  const card = document.createElement('div'); card.className = 'const-card';
+  card.innerHTML = `<div class="const-top"><div class="const-titulo">Notas del productor · últimos 30 días</div></div>`
+    + items.map(it => `<div class="nota-fila"><span class="nota-fecha">${diaCorto(it.fecha)}</span>`
+      + `<span class="nota-quien${it.gral?' gral':''}">${it.gral ? 'General' : (mostrarLote ? esc(it.quien) : 'Lote')}</span>`
+      + `<span class="nota-txt">${esc(it.txt)}</span></div>`).join('');
+  return card;
+}
+
+// Pesajes del lote: gráfico del peso promedio sobre la banda de la curva guardada en cada pesaje + tabla
+let chartPeso = null;
+function tarjetaPesajes(l) {
+  const ps = (l.pesajes || []).filter(p => p.promedio_kg != null);
+  if (!ps.length) return null;
+  const dec = (v, d=1) => v == null ? '—' : Number(v).toFixed(d).replace('.', ',');
+  const card = document.createElement('div'); card.className = 'const-card';
+  const filas = [...ps].reverse().slice(0, 10).map(p => {
+    const ref = p.rango_min && p.rango_max ? (+p.rango_min + +p.rango_max) / 2 : null;
+    let d = ref ? (p.promedio_kg - ref) / ref * 100 : null;
+    if (d != null && Math.abs(d) < 0.05) d = 0;
+    const col = d == null ? 'var(--tenue)' : Math.abs(d) <= 5 ? 'var(--ok)' : 'var(--mal)';
+    const u = p.uniformidad * 100, cv = p.cv_pct * 100;
+    return `<tr><td>S${p.semana}</td><td>${fmtFechaCorta(p.fecha)}</td><td>${p.n_aves}</td><td><b>${dec(p.promedio_kg, 3)}</b></td>`
+      + `<td style="color:var(--tenue)">${ref ? dec(p.rango_min, 3) + '–' + dec(p.rango_max, 3) : '—'}</td>`
+      + `<td style="color:${col};font-weight:600">${d == null ? '—' : (d > 0 ? '+' : '') + dec(d) + ' %'}</td>`
+      + `<td style="color:${u >= 85 ? 'var(--ok)' : u >= 75 ? 'var(--alerta)' : 'var(--mal)'}">${dec(u)} %</td>`
+      + `<td style="color:${cv <= 10 ? 'var(--ok)' : cv <= 15 ? 'var(--alerta)' : 'var(--mal)'}">${dec(cv)} %</td></tr>`;
+  }).join('');
+  card.innerHTML = `<div class="const-top"><div class="const-titulo">Pesajes · peso corporal vs curva</div></div>`
+    + `<div style="position:relative;height:220px;margin-bottom:12px"><canvas></canvas></div>`
+    + `<div style="overflow-x:auto"><table class="tabla-pesajes"><thead><tr><th>Sem</th><th>Fecha</th><th>Aves</th><th>Prom. kg</th><th>Curva</th><th>Δ curva</th><th>Unif.</th><th>CV</th></tr></thead><tbody>${filas}</tbody></table></div>`;
+  setTimeout(() => {
+    const cv = card.querySelector('canvas'); if (!cv || !window.Chart) return;
+    if (chartPeso) chartPeso.destroy();
+    chartPeso = new Chart(cv.getContext('2d'), { type:'line', data:{ labels: ps.map(p => 'S' + p.semana), datasets:[
+      { label:'Máx. curva', data: ps.map(p => p.rango_max), borderColor:'rgba(184,134,11,.5)', borderWidth:1, pointRadius:0, fill:false },
+      { label:'Rango de la curva', data: ps.map(p => p.rango_min), borderColor:'rgba(184,134,11,.5)', backgroundColor:'rgba(184,134,11,.13)', borderWidth:1, pointRadius:0, fill:'-1' },
+      { label:'Peso promedio (kg)', data: ps.map(p => +p.promedio_kg), borderColor:'#2a5430', backgroundColor:'#2a5430', borderWidth:2.5, pointRadius:3.5, tension:.25 },
+    ]}, options:{ responsive:true, maintainAspectRatio:false, interaction:{ mode:'index', intersect:false },
+      plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12, filter: it => it.text !== 'Máx. curva' } } },
+      scales:{ x:{ grid:{ display:false } } } } });
+  }, 0);
+  return card;
+}
+const fmtFechaCorta = f => f ? new Date(f+'T12:00:00').toLocaleDateString('es-CL', { day:'numeric', month:'short' }).replace('.', '') : '—';
+
+// Vista de un lote en crianza: encabezado + pesajes
+function renderMainCrianza(main, granja, l) {
+  const sem = l.fechaNac ? Math.floor((new Date(hoyISO()+'T12:00:00') - new Date(l.fechaNac+'T12:00:00')) / 864e5 / 7) + 1 : null;
+  const ult = l.pesajes[l.pesajes.length - 1];
+  const header = document.createElement('div'); header.className = 'lote-header';
+  header.innerHTML = `<div><div class="lote-header-meta">${esc(granja.nombre)} · Crianza${sem ? ' · semana ' + sem + ' de vida' : ''}</div>`
+    + `<div class="lote-header-titulo" style="color:${granja.color}">${esc(l.nombre)}</div>`
+    + `<div class="lote-header-sub">${l.linea || ''}${l.aves ? ' · ' + Number(l.aves).toLocaleString('es-CL') + ' aves' : ''} · último pesaje: ${ult ? fmtFechaCorta(ult.fecha) + ' (semana ' + ult.semana + ')' : '—'}</div></div>`;
+  main.appendChild(header);
+  const tp = tarjetaPesajes(l); if (tp) main.appendChild(tp);
+}
+
+function tarjetaConstancia(lotes, mostrarNombre) {
+  const card = document.createElement('div'); card.className = 'const-card';
+  let html = `<div class="const-top"><div class="const-titulo">Constancia de registro · últimos 30 días</div></div>`;
+  lotes.forEach(l => {
+    const c = constanciaLote(l);
+    const falta = c.faltan.length
+      ? `<div class="const-falta">Sin registro: ${c.faltan.slice(0,4).map(diaCorto).join(', ')}${c.faltan.length>4?' y '+(c.faltan.length-4)+' más':''}</div>` : '';
+    html += `<div class="const-fila">`
+      + `<div>${mostrarNombre?`<div class="const-lote">${esc(l.nombre)}</div>`:''}<div class="const-racha">${c.racha>=2?'🔥 '+c.racha+' días seguidos':c.racha===1?'1 día seguido':'Racha cortada'}</div>${falta}</div>`
+      + htmlCuadritos(c)
+      + `<div class="const-num">${c.registrados}<small> de ${c.posibles} días</small></div>`
+      + `</div>`;
+  });
+  html += `<div class="const-leyenda"><span>registrado</span><span class="l-n">sin registro</span><span class="l-h">hoy, pendiente</span></div>`;
+  card.innerHTML = html;
+  return card;
+}
+
 // ── AGRUPACIONES ───────────────────────────────────────────────────────
 function getLunes(fechaStr) {
   const d = new Date(fechaStr + 'T12:00:00');
@@ -558,10 +715,71 @@ function agrupar(registros, vista) {
 }
 
 // ── CHART ──────────────────────────────────────────────────────────────
+// Zona aceptable alrededor de la curva esperada: ± puntos porcentuales de postura.
+// Es el mismo margen que dispara la alerta por correo (caída de postura > 3 %).
+const BANDA_TOL = 3;
+
+// Etiqueta del eje X que le toca a una fecha según la vista (igual que agrupar()).
+function etiquetaVista(fecha, vista) {
+  if (vista === 'diario')  return fecha.slice(5);
+  if (vista === 'semanal') return getLunes(fecha).slice(5);
+  return new Date(fecha.slice(0, 7) + '-15').toLocaleDateString('es-CL', {month:'short', year:'2-digit'});
+}
+
+// Notas del productor (las del lote y las generales del día) como líneas verticales 📝
+// sobre la curva. Al pasar el mouse muestran el texto. Se omiten marcas tipo "[Odoo]".
+function anotacionesNotas(lote, granja, vista, etiquetas) {
+  const porEtiqueta = {};
+  const add = (fecha, txt) => {
+    if (!txt) return;
+    const et = etiquetaVista(fecha, vista);
+    if (!etiquetas.includes(et)) return;
+    (porEtiqueta[et] = porEtiqueta[et] || []).push(fmtFechaCorta(fecha) + ': ' + txt);
+  };
+  lote.registros.forEach(r => { if (r.obs && !/^\[[^\]]+\]$/.test(r.obs)) add(r.fecha, r.obs); });
+  (state.datos[granja.id]?.notasGral || []).forEach(n => add(n.fecha, (n.texto || '').trim()));
+  const corta = t => t.length > 70 ? t.slice(0, 68) + '…' : t;
+  const anot = {};
+  Object.entries(porEtiqueta).forEach(([et, notas], i) => {
+    const lineas = notas.slice(0, 4).map(corta);
+    if (notas.length > 4) lineas.push(`y ${notas.length - 4} nota(s) más`);
+    anot['nota' + i] = {
+      type: 'line', scaleID: 'x', value: et,
+      borderColor: 'rgba(184,134,11,.55)', borderWidth: 1.5, borderDash: [3, 3],
+      label: {
+        display: true, content: '📝', position: 'start', yAdjust: -2,
+        backgroundColor: 'rgba(255,255,255,.92)', color: '#4d5748',
+        borderColor: '#ddd8cc', borderWidth: 1, borderRadius: 4, padding: 3,
+        font: { family: "'DM Sans'", size: 11 },
+      },
+      enter: (ctx, ev) => mostrarNotaChart(ctx.chart, ev, lineas),
+      click: (ctx, ev) => mostrarNotaChart(ctx.chart, ev, lineas),   // en celular no hay hover
+      leave: ctx => ocultarNotaChart(ctx.chart),
+    };
+  });
+  return anot;
+}
+
+// Recuadro HTML con el texto de las notas (el label del plugin no se redimensiona al cambiar).
+function mostrarNotaChart(chart, ev, lineas) {
+  const wrap = chart.canvas.parentElement;
+  let box = wrap.querySelector('.nota-chart');
+  if (!box) { box = document.createElement('div'); box.className = 'nota-chart'; wrap.appendChild(box); }
+  box.innerHTML = lineas.map(esc).join('<br>');
+  box.style.display = 'block';
+  const x = Math.max(0, Math.min(ev.x - 12, wrap.clientWidth - box.offsetWidth));
+  box.style.left = x + 'px';
+  box.style.top = (chart.chartArea.top + 22) + 'px';
+}
+function ocultarNotaChart(chart) {
+  const box = chart.canvas.parentElement.querySelector('.nota-chart');
+  if (box) box.style.display = 'none';
+}
+
 function renderChart(lote, granja, vista) {
   const canvas = document.getElementById('chart-canvas');
   if (!canvas) return;
-  if (chartInst) { chartInst.destroy(); chartInst = null; }
+  if (chartInst) { ocultarNotaChart(chartInst); chartInst.destroy(); chartInst = null; }
 
   const puntos = agrupar(lote.registros, vista);
   if (!puntos.length) {
@@ -571,12 +789,19 @@ function renderChart(lote, granja, vista) {
 
   const color = granja.color;
   const colorAlpha = color + '20';
+  const etiquetas = puntos.map(p => p.label);
+  const banda = d => puntos.map(p => p.esperado == null ? null : Math.max(0, Math.min(100, p.esperado + d)));
 
   chartInst = new Chart(canvas, {
     type: 'line',
     data: {
-      labels: puntos.map(p => p.label),
+      labels: etiquetas,
       datasets: [
+        // banda de tolerancia: borde superior + borde inferior relleno hasta el de arriba
+        { label: 'banda+', data: banda(BANDA_TOL), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0,
+          tension: 0.3, fill: false, spanGaps: true },
+        { label: 'banda-', data: banda(-BANDA_TOL), borderWidth: 0, pointRadius: 0, pointHoverRadius: 0,
+          backgroundColor: 'rgba(184,134,11,.12)', tension: 0.3, fill: '-1', spanGaps: true },
         {
           label: 'Postura real',
           data: puntos.map(p => p.postura),
@@ -613,7 +838,9 @@ function renderChart(lote, granja, vista) {
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { display: false },
+        annotation: { annotations: anotacionesNotas(lote, granja, vista, etiquetas) },
         tooltip: {
+          filter: it => !it.dataset.label.startsWith('banda'),
           backgroundColor: '#fff',
           titleColor: '#1c2118',
           bodyColor: '#4d5748',
@@ -724,6 +951,18 @@ function renderSidebar() {
     btn.append(nm, tag); listaL.appendChild(btn);
   });
 
+  // Lotes en crianza (solo pesajes): se abren con su vista de pesaje
+  (state.datos[state.granjaId]?.crianza || []).forEach((l, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'lote-btn' + (state.loteIdx === 'c'+i ? ' activo' : '');
+    btn.onclick = () => { state.loteIdx = 'c'+i; render(); };
+    const nm = document.createElement('span'); nm.className='lote-nombre'; nm.textContent = l.nombre;
+    const tag = document.createElement('span'); tag.className='alert-tag';
+    Object.assign(tag.style, {background:'var(--fondo)', color:'var(--suave)', border:'1px solid var(--linea)'});
+    tag.textContent = 'crianza';
+    btn.append(nm, tag); listaL.appendChild(btn);
+  });
+
   const alertas = GRANJAS.flatMap(g => {
     const d = state.datos[g.id]; if (!d) return [];
     return (d.lotes||[]).filter(l=>l.diasPendientes>0)
@@ -771,6 +1010,8 @@ function renderMainTodos(main, granja, lotes) {
   sub.textContent = lotes.length + ' lotes · ' + totalAves.toLocaleString('es-CL') + ' aves';
   hLeft.append(meta, titulo, sub);
   header.append(hLeft); main.appendChild(header);
+  main.appendChild(tarjetaConstancia(lotes, true));
+  const tn = tarjetaNotas(lotes, state.datos[granja.id]?.notasGral, true); if (tn) main.appendChild(tn);
 
   // Gráfico combinado por semana de vida
   const chartWrap = document.createElement('div'); chartWrap.className='chart-wrap';
@@ -830,6 +1071,11 @@ function renderMain() {
 
   // Vista combinada: todos los lotes del productor
   if (state.loteIdx === 'todos' && lotes.length) { renderMainTodos(main, granja, lotes); return; }
+
+  // Lote en crianza (o productor que solo tiene lotes en crianza)
+  const crianza = datosG?.crianza || [];
+  if (typeof state.loteIdx === 'string' && state.loteIdx[0] === 'c' && crianza[+state.loteIdx.slice(1)]) { renderMainCrianza(main, granja, crianza[+state.loteIdx.slice(1)]); return; }
+  if (!lotes.length && crianza.length) { renderMainCrianza(main, granja, crianza[0]); return; }
 
   const lote  = lotes[state.loteIdx];
 
@@ -907,6 +1153,9 @@ function renderMain() {
   kpiGrid.appendChild(costoCard);
 
   main.appendChild(kpiGrid);
+  main.appendChild(tarjetaConstancia([lote], false));
+  const tn = tarjetaNotas([lote], datosG?.notasGral, false); if (tn) main.appendChild(tn);
+  const tp = tarjetaPesajes(lote); if (tp) main.appendChild(tp);
 
   // ── Gráfico con tabs ──
   const chartWrap = document.createElement('div'); chartWrap.className='chart-wrap';
@@ -933,7 +1182,9 @@ function renderMain() {
   const leyenda = document.createElement('div'); leyenda.className='chart-leyenda';
   leyenda.innerHTML=`
     <span><span style="display:inline-block;width:18px;height:2.5px;background:${granja.color};vertical-align:middle;margin-right:4px;border-radius:2px"></span>Real</span>
-    <span><span style="display:inline-block;width:18px;height:0;border-top:2px dashed #c9c2b2;vertical-align:middle;margin-right:4px"></span>Esperado</span>`;
+    <span><span style="display:inline-block;width:18px;height:0;border-top:2px dashed #c9c2b2;vertical-align:middle;margin-right:4px"></span>Esperado</span>
+    <span title="Esperado ± ${BANDA_TOL} puntos: el mismo margen de la alerta por correo"><span style="display:inline-block;width:18px;height:9px;background:rgba(184,134,11,.18);vertical-align:middle;margin-right:4px;border-radius:2px"></span>± ${BANDA_TOL} pts</span>
+    <span title="Días con notas del productor; pasa el mouse sobre 📝 para leerlas">📝 Notas</span>`;
 
   controles.append(tabs, leyenda);
   chartTop.append(chartTtl, controles);
@@ -1193,6 +1444,7 @@ function procesarLote(lote, registros) {
       mortalidad:  r.mortalidad || 0,
       n_aves:      r.n_aves || 0,
       kg_alimento: r.kg_alimento || 0,
+      obs:         (r.observaciones || '').trim(),
     })),
   };
 }
@@ -1218,6 +1470,13 @@ function navegarSemana(delta) {
 function getPeriodo() {
   const fmt = fmtISO;
   const hoy = new Date();
+
+  if (agrupacion === '7dias') {
+    // Últimos 7 días completos: de hace 7 días hasta ayer (hoy puede no estar registrado aún)
+    const fin = new Date(hoy); fin.setDate(hoy.getDate() - 1 + semanaOffset * 7);
+    const ini = new Date(fin); ini.setDate(fin.getDate() - 6);
+    return { inicio:fmt(ini), fin:fmt(fin), esActual: semanaOffset===0, tipo:'7dias', etiqueta:'Últimos 7 días' };
+  }
 
   if (agrupacion === 'mes') {
     // Último mes cerrado: el mes anterior, salvo que aún no pasen los 3 días de gracia (día 1-3) → el anterior a ese
@@ -1476,7 +1735,7 @@ function renderResumen() {
   if (chartInst) { chartInst.destroy(); chartInst = null; }
 
   const semana = getPeriodo();
-  const uniLbl = agrupacion==='mes' ? 'mes' : agrupacion==='4semanas' ? '4 sem.' : 'sem.';
+  const uniLbl = agrupacion==='mes' ? 'mes' : agrupacion==='4semanas' ? '4 sem.' : agrupacion==='7dias' ? '7 días' : 'sem.';
 
   const fmtFecha = s => new Date(s+'T12:00:00').toLocaleDateString('es-CL', {day:'numeric',month:'short'});
   const diasPeriodo = Math.round((new Date(semana.fin)-new Date(semana.inicio))/86400000) + 1;
@@ -1491,7 +1750,7 @@ function renderResumen() {
 
   const hdrLeft = document.createElement('div');
   const periodo = document.createElement('div'); periodo.className = 'resumen-periodo';
-  periodo.textContent = 'Resumen ' + (agrupacion==='mes'?'mensual':agrupacion==='4semanas'?'· 4 semanas':'semanal');
+  periodo.textContent = 'Resumen ' + (agrupacion==='mes'?'mensual':agrupacion==='4semanas'?'· 4 semanas':agrupacion==='7dias'?'· últimos 7 días':'semanal');
   const titulo = document.createElement('div'); titulo.className = 'resumen-titulo';
   titulo.textContent = agrupacion==='mes'
     ? semana.etiqueta.charAt(0).toUpperCase()+semana.etiqueta.slice(1)
@@ -1506,7 +1765,7 @@ function renderResumen() {
   nav.style.cssText = 'display:flex;align-items:center;gap:8px;padding-top:4px;flex-wrap:wrap';
 
   const selAgr = document.createElement('select'); selAgr.className = 'sel';
-  selAgr.innerHTML = [['semana','1 semana'],['4semanas','4 semanas'],['mes','Mes cerrado']]
+  selAgr.innerHTML = [['7dias','Últimos 7 días'],['semana','Semana cerrada'],['4semanas','4 semanas'],['mes','Mes cerrado']]
     .map(([v,t])=>`<option value="${v}"${agrupacion===v?' selected':''}>${t}</option>`).join('');
   selAgr.onchange = () => { agrupacion = selAgr.value; semanaOffset = 0; renderResumen(); };
 
@@ -1520,7 +1779,7 @@ function renderResumen() {
   btnNext.title = 'Periodo siguiente';
   btnNext.disabled = semana.esActual;
   btnNext.onclick = () => navegarSemana(1);
-  const uni = agrupacion==='mes'?'mes':agrupacion==='4semanas'?'bloque':'sem';
+  const uni = agrupacion==='mes'?'mes':agrupacion==='4semanas'?'bloque':agrupacion==='7dias'?'× 7 días':'sem';
   const labelSem = document.createElement('span');
   labelSem.style.cssText = 'font-family:var(--fuente-m);font-size:10px;color:var(--tenue);letter-spacing:.06em;padding:0 4px;min-width:70px;text-align:center';
   labelSem.textContent = semana.esActual ? (agrupacion==='mes' ? 'Último cerrado' : 'Actual') : Math.abs(semanaOffset)+' '+uni+' atrás';
@@ -1618,7 +1877,7 @@ function renderResumen() {
 
   // Cabecera
   const cab = document.createElement('div'); cab.className = 'resumen-fila cabecera';
-  ['Productor / Lote','Sem. vida','Postura / Estándar','Δ estándar','Mortalidad '+uniLbl,'Consumo','Huevos '+uniLbl]
+  ['Productor / Lote','Sem. vida','Postura / Estándar','Δ estándar','Mortalidad '+uniLbl,'Consumo','Huevos '+uniLbl,'Constancia 30 d']
     .forEach(t => { const c=document.createElement('div'); c.className='resumen-cel'; c.textContent=t; cab.appendChild(c); });
   grid.appendChild(cab);
 
@@ -1702,7 +1961,13 @@ function renderResumen() {
         ? `<div class="resumen-num" style="color:var(--prim);font-size:18px">${k.huevos.toLocaleString('es-CL')}</div><div class="resumen-sub">${diasConDatos}d</div>`
         : `<div style="font-size:12px;color:var(--tenue)">${diasConDatos}d</div>`;
 
-      fila.append(cProd, cSem, cP, cD, cM, cC, cH);
+      // Constancia: días registrados en los últimos 30 + racha
+      const cst = constanciaLote(l);
+      const cK = document.createElement('div'); cK.className='resumen-cel';
+      cK.innerHTML = htmlCuadritos(cst, true)
+        + `<div class="resumen-sub" style="margin-top:5px"><b style="color:var(--prim)">${cst.registrados}/${cst.posibles}</b> días${cst.racha>=2?' · 🔥 '+cst.racha+' seguidos':''}</div>`;
+
+      fila.append(cProd, cSem, cP, cD, cM, cC, cH, cK);
       grid.appendChild(fila);
     });
   });
@@ -1718,55 +1983,86 @@ function renderResumen() {
 
   // Pie explicativo
   const pie = document.createElement('div'); pie.className='resumen-pie';
-  pie.innerHTML=`<strong>Período:</strong> ${fmtFecha(semana.inicio)} al ${fmtFecha(semana.fin)} &nbsp;·&nbsp; <strong>Postura/Estándar:</strong> promedio de los días registrados vs curva de la línea genética &nbsp;·&nbsp; <strong>Δ estándar:</strong> diferencia real − esperado &nbsp;·&nbsp; <strong>Mortalidad:</strong> suma del periodo (% sobre aves iniciales) y "ant." = periodo previo del mismo largo &nbsp;·&nbsp; <strong>Consumo:</strong> g de alimento / ave / día &nbsp;·&nbsp; <strong>Incompleto:</strong> menos de ${minDias} de ${diasPeriodo} días registrados &nbsp;·&nbsp; <strong>Gracia:</strong> 3 días tras el cierre del periodo.`;
+  pie.innerHTML=`<strong>Período:</strong> ${fmtFecha(semana.inicio)} al ${fmtFecha(semana.fin)} &nbsp;·&nbsp; <strong>Postura/Estándar:</strong> promedio de los días registrados vs curva de la línea genética &nbsp;·&nbsp; <strong>Δ estándar:</strong> diferencia real − esperado &nbsp;·&nbsp; <strong>Mortalidad:</strong> suma del periodo (% sobre aves iniciales) y "ant." = periodo previo del mismo largo &nbsp;·&nbsp; <strong>Consumo:</strong> g de alimento / ave / día &nbsp;·&nbsp; <strong>Incompleto:</strong> menos de ${minDias} de ${diasPeriodo} días registrados &nbsp;·&nbsp; <strong>Gracia:</strong> 3 días tras el cierre del periodo &nbsp;·&nbsp; <strong>Constancia:</strong> días con registro en los últimos 30 (sin contar hoy si aún no se registra) y días seguidos registrando.`;
   wrap.appendChild(pie);
 
   main.appendChild(wrap);
 }
 
 function copiarResumenTexto(semana, granjasMostrar, minDias, uniLbl) {
-  const fmtFecha = s => new Date(s+'T12:00:00').toLocaleDateString('es-CL', {day:'numeric',month:'short'});
+  navigator.clipboard.writeText(textoWhatsApp(semana, granjasMostrar)).then(() => {
+    alert('Resumen copiado. Pégalo en WhatsApp o en un correo.');
+  }).catch(() => {
+    prompt('Copia este texto:', textoWhatsApp(semana, granjasMostrar));
+  });
+}
+
+// Mensaje para enviar al productor: corto, con lo esencial por lote y la constancia al final.
+// Con "Todos los productores" arma un bloque por productor (sin saludo personal).
+function textoWhatsApp(semana, granjasMostrar) {
   const semPrev = getPeriodoPrev(semana);
-  const tipo = agrupacion==='mes' ? 'MENSUAL' : agrupacion==='4semanas' ? '4 SEMANAS' : 'SEMANAL';
-  const periodoTxt = agrupacion==='mes'
-    ? semana.etiqueta.charAt(0).toUpperCase()+semana.etiqueta.slice(1)
-    : fmtFecha(semana.inicio)+' – '+fmtFecha(semana.fin);
-  const n = v => v==null ? '—' : v.toLocaleString('es-CL');
-  const signo = v => (v>0?'+':'')+v;
+  const n = v => v==null ? '—' : Number(v).toLocaleString('es-CL');
+  const dec = (v, d=1) => v==null ? '—' : Number(v).toFixed(d).replace('.', ',');
+  const fLarga = s => new Date(s+'T12:00:00').toLocaleDateString('es-CL', { day:'numeric', month:'long' });
+  // "2 al 8 de octubre" si es el mismo mes; si no, "28 de septiembre al 4 de octubre"
+  const rango = (a, b) => a.slice(0,7) === b.slice(0,7) ? `${Number(a.slice(8))} al ${fLarga(b)}` : `${fLarga(a)} al ${fLarga(b)}`;
+  const diasPeriodo = Math.round((new Date(semana.fin)-new Date(semana.inicio))/86400000) + 1;
+  const esMes = semana.tipo === 'mes';
+  const mesNombre = esMes ? semana.etiqueta.split(' ')[0] : '';
+  const prevNombre = esMes ? new Date(semPrev.inicio+'T12:00:00').toLocaleDateString('es-CL', { month:'long' }) : '';
+  const periodoTxt = esMes ? mesNombre
+    : semana.tipo === '7dias' ? `tus últimos 7 días (${rango(semana.inicio, semana.fin)})`
+    : `la semana del ${rango(semana.inicio, semana.fin)}`;
+  const uno = granjasMostrar.length === 1;
 
-  let txt = `📊 RESUMEN ${tipo} AVIVET\n`;
-  txt += `Período: ${periodoTxt}\n`;
-  txt += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
-
-  granjasMostrar.forEach(g => {
-    const d = state.datos[g.id]; if (!d || !d.lotes.length) return;
-    txt += `\n▸ ${g.nombre.toUpperCase()}\n`;
+  const bloque = g => {
+    const d = state.datos[g.id]; if (!d || !d.lotes.length) return '';
+    let t = '';
+    const constancia = [];
     d.lotes.forEach(l => {
       const k  = kpisLoteSemana(l, semana.inicio, semana.fin);
       const kp = kpisLoteSemana(l, semPrev.inicio, semPrev.fin);
-      const deltaStd = (k.postura!=null && k.estandar!=null) ? parseFloat((k.postura-k.estandar).toFixed(1)) : null;
-      let sem;
-      if (k.dias < minDias)      sem = '🟠 Incompleto';
-      else if (k.postura==null)  sem = '⚪ Sin datos';
-      else if (deltaStd>=0)      sem = '🟢 Sobre estándar';
-      else if (deltaStd>=-3)     sem = '🟡 Leve baja';
-      else                       sem = '🔴 Bajo estándar';
-      txt += `${l.nombre} · Sem ${l.semanaVida ?? '?'} de vida · ${sem}\n`;
-      if (!k.dias) { txt += `  Sin registros en el periodo\n`; return; }
-      txt += `  Postura: ${k.postura!=null?k.postura+'%':'—'} (estándar ${k.estandar!=null?k.estandar+'%':'—'}`
-           + (deltaStd!=null?`, ${signo(deltaStd)}%`:'') + `) · ${k.dias} días registrados\n`;
-      txt += `  Huevos: ${n(k.huevos)} · Mortalidad: ${n(k.mort)}${k.mortPct!=null?' ('+k.mortPct+'%)':''} · anterior: ${n(kp.mort||0)}\n`;
-      if (k.consumo!=null) txt += `  Consumo: ${k.consumo} g/ave/día\n`;
+      // Semanas de vida del periodo: "sem 43" o "sem 38 a 42"
+      const enP = l.registros.filter(r => r.fecha >= semana.inicio && r.fecha <= semana.fin);
+      const s1 = enP.length ? enP[0].semana : l.semanaVida, s2 = enP.length ? enP[enP.length-1].semana : l.semanaVida;
+      t += `\n🐔 *${l.nombre}* · sem ${s1===s2 ? s1 : s1+' a '+s2}\n`;
+      if (!k.dias) { t += `Sin registros en el periodo\n`; constancia.push({ nombre: l.nombre, dias: 0, racha: 0 }); return; }
+      const delta = (k.postura!=null && k.estandar!=null) ? k.postura - k.estandar : null;
+      let post = `postura ${dec(k.postura)} %`;
+      if (delta != null) post += delta >= 0 ? ' ✅ sobre lo esperado' : ` (esperado ${dec(k.estandar)} %)`;
+      t += `🥚 ${n(k.huevos)} huevos · ${post}\n`;
+      const ant = esMes ? prevNombre : (semana.tipo === '7dias' ? 'los 7 días anteriores' : 'la semana anterior');
+      if (!k.mort) t += `🕊️ Sin bajas en el periodo\n`;
+      else t += `🕊️ ${n(k.mort)} ${k.mort===1?'baja':'bajas'}${k.mortPct!=null?' ('+dec(k.mortPct,2)+' %)':''}`
+             + (kp.dias ? (kp.mort > k.mort ? ` · menos que ${ant} (${n(kp.mort)})` : ` · ${ant}: ${n(kp.mort||0)}`) : '') + `\n`;
+      if (esMes && k.consumo != null) t += `🌾 ${dec(k.consumo,0)} g por ave al día\n`;
+      constancia.push({ nombre: l.nombre, dias: k.dias, racha: constanciaLote(l).racha });
     });
-  });
+    // Constancia del periodo (+ racha si es buena)
+    const cs = constancia;
+    const total = cs.reduce((x,c) => x + c.dias, 0), posibles = d.lotes.length * diasPeriodo;
+    if (d.lotes.length === 1 && cs.length) {
+      const c = cs[0];
+      t += `\n📅 *Registraste ${c.dias} de ${diasPeriodo} días*` + (esMes ? ` en ${mesNombre}` : '') + (c.dias === diasPeriodo ? '. ¡Muy bien! 👏' : '');
+    } else {
+      t += `\n📅 *Días registrados:* ` + d.lotes.map(l => { const c = cs.find(x => x.nombre === l.nombre); return `${l.nombre} ${c ? c.dias : 0} de ${diasPeriodo}`; }).join(' · ');
+      if (total === posibles) t += '. ¡Todo al día! 👏';
+    }
+    const mejorRacha = Math.max(0, ...cs.map(c => c.racha));
+    if (mejorRacha >= 7) t += `\n🔥 Llevas ${mejorRacha} días seguidos registrando`;
+    return t + '\n';
+  };
 
-  txt += `\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
-  txt += `AviVet.cl · Dr. Andrés Lazo Escobar, MV`;
-  navigator.clipboard.writeText(txt).then(() => {
-    alert('Resumen copiado al portapapeles.');
-  }).catch(() => {
-    prompt('Copia este texto:', txt);
-  });
+  let txt = '';
+  if (uno) {
+    txt += `Hola ${granjasMostrar[0].nombre} 👋 Aquí va el resumen de ${periodoTxt}:\n`;
+    txt += bloque(granjasMostrar[0]);
+  } else {
+    txt += `📊 Resumen AviVet · ${esMes ? mesNombre : rango(semana.inicio, semana.fin)}\n`;
+    granjasMostrar.forEach(g => { const b = bloque(g); if (b) txt += `\n▸ *${g.nombre.toUpperCase()}*` + b; });
+  }
+  txt += `\nCualquier duda me escribes.\nAndrés Lazo · AviVet`;
+  return txt;
 }
 
 async function cargarDatos() {
@@ -1794,12 +2090,23 @@ async function cargarDatos() {
         const resultados = await Promise.all(granja._lotes.map(lote =>
           sbFetch('registros', {
             'lote_id': 'eq.'+lote.id,
-            'select':  'fecha,semana_vida,n_aves,mortalidad,kg_alimento,n_huevos,chico,mediano,grande,xl,super_xl,jumbo,sucios,rotos,trizados,sangre,pct_postura,pct_esperado,diferencia',
+            'select':  'fecha,semana_vida,n_aves,mortalidad,kg_alimento,n_huevos,chico,mediano,grande,xl,super_xl,jumbo,sucios,rotos,trizados,sangre,pct_postura,pct_esperado,diferencia,observaciones',
             'order':   'fecha.desc',
             'limit':   '1000',   // ~2,7 años: cubre la vida completa de un lote para la curva por semana de vida
-          }).then(regs => procesarLote(lote, regs))
+          }).then(async regs => {
+            // Pesajes del lote (requiere la política vet_admin_pesajes; si no, llegan vacíos)
+            let pes = [];
+            try { pes = await sbFetch('pesajes', { 'lote_id':'eq.'+lote.id, 'select':'semana,fecha,n_aves,promedio_kg,cv_pct,uniformidad,rango_min,rango_max', 'order':'semana.asc,fecha.asc' }); } catch(e) {}
+            const pl = procesarLote(lote, regs);
+            if (pl) { pl.pesajes = pes; return pl; }
+            // Sin postura pero con pesajes: lote en crianza (vista propia, fuera del resumen de postura)
+            return pes.length ? { crianza:true, id:lote.id, nombre:lote.nombre, fechaNac:lote.fecha_nac, linea:lote.linea_genetica, aves:lote.n_aves, pesajes:pes } : null;
+          })
         ));
-        state.datos[granja.id] = { fechaConsulta: hoyISO(), lotes: resultados.filter(Boolean) };
+        // Notas generales del día de este productor (tabla notas_dia; si no existe, sin ellas)
+        let notasGral = [];
+        try { notasGral = await sbFetch('notas_dia', { 'user_id':'eq.'+granja.id, 'select':'fecha,texto', 'order':'fecha.desc', 'limit':'200' }); } catch(e) {}
+        state.datos[granja.id] = { fechaConsulta: hoyISO(), lotes: resultados.filter(x => x && !x.crianza), crianza: resultados.filter(x => x && x.crianza), notasGral };
         state.estados[granja.id] = 'ok';
       } catch(e) { state.estados[granja.id]='error'; }
       // Refresco parcial: sidebar siempre; el panel principal solo si es el productor que se está viendo
