@@ -107,7 +107,7 @@ Todas las tablas tienen Row Level Security activado: cada usuario ve y modifica 
 - **Pesaje** — pesos individuales tipeados, por voz, foto o Excel; uniformidad, CV y peso vs curva en vivo; historial de pesajes con histograma
 - **Tendencia** — indicadores por período (7 / 30 días / todo el lote) con cambio vs período anterior; curva de postura vs esperado, mortalidad, tamaños, no vendibles, acumulado y tabla por semana de vida; hitos del lote
 - **Importar CSV** — herramienta integrada para migrar historial desde Google Sheets (Plantel → Importar historial CSV)
-- **KPIs calculados client-side** — semana de vida, kg/ave, % postura, % esperado por línea genética, diferencia vs curva
+- **KPIs calculados client-side** — semana de vida (el día de nacimiento es el día 1; la semana 2 empieza el mismo día de la semana en que nacieron), kg/ave, % postura, % esperado por línea genética, diferencia vs curva
 - **Alertas por email** — notificación automática vía Resend cuando mortalidad o caída de postura superan el umbral. **Configurables por productor** (Plantel → Alertas por correo): destino del correo, umbrales propios, activar/desactivar y copia opcional al asesor
 - **Ubicaciones físicas** — catálogo de espacios por productor (carros, pabellones, galpones); asignación opcional por lote, cambiable en cualquier momento sin afectar registros
 - **Personalización de no vendibles** — cada productor renombra sus 4 categorías de huevos no vendibles (Plantel → Categorías no vendibles)
@@ -200,6 +200,7 @@ src/avicolas/<nombre>/
 
 | Fecha | Cambio |
 |-------|--------|
+| 2026-11 | **Semana de vida** documentada: el día de nacimiento es el día 1 y cada semana nueva empieza el mismo día de la semana en que nacieron (sin cambio de fórmula). `calcEdad` (semana actual del lote) usa la fecha local (`hoy()`) en vez de UTC, que desde ~21:00 en Chile daba el día siguiente |
 | 2026-11 | Dashboard: la **curva de postura** del lote muestra la **zona aceptable ± 3 puntos** alrededor del esperado y marcas **📝 con las notas del productor** sobre la fecha (texto al pasar el mouse o tocar). Agrega `chartjs-plugin-annotation` por CDN |
 | 2026-10 | **Enlaces directos a pestañas**: `…/src/supabase/#pesaje`, `#tendencia`, `#historial` y `#plantel` abren la app en esa pestaña (lo usa el lanzador `apps.html` para el pesaje) |
 | 2026-10 | Pesaje: **Guardar** se habilita también con un peso escrito que aún no se agregó con ＋, y ese peso se agrega solo antes de guardar (antes el botón seguía desactivado y parecía que no guardaba) |
