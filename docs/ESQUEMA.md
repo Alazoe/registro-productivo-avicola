@@ -11,7 +11,7 @@ Leído de la base real el 27-11-2026 (information_schema + pg_constraint). `!` =
 
 **lotes** — id uuid! · nombre text! · fecha_nac date! · n_aves integer · linea_genetica text · activo boolean · user_id uuid! · created_at timestamptz · productor text · ubicacion_id uuid
 
-**registros** (diario por lote; UNIQUE lote_id+fecha) — id uuid! · lote_id uuid! · fecha date! · semana_vida integer · n_aves integer · mortalidad integer · kg_alimento numeric · n_huevos integer · chico · mediano · grande · xl · super_xl · jumbo · sucios · rotos · trizados · sangre (integer) · kg_por_ave numeric · pct_postura numeric · pct_esperado numeric · diferencia numeric · observaciones text · user_id uuid! · created_at timestamptz
+**registros** (diario por lote; UNIQUE lote_id+fecha) — id uuid! · lote_id uuid! · fecha date! · semana_vida integer · n_aves integer · mortalidad integer · kg_alimento numeric · n_huevos integer · chico · mediano · grande · xl · super_xl · jumbo · sucios · rotos · trizados · sangre (integer) · kg_por_ave numeric · pct_postura numeric · pct_esperado numeric · diferencia numeric · observaciones text · temp_max numeric · temp_min numeric · humedad numeric (°C/%, null = sin dato; desde Odoo, migración 012) · user_id uuid! · created_at timestamptz
 
 **pesajes** — id uuid! · lote_id uuid! · semana integer! · fecha date · n_aves integer · promedio_kg numeric · cv_pct numeric · uniformidad numeric · rango_min numeric · rango_max numeric · fuera_rango integer · metodo text · pesos_raw text · user_id uuid! · created_at timestamptz
 

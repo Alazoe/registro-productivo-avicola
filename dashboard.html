@@ -644,6 +644,85 @@ function tarjetaPesajes(l) {
   }, 0);
   return card;
 }
+// ── Clima, consumo, conversión y calibres por semana ─────────────────────
+// Peso medio de cada calibre de la app (punto medio de su rango: <47, 47–54, 54–61, 61–68, 68–76, >76 g).
+// Es una estimación (±1–2 g): sirve para ver la tendencia del tamaño, no reemplaza pesar huevos.
+const PESO_CALIBRE = { chico:44, mediano:50.5, grande:57.5, xl:64.5, superXl:72, jumbo:78 };
+const CALOR_C = 28; // °C: desde aquí cuenta como día caluroso
+let chartClima = null;
+function semanasClima(l, n = 6) {
+  const g = {};
+  l.registros.forEach(r => {
+    const k = getLunes(r.fecha);
+    const s = g[k] || (g[k] = { lunes:k, dias:0, aves:0, huevos:0, kg:0, esp:0, nEsp:0, tmax:[], tmin:[], hum:[], cal:{}, triz:0, sem:r.semana });
+    s.dias++; s.aves += r.n_aves; s.huevos += r.n_huevos; s.kg += r.kg_alimento; s.triz += r.triz; s.sem = r.semana;
+    if (r.esperado != null) { s.esp += r.esperado; s.nEsp++; }
+    if (r.tmax != null) s.tmax.push(r.tmax);
+    if (r.tmin != null) s.tmin.push(r.tmin);
+    if (r.hum  != null) s.hum.push(r.hum);
+    Object.keys(PESO_CALIBRE).forEach(c => s.cal[c] = (s.cal[c] || 0) + (r.cal[c] || 0));
+  });
+  const prom = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  return Object.values(g).sort((a, b) => a.lunes.localeCompare(b.lunes)).slice(-n).map(s => {
+    const tc = Object.values(s.cal).reduce((x, y) => x + y, 0);
+    const peso = tc ? Object.entries(s.cal).reduce((x, [c, v]) => x + PESO_CALIBRE[c] * v, 0) / tc : null;
+    const postura = s.aves ? s.huevos / s.aves * 100 : null;
+    return { ...s, postura, esperado: s.nEsp ? s.esp / s.nEsp : null,
+      gAve: s.aves && s.kg ? s.kg * 1000 / s.aves : null,
+      kgDocena: s.huevos && s.kg ? s.kg * 12 / s.huevos : null,
+      // conversión por masa: kg de alimento por kg de huevo (necesita calibres)
+      conv: s.kg && peso && s.huevos ? s.kg / (s.huevos * peso / 1000) : null,
+      tmaxProm: prom(s.tmax), tmaxPico: s.tmax.length ? Math.max(...s.tmax) : null, tminProm: prom(s.tmin),
+      humProm: prom(s.hum), diasCalor: s.tmax.filter(t => t >= CALOR_C).length,
+      peso, pctXL: tc ? (s.cal.xl + s.cal.superXl + s.cal.jumbo) / tc * 100 : null,
+      pctChMe: tc ? (s.cal.chico + s.cal.mediano) / tc * 100 : null,
+      pctTriz: s.huevos ? s.triz / s.huevos * 100 : null };
+  });
+}
+function tarjetaClima(l) {
+  const sem = semanasClima(l);
+  if (!sem.length) return null;
+  const hayT = l.registros.some(r => r.tmax != null);
+  const dec = (v, d = 1) => v == null ? '—' : Number(v).toFixed(d).replace('.', ',');
+  const card = document.createElement('div'); card.className = 'const-card';
+  const filas = [...sem].reverse().map(s => {
+    const dif = s.postura != null && s.esperado != null ? s.postura - s.esperado : null;
+    const colDif = dif == null ? 'var(--tenue)' : dif >= -3 ? 'var(--ok)' : 'var(--mal)';
+    return `<tr><td>${fmtFechaCorta(s.lunes)}</td><td>S${s.sem}</td><td style="color:var(--tenue)">${s.dias}</td>`
+      + `<td><b>${dec(s.postura)} %</b></td><td style="color:${colDif};font-weight:600">${dif == null ? '—' : (dif > 0 ? '+' : '') + dec(dif)}</td>`
+      + `<td>${dec(s.gAve, 0)} g</td><td>${dec(s.kgDocena, 2)}</td><td>${dec(s.conv, 2)}</td>`
+      + (hayT ? `<td style="color:${s.tmaxPico >= CALOR_C ? 'var(--mal)' : 'inherit'}">${s.tmaxProm == null ? '—' : dec(s.tmaxProm) + ' / ' + dec(s.tmaxPico)}</td>`
+        + `<td>${dec(s.tminProm)}</td><td style="color:${s.diasCalor ? 'var(--alerta)' : 'var(--tenue)'}">${s.tmax.length ? s.diasCalor : '—'}</td><td>${s.humProm == null ? '—' : dec(s.humProm, 0) + ' %'}</td>` : '')
+      + `<td>${s.peso == null ? '—' : dec(s.peso) + ' g'}</td><td>${dec(s.pctXL, 0)} %</td><td>${dec(s.pctChMe, 0)} %</td><td>${dec(s.pctTriz)} %</td></tr>`;
+  }).join('');
+  const ayuda = 'kg/doc = kg de alimento por docena · Conv. = kg de alimento por kg de huevo (con el peso estimado) · '
+    + 'Peso huevo = estimado por calibres (punto medio de cada rango, ±1–2 g)' + (hayT ? ` · Calor = días con máxima ≥ ${CALOR_C} °C` : '');
+  card.innerHTML = `<div class="const-top"><div class="const-titulo">${hayT ? 'Clima, consumo y calibres' : 'Consumo, conversión y calibres'} · últimas semanas</div></div>`
+    + (hayT ? `<div style="position:relative;height:220px;margin-bottom:12px"><canvas></canvas></div>` : '')
+    + `<div style="overflow-x:auto"><table class="tabla-pesajes"><thead><tr><th>Semana del</th><th>Edad</th><th>Días</th><th>Postura</th><th>Δ curva</th><th>Alim.</th><th>kg/doc</th><th>Conv.</th>`
+    + (hayT ? `<th>T máx prom/pico</th><th>T mín</th><th>Calor</th><th>HR</th>` : '')
+    + `<th>Peso huevo</th><th>XL+</th><th>Ch+Med</th><th>Triz+rot</th></tr></thead><tbody>${filas}</tbody></table></div>`
+    + `<div style="font-size:11.5px;color:var(--tenue);margin-top:8px">${ayuda}</div>`;
+  if (hayT) setTimeout(() => {
+    const cv = card.querySelector('canvas'); if (!cv || !window.Chart) return;
+    if (chartClima) chartClima.destroy();
+    const desde = sem[0].lunes;
+    const rs = l.registros.filter(r => r.fecha >= desde);
+    chartClima = new Chart(cv.getContext('2d'), { data:{ labels: rs.map(r => fmtFechaCorta(r.fecha)), datasets:[
+      { type:'bar', label:'T máx (°C)', data: rs.map(r => r.tmax), yAxisID:'t', order:2,
+        backgroundColor: rs.map(r => r.tmax >= CALOR_C ? 'rgba(194,105,28,.55)' : 'rgba(91,143,168,.35)') },
+      { type:'line', label:'T mín (°C)', data: rs.map(r => r.tmin), yAxisID:'t', order:1, borderColor:'#5b8fa8', borderWidth:1.5, borderDash:[4,3], pointRadius:0, spanGaps:true },
+      { type:'line', label:'Postura (%)', data: rs.map(r => r.postura), yAxisID:'p', order:0, borderColor:'#2a5430', borderWidth:2.5, pointRadius:2, tension:.25, spanGaps:true },
+      { type:'line', label:'Alimento (g/ave)', data: rs.map(r => r.n_aves && r.kg_alimento ? Math.round(r.kg_alimento * 1000 / r.n_aves) : null), yAxisID:'p', order:0, borderColor:'#c2691c', borderWidth:1.5, pointRadius:0, tension:.2, spanGaps:true, hidden:true },
+    ]}, options:{ responsive:true, maintainAspectRatio:false, interaction:{ mode:'index', intersect:false },
+      plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12 } } },
+      scales:{ x:{ grid:{ display:false }, ticks:{ maxTicksLimit:10, maxRotation:0 } },
+        p:{ position:'left', suggestedMin:50, suggestedMax:100, title:{ display:true, text:'% postura · g/ave' } },
+        t:{ position:'right', grid:{ display:false }, title:{ display:true, text:'°C' }, suggestedMin:0, suggestedMax:35 } } } });
+  }, 0);
+  return card;
+}
+
 const fmtFechaCorta = f => f ? new Date(f+'T12:00:00').toLocaleDateString('es-CL', { day:'numeric', month:'short' }).replace('.', '') : '—';
 
 // Vista de un lote en crianza: encabezado + pesajes
@@ -1205,6 +1284,7 @@ function renderMain() {
 
   // Render chart en el siguiente tick (el canvas ya está en el DOM)
   requestAnimationFrame(() => renderChart(lote, granja, vistaActual));
+  const tc = tarjetaClima(lote); if (tc) main.appendChild(tc);
 
   // ── Clasificación ──
   if (lote.clasificacion) {
@@ -1445,6 +1525,11 @@ function procesarLote(lote, registros) {
       n_aves:      r.n_aves || 0,
       kg_alimento: r.kg_alimento || 0,
       obs:         (r.observaciones || '').trim(),
+      tmax:        r.temp_max != null ? +r.temp_max : null,
+      tmin:        r.temp_min != null ? +r.temp_min : null,
+      hum:         r.humedad  != null ? +r.humedad  : null,
+      triz:        (r.trizados || 0) + (r.rotos || 0),
+      cal: { chico:r.chico||0, mediano:r.mediano||0, grande:r.grande||0, xl:r.xl||0, superXl:r.super_xl||0, jumbo:r.jumbo||0 },
     })),
   };
 }
@@ -2090,7 +2175,7 @@ async function cargarDatos() {
         const resultados = await Promise.all(granja._lotes.map(lote =>
           sbFetch('registros', {
             'lote_id': 'eq.'+lote.id,
-            'select':  'fecha,semana_vida,n_aves,mortalidad,kg_alimento,n_huevos,chico,mediano,grande,xl,super_xl,jumbo,sucios,rotos,trizados,sangre,pct_postura,pct_esperado,diferencia,observaciones',
+            'select':  'fecha,semana_vida,n_aves,mortalidad,kg_alimento,n_huevos,chico,mediano,grande,xl,super_xl,jumbo,sucios,rotos,trizados,sangre,pct_postura,pct_esperado,diferencia,observaciones,temp_max,temp_min,humedad',
             'order':   'fecha.desc',
             'limit':   '1000',   // ~2,7 años: cubre la vida completa de un lote para la curva por semana de vida
           }).then(async regs => {

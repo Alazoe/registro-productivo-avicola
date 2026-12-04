@@ -23,6 +23,7 @@ Cada migración:
 | 009 | `009_stock_resumen.sql` | Función `stock_resumen()` (agregados de bodega en 1 petición) | ✅ 2026-09 |
 | 010 | `010_notas_dia.sql` | Tabla `notas_dia`: nota general del día por cuenta (la del lote sigue en `registros.observaciones`) | ✅ 2026-10 |
 | 011 | `011_vet_admin_pesajes.sql` | Lectura de `pesajes` para el asesor (dashboard) | ✅ 2026-10 |
+| 012 | `012_clima_registros.sql` | Columnas `temp_max`, `temp_min`, `humedad` en `registros` (desde Odoo) | ✅ 2026-12 |
 
 Para ver qué tiene aplicado un proyecto, en el SQL Editor:
 
