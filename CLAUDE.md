@@ -11,6 +11,7 @@ Tablas, columnas y errores ya ocurridos: @docs/ESQUEMA.md. Antes de escribir SQL
 
 ## Estructura
 ```
+src/curvas.js          ← curvas de postura y pctEsperado (app y dashboard; subir ?v=N si cambia)
 src/shared.js          ← común a producción y módulo (Supabase, sesión, resolverOwner, hoy/fmtFecha/toast)
 src/supabase/          ← app nueva: una URL, todos los productores, auth real
 migrations/            ← migraciones SQL numeradas + ledger (README.md); schema_migrations registra lo aplicado
@@ -46,4 +47,4 @@ Edge Function `alerta-produccion` activa desde 2026-04-29. Secrets ya configurad
 Condiciones que disparan alerta: mortalidad > 0,30% del lote, o caída de postura > 3% en un día.
 
 ## Líneas genéticas disponibles
-Hy-line Brown, Lohmann Brown, Bovans Brown, ISA Brown — curvas de postura hardcodeadas en `index.html`.
+Hy-line Brown, Lohmann Brown, Bovans Brown, ISA Brown — curvas de postura en `src/curvas.js` (app y dashboard). Una línea sin curva (Nick Brown, ISA, Bovans) o una semana fuera de la tabla muestra «sin curva»; no se compara contra otra línea.

@@ -13,6 +13,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.1.0/chartjs-plugin-annotation.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="src/curvas.js?v=1"></script>
 <style>
 :root {
   --fondo:    #f5f1e8;
@@ -432,6 +433,11 @@ const SUPABASE_URL  = "https://xewujmpycclqjhlmiica.supabase.co";
 const SUPABASE_ANON = "sb_publishable_v5_FU1w-7P7oeNrW6FYRBQ_cuX-pa9_";
 const PALETTE = ["#2a5430","#b8860b","#1e5a7a","#b03a2e","#c2691c","#5c6b3a","#7a4b8c","#3d7a42"];
 
+const diaMes = f => f.slice(8,10) + '/' + f.slice(5,7);   // ejes en DD/MM
+// Esperado y diferencia se calculan aquí (no se usa lo guardado): sin curva → null
+const esperadoDe = (sem, linea) => { const e = pctEsperado(sem, linea); return e != null ? +(e*100).toFixed(1) : null; };
+const difDe = (post, esp) => post != null && esp != null ? +(post - esp).toFixed(1) : null;
+
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 if (window.Chart) { Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif"; Chart.defaults.color = '#6a7565'; }
 let currentToken = null;
@@ -767,7 +773,7 @@ function getLunes(fechaStr) {
 function agrupar(registros, vista) {
   if (vista === 'diario') {
     return registros.map(r => ({
-      label: r.fecha.slice(5),   // MM-DD
+      label: diaMes(r.fecha),
       postura:  r.postura,
       esperado: r.esperado,
     }));
@@ -786,7 +792,7 @@ function agrupar(registros, vista) {
     .sort((a,b) => a.key.localeCompare(b.key))
     .map(g => ({
       label: vista === 'semanal'
-        ? g.key.slice(5)                                      // MM-DD (lunes)
+        ? diaMes(g.key)                                       // lunes
         : new Date(g.key + '-15').toLocaleDateString('es-CL', {month:'short', year:'2-digit'}),
       postura:  avg(g.posturas),
       esperado: avg(g.esperados),
@@ -800,8 +806,8 @@ const BANDA_TOL = 3;
 
 // Etiqueta del eje X que le toca a una fecha según la vista (igual que agrupar()).
 function etiquetaVista(fecha, vista) {
-  if (vista === 'diario')  return fecha.slice(5);
-  if (vista === 'semanal') return getLunes(fecha).slice(5);
+  if (vista === 'diario')  return diaMes(fecha);
+  if (vista === 'semanal') return diaMes(getLunes(fecha));
   return new Date(fecha.slice(0, 7) + '-15').toLocaleDateString('es-CL', {month:'short', year:'2-digit'});
 }
 
@@ -1194,7 +1200,7 @@ function renderMain() {
   const kpiGrid = document.createElement('div'); kpiGrid.className='kpi-grid';
   const kpis = [
     {label:'Postura',      value: lote.postura!=null?lote.postura+'%':'—',            color: granja.color,         sub: lote.posturaEsperada!=null?'Esperado: '+lote.posturaEsperada+'%':''},
-    {label:'Diferencia',   value: lote.diferencia!=null?(lote.diferencia>0?'+':'')+lote.diferencia+'%':'—', color: lote.diferencia>=0?'var(--ok)':'var(--mal)', sub: lote.diferencia>=0?'Sobre curva':'Bajo curva'},
+    {label:'Diferencia',   value: lote.diferencia!=null?(lote.diferencia>0?'+':'')+lote.diferencia+'%':'—', color: lote.diferencia==null?'var(--tenue)':lote.diferencia>=0?'var(--ok)':'var(--mal)', sub: lote.diferencia==null?'Sin curva para esta línea y edad':lote.diferencia>=0?'Sobre curva':'Bajo curva'},
     {label:'Mortalidad',   value: lote.mortalidadHoy!=null?lote.mortalidadHoy+' aves':'—', color: lote.mortPctHoy>0.3?'var(--mal)':'var(--ok)', sub: lote.mortPctHoy!=null ? lote.mortPctHoy+'% · '+(lote.mortPctHoy>0.3?'Alta — revisar':'Normal') : ''},
     {label:'Consumo alim.',value: lote.consumoGrAve!=null?lote.consumoGrAve+' g':'—',  color: '#c2691c', sub: lote.kgAlimentoHoy!=null?lote.kgAlimentoHoy.toLocaleString('es-CL')+' kg/día':'g/ave/día'},
     {label:'g Alim/Huevo', value: lote.gAlimPorHuevo!=null?lote.gAlimPorHuevo+' g':'—', color: '#1e5a7a', sub: (lote.huevos||0).toLocaleString('es-CL')+' huevos'},
@@ -1501,8 +1507,8 @@ function procesarLote(lote, registros) {
     ultimaFecha:     u.fecha,
     diasPendientes:  dias,
     postura:         pct(u.pct_postura),
-    posturaEsperada: pct(u.pct_esperado),
-    diferencia:      pct(u.diferencia),
+    posturaEsperada: esperadoDe(u.semana_vida, lote.linea_genetica),
+    diferencia:      difDe(pct(u.pct_postura), esperadoDe(u.semana_vida, lote.linea_genetica)),
     mortalidadHoy:   u.mortalidad,
     mortPctHoy:      (u.mortalidad!=null && (u.n_aves||lote.n_aves)) ? parseFloat((u.mortalidad/(u.n_aves||lote.n_aves)*100).toFixed(2)) : null,
     huevos:          u.n_huevos,
@@ -1519,7 +1525,7 @@ function procesarLote(lote, registros) {
       fecha:       r.fecha,
       semana:      r.semana_vida,
       postura:     pct(r.pct_postura),
-      esperado:    pct(r.pct_esperado),
+      esperado:    esperadoDe(r.semana_vida, lote.linea_genetica),
       n_huevos:    r.n_huevos || 0,
       mortalidad:  r.mortalidad || 0,
       n_aves:      r.n_aves || 0,
@@ -1672,7 +1678,7 @@ function dibujarCurva(canvas, series, opts={}) {
     const setF = new Set();
     series.forEach(s => s.registros.forEach(r => setF.add(r.fecha)));
     const orden = [...setF].sort();
-    labels = orden.map(f => f.slice(5).replace('-','/'));
+    labels = orden.map(diaMes);
     ejeLabel = 'Fecha';
     datasets = series.map(s => {
       const mapa = {}; s.registros.forEach(r => { mapa[r.fecha] = r.postura; });
@@ -1982,6 +1988,7 @@ function renderResumen() {
       let color, etiq;
       if (incompleto)           { color='#c2691c'; etiq='Incompleto'; }
       else if (k.postura==null) { color='#6a7565';    etiq='Sin datos';  }
+      else if (deltaStd==null)  { color='#6a7565';    etiq='Sin curva';  }
       else if (deltaStd>=0)     { color='#2f7d32'; etiq='Sobre estándar'; }
       else if (deltaStd>=-3)    { color='#b8860b'; etiq='Leve baja';  }
       else                      { color='#b03a2e'; etiq='Bajo estándar'; }
